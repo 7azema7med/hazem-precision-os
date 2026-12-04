@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta id="metaTheme" name="theme-color" content="#f4f7fa">
+<meta name="description" content="GYM OS: متابعة يومية للأكل والتمرين بتصميم هادئ يناسب ADHD. كل بياناتك تبقى في متصفحك.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23113255'/%3E%3Cpath d='M18 22v20M12 26v12M46 22v20M52 26v12M18 32h28' stroke='white' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>GYM OS - نظام التغذية والتمرين</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<a class="skip" href="#view">تخطّي للمحتوى</a>
+<div id="warn" class="warnbar" role="alert" hidden></div>
+<div class="app">
+  <nav id="rail" class="rail" aria-label="التنقل الرئيسي"></nav>
+  <div class="main">
+    <header class="topbar">
+      <div class="brand"><b>GYM OS</b></div><span class="sp"></span>
+      <span id="saveTime" class="muted xs" role="status" aria-live="polite"></span>
+      <button type="button" id="saveBtn" class="btn sm" aria-label="حفظ الآن"></button>
+      <button type="button" id="themeBtn" class="btn sm" aria-label="تبديل المظهر"></button>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<nav id="nav" class="nav" aria-label="التنقل السفلي"></nav>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<noscript><p style="padding:20px">يحتاج التطبيق إلى تفعيل JavaScript.</p></noscript>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

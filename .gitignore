@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+tests/shots/
+*.pdf
+Hazem_Precision_OS_Prompt.md
+hazem_precision_os.html
