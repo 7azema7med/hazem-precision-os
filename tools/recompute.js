@@ -56,8 +56,7 @@ const avg=(g,i)=>O[g].reduce((a,o)=>a+o[i],0)/O[g].length;
 console.log('Average day: kcal',['B','L','D','S'].reduce((a,g)=>a+avg(g,2),0).toFixed(0),'P',['B','L','D','S'].reduce((a,g)=>a+avg(g,3),0).toFixed(0));
 // Liver vitamin A
 console.log('\nLiver: 220g chicken liver vit A (USDA raw 3296 ug RAE/100g)=',Math.round(3296*2.2),'ug RAE ; UL adults 3000 ug/day (EFSA 3000 / IOM 3000)');
-// energy
-const w=86,h=180,a=22,bmr=10*w+6.25*h-5*a+5;console.log('BMR',bmr,'TDEE@1.35',Math.round(bmr*1.35),'@1.45',Math.round(bmr*1.45),'@1.55',Math.round(bmr*1.55));
-for(const af of [1.35,1.45,1.55]){const d=bmr*af-2050;console.log('af',af,'deficit',Math.round(d),'kg/wk',(d*7/7700).toFixed(2),'%BW/wk',(d*7/7700/w*100).toFixed(2))}
-console.log('protein g/kg',(160/86).toFixed(2));
-require('fs').writeFileSync(__dirname+'/recompute.json',JSON.stringify(rows,null,1));
+// energy (profile values come from the command line, never from the repo): node tools/recompute.js <kg> <cm> <age>
+const [w, h, a] = process.argv.slice(2, 5).map(Number);
+if (w && h && a) { const bmr = 10 * w + 6.25 * h - 5 * a + 5; console.log('BMR', Math.round(bmr), 'TDEE@1.35', Math.round(bmr * 1.35), '@1.45', Math.round(bmr * 1.45), '@1.55', Math.round(bmr * 1.55)); }
+else console.log('(pass <kg> <cm> <age> as arguments to print BMR/TDEE)');

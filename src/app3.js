@@ -29,16 +29,19 @@ function renderTrain() {
     <div style="opacity:.9">${sess ? 'كمّل من حيث توقفت بالضبط.' : 'جسم كامل - 3 مجموعات لكل تمرين. أيام مقترحة: السبت / الاثنين / الأربعاء.'}</div>
     <button class="btn big" data-a="startWorkout" data-day="${sess ? sess.day : nd}">${ic('play')} ${sess ? 'كمّل تمريني' : 'ابدأ تمريني'}</button></section>
   <div class="seg" role="group" aria-label="اختيار اليوم">${DAY_KEYS.map(k => `<button data-a="tview" data-id="${k}" aria-pressed="${view === k}">${DAYS[k].name} (${DAYS[k].weekday})${k === nd ? ' - القادم' : ''}</button>`).join('')}</div>
+  ${weekCard()}
   <div class="card"><h3>${ic('list')} خطة ${day.name}</h3>
     <p class="muted sm" style="margin-bottom:10px">RIR 1-2: أنهِ المجموعة وفي خزانك تكرار أو اثنان. أول أسبوعين: RIR 3 لتتعلم الحركة. الزيادة: ${toU(5)} ${uW()} للأرجل و${toU(2.5)} ${uW()} للآلات.</p>
     ${exList(view).map((e, i) => { const l = lastEntry(e.id), sg = suggestW(e);
       return `<details class="dt"><summary><span class="sp">${i + 1}. ${ltr(e.en)} <span class="muted sm">${esc(e.ar)}</span></span>${e.posture ? '<span class="badge acc">قوام</span>' : ''}${e.added ? '<span class="badge bad">مُضاف</span>' : ''}<span class="badge warn">${e.sets}×${e.lo}-${e.hi}</span></summary><div class="in">
-        <div class="macros"><span class="badge">راحة ${e.rest >= 120 ? '2 دقيقة' : e.rest + ' ث'}</span><span class="badge ok">زيادة ${toU(e.inc)} ${uW()}</span></div>
-        <p style="margin-top:8px"><b>البديل:</b> ${esc(e.alt)}</p><p><b>نصيحة:</b> ${esc(e.tip)}</p>
+        <div class="macros"><span class="badge">راحة ${e.rest >= 120 ? '2 دقيقة' : e.rest + ' ث'}</span><span class="badge ok">زيادة ${toU(e.inc)} ${uW()}</span><span class="badge acc">${ltr(e.mu)}</span></div>
+        <div class="cue">${e.cues.map(c => `<div><b>${esc(c[0])}</b><br><span class="muted">${esc(c[1])}</span></div>`).join('<div style="height:6px"></div>')}</div>
+        <p><b>العضلات:</b> ${esc(e.muAr)}</p><p><b>البديل:</b> ${esc(e.alt)}</p>
         ${l ? `<p class="sm muted">آخر مرة (${l.date}): ${l.sets.map(s => toU(s.w) + '×' + s.r).join(' ، ')}${sg ? ' - المقترح الآن: ' + toU(sg) + ' ' + uW() : ''}</p>` : '<p class="sm muted">لم تسجل هذا التمرين بعد. ابدأ بوزن خفيف.</p>'}
         ${e.why ? `<div class="orig"><b>تعديل:</b> ${esc(e.why)}</div>` : ''}
-        <a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">${ic('yt')} شرح الأداء (Shorts)</a></div></details>`; }).join('')}
+        <a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">${ic('yt')} Search on YouTube</a></div></details>`; }).join('')}
   </div>
+  ${cardioCard()}
   <div class="grid2"><div class="card"><h3>${ic('flame')} تسخين 7 دقائق</h3><ul class="sm" style="padding-inline-start:20px;margin:0">${WARMUP.map(w => `<li>${w}</li>`).join('')}</ul><p class="sm muted" style="margin-top:8px">بعد التمرين: 15 دقيقة مشي سريع بميل خفيف.</p></div>
   <div class="card"><h3>${ic('heart')} روتين الوضعية (5 دقائق)</h3>${POSTURE.map(p => `<div class="item ${d.posture[p.id] ? 'is-done' : ''}"><button class="cb" role="checkbox" aria-checked="${!!d.posture[p.id]}" aria-label="${esc(p.t)}" data-a="postureTick" data-id="${p.id}" data-keep="1">${ic('check')}</button><div class="body" style="cursor:default"><b>${esc(p.t)}</b><span>${p.d}</span></div></div>`).join('')}</div></div>
   <div class="card"><h3>${ic('trophy')} السجل والأرقام القياسية</h3>
@@ -46,9 +49,28 @@ function renderTrain() {
   </div>`;
 }
 
+function weekCard() {
+  const td = [...S.settings.trainDays].sort((a, b) => ((a + 1) % 7) - ((b + 1) % 7)), order = [6, 0, 1, 2, 3, 4, 5], nd = nextDay(), start = DAY_KEYS.indexOf(nd);
+  const cell = wd => { const i = td.indexOf(wd); if (i >= 0) { const L = DAY_KEYS[(start + i) % 3]; return `<div class="t"><b>${DAYNAMES[wd].replace('ال', '')}</b>${L}<br>${ic('dumbbell')}</div>`; } const z = wd === 0 || wd === 4; return `<div class="${z ? 'c' : ''}"><b>${DAYNAMES[wd].replace('ال', '')}</b>${z ? 'Zone 2' : wd === 5 ? 'راحة' : 'خطوات'}</div>`; };
+  return `<details class="dt"><summary>${ic('cal')} الأسبوع بنظرة واحدة</summary><div class="in"><div class="week" aria-label="جدول الأسبوع">${order.map(cell).join('')}</div><p class="muted xs">الأزرق: تمرين أوزان (A/B/C بالتناوب). الأخضر: Zone 2 مقترح (مُضاف). غيّر أيام الأوزان من الإعدادات.</p></div></details>`;
+}
+function cardioCard() {
+  return `<details class="dt"><summary>${ic('flame')} الكارديو والخطوات</summary><div class="in">
+    <div class="group-title">من الكوتش (PDF)</div><ul class="sm" style="padding-inline-start:20px;margin:0">${CARDIO.coach.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="group-title">اقتراحات مُضافة (Added) - اختيارية</div>
+    ${CARDIO.added.map(c => `<div class="orig" style="margin-top:6px"><b>${esc(c.t)}</b> <span class="badge">مُضاف</span><br>المدة: ${esc(c.mins)} · ${esc(c.freq)}<br>الشدة: ${esc(c.rpe)}<br>متى: ${esc(c.when)}</div>`).join('')}
+    <ul class="sm muted" style="padding-inline-start:20px;margin:8px 0 0">${CARDIO.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`;
+}
+function nextTarget(ex) {
+  const l = lastEntry(ex.id); if (!l) return `ابدأ بوزن خفيف: ${ex.sets}×${ex.lo}-${ex.hi} وأنت تحس أن عندك 2-3 تكرارات احتياطية.`;
+  const sg = suggestW(ex), mx = Math.max(...l.sets.map(s => s.w));
+  if (!(mx > 0)) return `الهدف: ${ex.sets}×${ex.hi} تكرار بأداء نظيف.`;
+  return sg > mx ? `الهدف الآن: ${toU(sg)} ${uW()} × ${ex.lo}+ (وصلت للحد الأعلى المرة الماضية، فزوّد ${toU(ex.inc)} ${uW()}).` : `الهدف الآن: ${toU(mx)} ${uW()} × حاول تضيف تكراراً في كل مجموعة حتى ${ex.hi}.`;
+}
 /* ---------- Focus mode ---------- */
 let restTick = 0, restFired = false;
 function startWorkout(day) {
+  if (S.session) S.session.paused = false;
   if (!S.session) {
     const dk = DAY_KEYS.includes(day) ? day : nextDay();
     S.session = { id: uid(), date: today(), day: dk, idx: 0, set: 0, phase: 'warm', log: {}, alt: {}, cur: { w: 0, r: 0 }, rest: null, prs: [], started: Date.now(), warm: [false, false, false, false] };
@@ -80,16 +102,17 @@ function paintFocus() {
     <button class="btn pri big" data-a="fWarmGo">${ic('play')} ابدأ أول تمرين</button><button class="btn ghost" data-a="fWarmGo">تخطي التسخين</button>`;
   } else if (s.phase === 'work' && ex) {
     const log = s.log[ex.id] || [], altOn = !!s.alt[ex.id], l = lastEntry(ex.id), sg = suggestW(ex), inc = ex.inc;
-    body = `<h2>${ltr(altOn ? ex.alt : ex.en)}</h2><div class="center muted sm" style="text-align:center">${esc(ex.ar)}${ex.posture ? ' - تمرين قوام' : ''}${ex.added ? ' - مُضاف' : ''}</div>
+    body = `<h2>${ltr(altOn ? ex.alt : ex.en)}</h2><div class="center muted sm" style="text-align:center">${ltr(ex.mu)} · ${esc(ex.muAr)}${ex.posture ? ' - تمرين قوام' : ''}${ex.added ? ' - مُضاف' : ''}</div>
+    <div class="cue">${ex.cues.map(c => `<div><b>${esc(c[0])}</b><br><span class="muted">${esc(c[1])}</span></div>`).join('<div style="height:6px"></div>')}</div>
     <div class="dots" aria-label="المجموعة ${s.set + 1} من ${ex.sets}">${Array.from({ length: ex.sets }, (_, i) => `<i class="${i < log.length ? 'd' : i === s.set ? 'c' : ''}"></i>`).join('')}</div>
     <div style="text-align:center"><b>مجموعة ${s.set + 1} من ${ex.sets}</b> <span class="muted">- الهدف ${ex.lo}-${ex.hi} تكرار</span></div>
-    ${l ? `<div class="note" style="text-align:center">آخر مرة: ${l.sets.map(x => toU(x.w) + '×' + x.r).join(' ، ')}${sg ? ' - المقترح: ' + toU(sg) + ' ' + uW() : ''}</div>` : '<div class="note warn" style="text-align:center">أول مرة: ابدأ بوزن خفيف وأنت تحس أن عندك 2-3 تكرارات احتياطية.</div>'}
+    ${l ? `<div class="note" style="text-align:center">آخر مرة: ${l.sets.map(x => toU(x.w) + '×' + x.r).join(' ، ')}<br>${nextTarget(ex)}</div>` : `<div class="note warn" style="text-align:center">${nextTarget(ex)}</div>`}
     <div><div class="center xs muted" style="text-align:center">الوزن (${uW()})</div><div class="stepper"><button class="btn" data-a="fStep" data-k="w" data-d="-1" aria-label="أنقص الوزن">-</button><input type="number" id="fW" inputmode="decimal" step="0.5" min="0" value="${toU(s.cur.w) || ''}" aria-label="الوزن"><button class="btn" data-a="fStep" data-k="w" data-d="1" aria-label="زوّد الوزن">+</button></div></div>
     <div><div class="center xs muted" style="text-align:center">التكرارات</div><div class="stepper"><button class="btn" data-a="fStep" data-k="r" data-d="-1" aria-label="أنقص التكرارات">-</button><input type="number" id="fR" inputmode="numeric" step="1" min="0" value="${s.cur.r || ''}" aria-label="التكرارات"><button class="btn" data-a="fStep" data-k="r" data-d="1" aria-label="زوّد التكرارات">+</button></div></div>
     ${s.lastPR ? `<div class="pr">${ic('trophy')} رقم قياسي جديد في ${esc(s.lastPR)}</div>` : ''}
     <button class="btn pri big" data-a="fDone">${ic('check')} تمت المجموعة</button>
-    <div class="row" style="justify-content:center"><button class="btn sm" data-a="fAlt">${altOn ? 'ارجع للتمرين الأصلي' : 'استخدم البديل'}</button><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.q)}">${ic('yt')} شرح</a>${s.set > 0 || s.idx > 0 ? '' : ''}<button class="btn sm ghost" data-a="fSkipEx">تخطي التمرين</button></div>
-    <p class="muted sm" style="text-align:center">${esc(ex.tip)}</p>`;
+    <div class="row" style="justify-content:center"><button class="btn sm" data-a="fAlt">${altOn ? 'ارجع للتمرين الأصلي' : 'استخدم البديل'}</button><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.q)}">${ic('yt')} Search on YouTube</a><button class="btn sm ghost" data-a="fSkipEx">تخطي التمرين</button></div>
+    `;
   } else if (s.phase === 'rest') {
     const nxt = restNext(); const left = s.rest ? Math.max(0, Math.ceil((s.rest.end - Date.now()) / 1000)) : 0;
     body = `<h2>ارتاح</h2><div class="bigtime" id="restT" role="timer" aria-live="off">${fmtT(left)}</div><div class="bar" id="restBar"><i style="width:${s.rest ? clamp((1 - left / s.rest.total) * 100, 0, 100) : 100}%"></i></div>
@@ -157,8 +180,8 @@ function lineChart(pts, goal, unit) {
 }
 function renderProgress() {
   const sub = S.ui.progSub;
-  $('#view').innerHTML = `<h1 class="title">${ic('chart')} التقدم</h1><div class="seg" role="group" aria-label="أقسام التقدم">${[['overview', 'نظرة عامة'], ['body', 'الجسم'], ['archive', 'الأرشيف']].map(x => `<button data-a="psub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div><div id="psub"></div>`;
-  ({ overview: progOverview, body: progBody, archive: progArchive })[sub]();
+  $('#view').innerHTML = `<h1 class="title">${ic('chart')} التقدم</h1><div class="seg" role="group" aria-label="أقسام التقدم">${[['overview', 'نظرة عامة'], ['body', 'الجسم']].map(x => `<button data-a="psub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div><div id="psub"></div>`;
+  ({ overview: progOverview, body: progBody })[sub]();
 }
 function progOverview() {
   const t = today(), ws = weekStart(t), cur = weeklyStats(ws), si = streakInfo();
@@ -249,15 +272,55 @@ function renderSettings() {
     <label class="f">اللون المميز<select data-s="accent">${Object.entries(ACCENTS).map(([k, v]) => `<option value="${k}" ${s.accent === k ? 'selected' : ''}>${v[2]}</option>`).join('')}</select></label>
     <label class="f">الوحدات<select data-s="units"><option value="kg" ${s.units === 'kg' ? 'selected' : ''}>كجم / سم</option><option value="lb" ${s.units === 'lb' ? 'selected' : ''}>رطل / بوصة</option></select></label></div>
     ${[['haptics', 'اهتزاز عند الإنجاز'], ['sound', 'صوت نهاية الراحة'], ['showAdded', 'إظهار التمارين المُضافة في المراجعة (RDL والسمانة)']].map(x => `<label class="row" style="margin-top:10px;min-height:44px"><input type="checkbox" data-c="${x[0]}" ${s[x[0]] ? 'checked' : ''} style="width:24px;height:24px"> ${x[1]}</label>`).join('')}</div>
-  <div class="card"><h3>${ic('download')} البيانات والنسخ الاحتياطي</h3><p class="muted sm">بياناتك تُحفظ في متصفحك فقط. صدّر نسخة بشكل دوري.</p>
-    <div class="row"><button class="btn" data-a="export">${ic('download')} تصدير JSON</button><button class="btn" data-a="import">${ic('upload')} استيراد JSON</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn bad" data-a="resetToday">${ic('undo')} إعادة ضبط اليوم فقط</button><button class="btn bad" data-a="clearAll">${ic('trash')} مسح كل البيانات</button></div></div>
-  <p class="foot">GYM OS - الإصدار 1.0 - ${storageErr ? 'التخزين: مشكلة' : 'التخزين: يعمل'}</p>`;
+  <p class="foot">GYM OS - الإصدار 2.0 - ${storageErr ? 'التخزين: مشكلة' : 'التخزين: يعمل'}</p>`;
 }
 
 /* ---------- Router / render ---------- */
-const TABS = [['today', 'اليوم', 'home'], ['meals', 'الوجبات', 'utensils'], ['train', 'التمرين', 'dumbbell'], ['progress', 'التقدم', 'chart'], ['review', 'المراجعة', 'shield'], ['settings', 'الإعدادات', 'gear']];
-const VIEWS = { today: renderToday, meals: renderMeals, train: renderTrain, progress: renderProgress, review: renderReview, settings: renderSettings };
+const TABS = [['today', 'اليوم', 'home'], ['train', 'التمرين', 'dumbbell'], ['meals', 'الوجبات', 'utensils'], ['progress', 'التقدم', 'chart'], ['more', 'المزيد', 'menu']];
+const VIEWS = { today: renderToday, meals: renderMeals, train: renderTrain, progress: renderProgress, more: renderMore };
+const MORE_ITEMS = [['review', 'shield', 'المراجعة العلمية', 'ما تم فحصه وتعديله في خطة الكوتش + الدليل'], ['archive', 'cal', 'الأرشيف', 'أيامك السابقة وملاحظاتك'], ['settings', 'gear', 'الإعدادات', 'الأهداف والمظهر والوحدات والمواعيد'], ['account', 'user', 'الحساب والمزامنة', 'سجّل الدخول لتجد بياناتك على أي جهاز'], ['data', 'download', 'النسخ الاحتياطي والبيانات', 'تصدير واستيراد ومسح']];
+function renderMore() {
+  const sub = S.ui.moreSub, back = `<button class="btn sm" data-a="moreBack" style="margin-bottom:8px">${ic('chevron')} المزيد</button>`;
+  if (sub === 'hub') {
+    const bk = backupDue();
+    $('#view').innerHTML = `<h1 class="title">${ic('menu')} المزيد</h1>${bk ? backupBanner() : ''}<div class="hub">${MORE_ITEMS.map(m => `<button data-a="moreGo" data-id="${m[0]}">${ic(m[1])}<span class="t"><b>${m[2]}</b><span class="d">${m[3]}</span></span>${ic('chevron')}</button>`).join('')}</div><p class="foot">GYM OS - الإصدار 2.0</p>`; return;
+  }
+  ({ review: renderReview, settings: renderSettings, account: renderAccount, data: renderData, archive: () => { $('#view').innerHTML = `<h1 class="title">${ic('cal')} الأرشيف</h1><div id="psub"></div>`; progArchive(); } })[sub]();
+  $('#view').insertAdjacentHTML('afterbegin', back);
+}
+/* ---------- weekly backup reminder ---------- */
+function backupDue() { const n = Object.keys(S.days).length + Object.keys(S.archive).length; return S.profile.done && n >= 3 && Date.now() - (S.backup.last || 0) > 7 * 864e5 && Date.now() > (S.backup.snooze || 0); }
+const backupBanner = () => `<div class="note warn" role="region" aria-label="تذكير النسخ الاحتياطي"><b>مرّ أسبوع على آخر نسخة احتياطية.</b> بياناتك في متصفحك${signedIn() ? ' (ومزامَنة مع حسابك)' : ''}. صدّر نسخة سريعة لتكون مطمئناً.<div class="row" style="margin-top:8px"><button class="btn sm pri" data-a="export">${ic('download')} صدّر الآن</button><button class="btn sm" data-a="backupLater">ذكّرني بعد 3 أيام</button></div></div>`;
+/* ---------- account / sync ---------- */
+function accountFormHTML() {
+  if (signedIn()) return `<div class="kv"><dt>الحساب</dt><dd><bdi class="ltr">${esc(auth.user.email)}</bdi></dd></div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-a="syncNow">${ic('undo')} زامن الآن</button><button class="btn" data-a="signOut">تسجيل الخروج</button></div>`;
+  if (sync.otpSent) return `<p class="sm">أرسلنا كوداً إلى <bdi class="ltr">${esc(sync.otpSent)}</bdi>. اكتبه هنا (6 إلى 10 أرقام). أو اضغط الرابط في الرسالة من نفس المتصفح.</p>
+    <form id="codeForm" class="fields" novalidate><label class="f">الكود<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" dir="ltr"></label><button class="btn pri" type="submit" style="align-self:end">تأكيد</button></form>
+    <p id="authMsg" class="note bad" hidden></p><button class="btn sm ghost" data-a="authReset">استخدم بريداً آخر</button>`;
+  return `<p class="sm">بدون كلمة مرور: نرسل لك كوداً على بريدك. لو فتحت التطبيق على جهاز آخر وسجّلت بنفس البريد ترجع كل بياناتك.</p>
+    <form id="authForm" class="fields" novalidate><label class="f">البريد الإلكتروني<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr"></label><button class="btn pri" type="submit" style="align-self:end">أرسل الكود</button></form><p id="authMsg" class="note bad" hidden></p>`;
+}
+function renderAccount() {
+  $('#view').innerHTML = `<h1 class="title">${ic('user')} الحساب والمزامنة</h1><div id="syncBox">${syncStatusHTML()}</div>
+  <div class="card">${accountFormHTML()}</div>
+  ${signedIn() && S.conflicts.length ? `<div class="card"><h3>${ic('alert')} نسخ مختلفة حُفظت (${S.conflicts.length})</h3><p class="muted sm">عند تعديل نفس السجل على جهازين، نحتفظ بالأحدث ونحفظ لك الآخر هنا حتى لا تضيع أي بيانات.</p>${S.conflicts.map((c, i) => `<div class="item"><div class="body" style="cursor:default;padding-inline-start:10px"><b>${esc(c.key)}</b><span>${new Date(c.at).toLocaleString('en-GB')}</span></div><button class="btn sm" data-a="restoreConflict" data-id="${i}">استرجع هذه النسخة</button><button class="btn sm ghost" data-a="dropConflict" data-id="${i}" aria-label="تجاهل">${ic('x')}</button></div>`).join('')}</div>` : ''}
+  <details class="dt"><summary>${ic('shield')} الخصوصية: ماذا يُخزَّن وأين؟</summary><div class="in"><ul class="sm" style="padding-inline-start:20px;margin:0">
+    <li>بياناتك (الأيام، التمارين، القياسات، الإعدادات، بياناتك الشخصية التي كتبتها) تبقى في متصفحك دائماً، ولا يعمل التطبيق بدون إنترنت أبداً.</li>
+    <li>عند تسجيل الدخول تُنسخ نفس البيانات إلى قاعدة بيانات Supabase الخاصة بك، ولا يقرؤها أحد غيرك (Row Level Security).</li>
+    <li>لا نجمع أي تحليلات ولا إعلانات. لا نخزّن كلمة مرور.</li>
+    <li>"حذف بياناتي من السحابة" يمسح كل سجلاتك هناك ويفصل هذا الجهاز عن الحساب، وتبقى نسختك المحلية. لحذف الحساب نفسه راسل صاحب المشروع.</li></ul></div></details>
+  ${signedIn() ? `<div class="card"><h3>${ic('trash')} منطقة الخطر</h3><button class="btn bad" data-a="deleteCloud">حذف بياناتي من السحابة</button></div>` : ''}`;
+}
+function renderData() {
+  const last = S.backup.last ? new Date(S.backup.last).toLocaleDateString('en-GB') : 'لم تُصدّر بعد';
+  $('#view').innerHTML = `<h1 class="title">${ic('download')} النسخ الاحتياطي والبيانات</h1>
+  ${backupDue() ? backupBanner() : ''}
+  <div class="card"><h3>${ic('download')} نسخة احتياطية</h3><p class="muted sm">بياناتك تُحفظ في متصفحك${signedIn() ? ' وفي حسابك' : ''}. آخر تصدير: ${last}.</p>
+    <div class="row"><button class="btn pri" data-a="export">${ic('download')} تصدير JSON</button><button class="btn" data-a="import">${ic('upload')} استيراد JSON</button></div></div>
+  <div class="card"><h3>${ic('alert')} منطقة الخطر</h3><div class="row"><button class="btn bad" data-a="resetToday">${ic('undo')} إعادة ضبط اليوم فقط</button><button class="btn bad" data-a="clearAll">${ic('trash')} مسح كل البيانات</button></div>
+    <p class="muted xs" style="margin-top:6px">يمكنك التراجع بعد المسح لثوانٍ قليلة.</p></div>`;
+}
 let focusSel = null;
 function render(resetScroll) {
   const y = window.scrollY; const tab = S.ui.tab;
@@ -267,7 +330,7 @@ function render(resetScroll) {
   window.scrollTo(0, resetScroll ? 0 : y);
   if (focusSel) { const el = $(focusSel); if (el) el.focus({ preventScroll: true }); focusSel = null; }
 }
-function setTab(t) { S.ui.tab = t; save(); render(true); }
+function setTab(t) { S.ui.tab = t; if (t === 'more') S.ui.moreSub = 'hub'; save(); render(true); }
 function applyTheme() {
   const st = S.settings, dark = st.theme === 'dark' || (st.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   const root = document.documentElement; root.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -283,7 +346,7 @@ function doClearAll() { snapshot(); S = blank(); try { localStorage.removeItem(K
 function doResetToday() { snapshot(); S.days[today()] = newDay(); delete S.archive[today()]; save(); render(); undoAction('تمت إعادة ضبط اليوم'); }
 function exportData() {
   const blob = new Blob([JSON.stringify({ app: 'gym-os', schema: SCHEMA, exportedAt: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
-  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'gym-os-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500); toast('تم تصدير النسخة الاحتياطية');
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'gym-os-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500); S.backup.last = Date.now(); save(); toast('تم تصدير النسخة الاحتياطية'); if (S.ui.tab === 'more') render();
 }
 function importData(file) {
   if (!file) return; if (file.size > 8 * 1024 * 1024) { toast('الملف كبير جداً'); return; }
@@ -307,12 +370,21 @@ document.addEventListener('click', e => {
   const keep = () => { if (b.dataset.id) focusSel = `[data-a="${a}"][data-id="${id}"]`; };
   const A = {
     sheetClose: () => closeSheet(), sheetOk: () => { const f = confirmSheet.fn; closeSheet(); if (f) f(); },
-    toggle: () => { keep(); toggleItem(id); }, open: () => openItem(id), pick: () => mealSheet(id),
-    choose: () => { const d = D(k); d.sel[b.dataset.slot] = id; if (b.dataset.go) toast('تم اختيارها لليوم'); closeSheet(); save(); render(); },
+    toggle: () => { keep(); toggleItem(id); }, open: () => openItem(id), pick: () => mealSheet(id, b.dataset.day),
+    choose: () => { const dk = b.dataset.day || k, d = D(dk), sl = b.dataset.slot; if (sl === 'w') { d.sel.w = id; } else d.sel[sl] = id; if (d.eaten[sl] && !b.dataset.day) { /* keep eaten flag */ } if (b.dataset.go) toast('تم اختيارها لليوم'); closeSheet(); save(); render(); },
     water: () => addWater(num(b.dataset.n)), posture: () => postureSheet(),
     postureTick: () => { const d = D(k); d.posture[id] = !d.posture[id]; if (POSTURE.every(p => d.posture[p.id])) toast('أكملت روتين الوضعية'); vibe(10); save(); if ($('#scrim')) { postureSheet(); } else { keep(); render(); } },
     mvd: () => { const d = D(k); d.mvd = !d.mvd; save(); render(); toast(d.mvd ? 'يوم هادئ: 3 أساسيات فقط. كفاية.' : 'رجعنا للقائمة الكاملة'); },
-    goMeals: () => { S.ui.tab = 'meals'; S.ui.mealsSub = 'plan'; save(); render(true); },
+    goMeals: () => { S.ui.tab = 'meals'; S.ui.mealsSub = 'today'; save(); render(true); },
+    setupSignIn: () => { const e = $('#setup'); if (e) e.remove(); S.ui.tab = 'more'; S.ui.moreSub = 'account'; render(true); },
+    moreGo: () => { S.ui.moreSub = id; save(); render(true); }, moreBack: () => { S.ui.moreSub = 'hub'; save(); render(true); },
+    backupLater: () => { S.backup.snooze = Date.now() + 3 * 864e5; save(); render(); },
+    signinSheet: () => signinSheet(), authReset: () => { sync.otpSent = ''; refreshAccount(); },
+    syncNow: () => { syncOnce({ force: true }); },
+    signOut: () => confirmSheet({ title: 'تسجيل الخروج؟', body: 'تبقى بياناتك على هذا الجهاز، لكنها لن تُزامَن حتى تسجّل الدخول من جديد.', ok: 'خروج', onOk: async () => { await signOut(); refreshAccount(); toast('تم تسجيل الخروج'); } }),
+    deleteCloud: () => confirmSheet({ title: 'حذف بياناتك من السحابة؟', body: 'سيتم مسح كل سجلاتك في Supabase وفصل هذا الجهاز عن الحساب. تبقى نسختك المحلية. لا يمكن التراجع عن الحذف السحابي.', ok: 'احذف من السحابة', danger: true, onOk: async () => { try { await deleteCloud(); await signOut(); toast('تم حذف بياناتك من السحابة'); } catch (e) { toast('تعذّر الحذف. تأكد من الاتصال.'); } refreshAccount(); } }),
+    restoreConflict: () => { const c = S.conflicts[+id]; try { const v = JSON.parse(c.loser); const recs = recordsOf(S); recs[c.key] = v; const n = normalize(stateFromRecords(recs, Object.assign({}, S, { schema: SCHEMA }))); if (n) { n.session = S.session; n.ui = S.ui; n.lastDate = S.lastDate; n.meta = S.meta; n.backup = S.backup; n.conflicts = S.conflicts.filter((_, i) => i !== +id); S = n; save(); render(); toast('تم استرجاع النسخة'); } } catch (e) { toast('تعذّر الاسترجاع'); } },
+    dropConflict: () => { S.conflicts.splice(+id, 1); save(); render(); },
     resetToday: () => confirmSheet({ title: 'إعادة ضبط اليوم؟', body: 'سيتم مسح تأشيرات وسجلات اليوم فقط (يمكنك التراجع بعدها).', ok: 'إعادة ضبط', danger: true, onOk: doResetToday }),
     archiveNow: () => { const sum = summarize(k); S.archive[k] = sum; save(); toast('تم حفظ اليوم في الأرشيف (' + sum.pct + '%)'); render(); },
     quick: () => { const q = QUICK[+id]; D(k).extras.push({ id: uid(), n: q.n, k: q.k, p: q.p, c: q.c, f: q.f }); toast('تمت الإضافة: ' + q.n); save(); render(); },
@@ -322,7 +394,7 @@ document.addEventListener('click', e => {
     gReset: () => { S.grocery.checked = {}; save(); render(); toast('تم تصفير علامات الشراء'); },
     startWorkout: () => startWorkout(b.dataset.day), tview: () => { trainView = id; render(); },
     delHist: () => { S.history = S.history.filter(h => h.id !== id); save(); render(); toast('تم حذف الجلسة'); },
-    fPause: () => { save(); closeFocus(); render(); toast('الجلسة محفوظة. ارجع لها في أي وقت.'); },
+    fPause: () => { if (S.session) S.session.paused = true; save(); closeFocus(); render(); toast('الجلسة محفوظة. ارجع لها في أي وقت.'); },
     fWarm: () => { const s = S.session; s.warm[+id] = !s.warm[+id]; save(); paintFocus(); }, fWarmGo: () => { const s = S.session; s.phase = 'work'; prepSet(); save(); paintFocus(); },
     fStep: () => { const s = S.session, ex = curEx(), d = +b.dataset.d; if (b.dataset.k === 'w') { const cur = num($('#fW').value) || 0, st = S.settings.units === 'lb' ? Math.max(1, toU(ex.inc)) : Math.max(0.5, ex.inc >= 2.5 ? 2.5 : ex.inc); s.cur.w = Math.max(0, fromU(cur + d * st)); } else s.cur.r = Math.max(0, (Math.round(num($('#fR').value)) || 0) + d); save(); paintFocus(); },
     fDone: () => { const s = S.session; s.cur.w = fromU(num($('#fW').value)); s.cur.r = Math.round(num($('#fR').value)); fDone(); },
@@ -339,11 +411,15 @@ document.addEventListener('click', e => {
     export: () => exportData(), import: () => $('#importFile').click(),
     clearAll: () => confirmSheet({ title: 'مسح كل البيانات؟', body: 'سيتم حذف كل شيء (الأيام، التمارين، القياسات، الإعدادات). يمكنك التراجع خلال ثوانٍ بعدها، لكن يفضّل تصدير نسخة أولاً.', ok: 'امسح كل شيء', danger: true, onOk: doClearAll })
   };
+  Object.assign(A, planActions(b));
   if (A[a]) A[a]();
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.id === 'setupForm') return submitSetup(f);
+  if (f.id === 'customForm' || f.id === 'customBulk') return submitCustom(f);
+  if (f.id === 'authForm') { const msg = $('#authMsg'); sendCode(f.elements.email.value).then(r => { if (r.ok) { refreshAccount(); toast('تم إرسال الكود'); } else if (msg) { msg.hidden = false; msg.textContent = r.msg; } }); return; }
+  if (f.id === 'codeForm') { const msg = $('#authMsg'); verifyCode(sync.otpSent, f.elements.code.value).then(r => { if (r.ok) { closeSheet(); refreshAccount(); toast('تم تسجيل الدخول. جارٍ استعادة بياناتك...'); } else if (msg) { msg.hidden = false; msg.textContent = r.msg; } }); return; }
   if (f.id === 'extraForm') { const v = n => num(f.elements[n].value); if (v('k') <= 0 && v('p') <= 0) { toast('اكتب السعرات أو البروتين'); return; } D().extras.push({ id: uid(), n: (f.elements.n.value.trim() || 'أكل إضافي').slice(0, 60), k: clamp(v('k'), 0, 5000), p: clamp(v('p'), 0, 300), c: clamp(v('c'), 0, 800), f: clamp(v('f'), 0, 400) }); save(); render(); toast('تمت الإضافة'); return; }
   if (f.id === 'foodForm') { const fd = FOODS[+f.elements.food.value], g = num(f.elements.g.value); if (!fd || g <= 0 || g > 2000) { toast('اكتب وزناً صحيحاً'); return; } const m = g / 100; D().extras.push({ id: uid(), n: fd.n.split(' - ')[0] + ' ' + g + ' جم', k: Math.round(fd.k * m), p: rnd(fd.p * m, 1), c: rnd(fd.c * m, 1), f: rnd(fd.f * m, 1) }); save(); render(); toast('تمت الإضافة'); return; }
   if (f.id === 'bodyForm') {
@@ -392,6 +468,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('focus', tickDate);
 window.addEventListener('pagehide', () => { try { save(); } catch (e) { } });
 
+function refreshAccount() { if ($('#scrim') && $('#sheetAcct')) signinSheet(); else if (S.ui.tab === 'more' && S.ui.moreSub === 'account') render(); }
+function signinSheet() { openSheet(`<div id="sheetAcct"><h3>${ic('user')} تسجيل الدخول لاستعادة بياناتك</h3><div id="syncBox">${syncStatusHTML()}</div>${accountFormHTML()}<button class="btn big" style="margin-top:10px" data-a="sheetClose">إغلاق</button></div>`, { label: 'تسجيل الدخول' }); }
 /* ---------- init ---------- */
 function buildShell() {
   $('#nav').innerHTML = TABS.map(t => `<button type="button" data-nav="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
@@ -400,10 +478,10 @@ function buildShell() {
 }
 function boot() {
   const had = (() => { try { return localStorage.getItem(KEY) !== null; } catch (e) { return false; } })();
-  load(); applyTheme(); buildShell(); paintWarn();
+  load(); applyTheme(); buildShell(); paintWarn(); syncInit();
   rollover(true);
   if (S.profile.done) render(); else { render(); renderSetup(); }
   if (!had) IDB.get().then(j => { if (!j) return; try { const n = normalize(JSON.parse(j)); if (n && n.profile.done && !S.profile.done) { S = n; save(); applyTheme(); const su = $('#setup'); if (su) su.remove(); rollover(true); render(); toast('تمت استعادة بياناتك من النسخة الاحتياطية الداخلية'); } } catch (e) { } });
-  if (S.session && S.session.date) { /* resume exactly where left off */ if (S.profile.done) openFocus(); }
+  if (S.session && S.session.date && !S.session.paused) { /* resume exactly where left off */ if (S.profile.done) openFocus(); }
 }
 boot();

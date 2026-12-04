@@ -15,14 +15,14 @@
   --accent:#113255;--on-accent:#ffffff;--accent-soft:color-mix(in srgb,var(--accent) 12%,var(--card));--on-accent-soft:var(--accent);
   --crimson:#a30008;--ok:#166534;--ok-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;--bad:#991b1b;--bad-bg:#fee2e2;--info:#1e40af;--info-bg:#dbeafe;
   --shadow:0 1px 3px rgba(15,23,42,.08);--shadow2:0 10px 30px rgba(15,23,42,.18);--ring-track:#dbe3ec;
-  --r:14px;--nav-h:64px;--focus:#0b57d0;
+  --r:12px;--nav-h:58px;--focus:#0b57d0;
 }
 [data-theme="dark"]{
-  --bg:#0b1120;--card:#131c31;--subtle:#1b2740;--input:#0f172a;--done:#162036;
-  --text:#f8fafc;--text2:#cbd5e1;--muted:#a3b1c6;--border:#2c3c5a;
-  --accent:#7db4ff;--on-accent:#06182e;--accent-soft:color-mix(in srgb,var(--accent) 18%,var(--card));--on-accent-soft:var(--accent);
-  --crimson:#ff8a8f;--ok:#86efac;--ok-bg:#0f3a28;--warn:#fcd34d;--warn-bg:#452a07;--bad:#fca5a5;--bad-bg:#4a1212;--info:#a5c8ff;--info-bg:#17305a;
-  --shadow:0 1px 3px rgba(0,0,0,.4);--shadow2:0 10px 30px rgba(0,0,0,.55);--ring-track:#26354f;--focus:#8ab4ff;
+  --bg:#0e1523;--card:#161f31;--subtle:#1e2a40;--input:#111a2b;--done:#131c2d;
+  --text:#e6ebf3;--text2:#c3cddc;--muted:#9aa9bf;--border:#2b3a55;
+  --accent:#7db4ff;--on-accent:#0a1a30;--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--card));--on-accent-soft:#a9ccff;
+  --crimson:#ff9a9f;--ok:#7fe0a3;--ok-bg:#12342a;--warn:#f3cd6a;--warn-bg:#3a2a0c;--bad:#ffb1b1;--bad-bg:#46181c;--info:#a8c9ff;--info-bg:#18305a;
+  --shadow:0 1px 2px rgba(0,0,0,.35);--shadow2:0 12px 32px rgba(0,0,0,.5);--ring-track:#273650;--focus:#8ab4ff;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
@@ -41,17 +41,17 @@ bdi,.ltr{unicode-bidi:isolate}
 /* layout shell */
 .app{display:flex;min-height:100vh;min-height:100dvh}
 .rail{display:none}
-.main{flex:1;min-width:0;padding:12px 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));max-width:980px;margin-inline:auto;width:100%}
+.main{flex:1;min-width:0;padding:10px 12px calc(var(--nav-h) + 20px + env(safe-area-inset-bottom));max-width:980px;margin-inline:auto;width:100%}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-top:env(safe-area-inset-top)}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
 .brand b{display:block;font-size:1.02rem;line-height:1.2}
 .brand small{color:var(--muted);font-size:.78rem;font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-weight:700;font-size:.82rem;white-space:nowrap}
-.nav{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(6,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
-.nav button,.rail button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:44px;border-radius:12px;font-size:.7rem;font-weight:700;padding:4px 2px}
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:2px 4px calc(2px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.nav button,.rail button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;min-width:44px;border-radius:10px;font-size:.68rem;font-weight:700;padding:3px 2px}
 .nav button[aria-current="page"],.rail button[aria-current="page"]{background:var(--accent-soft);color:var(--on-accent-soft)}
-.nav svg.i{width:22px;height:22px}
+.nav svg.i{width:20px;height:20px}
 @media(min-width:860px){
   .nav{display:none}
   .rail{display:flex;flex-direction:column;gap:6px;width:188px;flex:none;padding:18px 12px;position:sticky;top:0;height:100vh;height:100dvh;border-inline-end:1px solid var(--border);background:var(--card);overflow:auto}
@@ -60,26 +60,27 @@ bdi,.ltr{unicode-bidi:isolate}
   .main{padding:20px 24px 40px}
 }
 /* surfaces */
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.card h2,.card h3{font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.card h2,.card h3{font-size:1rem;display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .card h2 svg,.card h3 svg{color:var(--accent)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 .grid2{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
 .muted{color:var(--muted)}.sm{font-size:.85rem}.xs{font-size:.78rem}
-.title{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+.title{font-size:1.15rem;font-weight:800;margin-bottom:8px}
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-weight:700;transition:transform .1s,background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;font-size:.92rem;border-radius:12px;border:1px solid var(--border);background:var(--subtle);color:var(--text);font-weight:700;transition:transform .1s,background .15s}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
 .btn.ghost{background:transparent}
-.btn.big{min-height:56px;font-size:1.1rem;border-radius:14px;width:100%}
+.btn.big{min-height:50px;font-size:1rem;border-radius:12px;width:100%}
+.btn.sm{min-height:44px;min-width:44px;padding:4px 12px;font-size:.85rem}
 .btn.icon{width:44px;padding:0}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 /* form */
-input[type=text],input[type=number],input[type=date],input[type=time],input:not([type]),select,textarea{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;max-width:100%}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],input[type=search],input[type=month],input:not([type]),select,textarea{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;max-width:100%}
 input[type=number]{direction:ltr;text-align:center}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 select option{background:var(--card);color:var(--text)}
@@ -87,7 +88,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88
 .fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 /* tabs */
 .seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:thin}
-.seg button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-weight:700;color:var(--text2)}
+.seg button{flex:none;min-height:44px;padding:6px 14px;font-size:.9rem;border-radius:999px;border:1px solid var(--border);background:var(--card);font-weight:700;color:var(--text2)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 /* badges */
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--info-bg);color:var(--info);white-space:nowrap}
@@ -96,29 +97,33 @@ label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88
 .bar{height:10px;border-radius:99px;background:var(--subtle);border:1px solid var(--border);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s}
 .bar.over i{background:var(--crimson)}
-.ringbox{position:relative;width:132px;height:132px;flex:none}
+.ringbox{position:relative;width:92px;height:92px;flex:none}
 .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
 [dir=rtl] .ringbox svg{transform:rotate(-90deg) scaleY(-1)}
 .ringbox .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.1}
-.ringbox .tx b{font-size:1.7rem}.ringbox .tx span{font-size:.75rem;color:var(--muted);font-weight:700}
+.ringbox .tx b{font-size:1.25rem}.ringbox .tx span{font-size:.75rem;color:var(--muted);font-weight:700}
 .ring-track{stroke:var(--ring-track)}.ring-fill{stroke:var(--accent);transition:stroke-dashoffset .5s}
 /* next action */
-.next{background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.next{background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .next small{opacity:.9;font-weight:700}
-.next h2{font-size:1.25rem;margin:0;display:block}
+.next h2{font-size:1.1rem;margin:0;display:block}
 .next .btn{background:var(--card);color:var(--text);border-color:transparent}
 /* checklist */
-.group-title{font-size:.8rem;font-weight:800;color:var(--muted);margin:12px 0 6px;letter-spacing:.02em}
-.item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);margin-bottom:8px;transition:opacity .25s,background .25s}
-.item .cb{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--muted);background:var(--input);display:grid;place-items:center;color:transparent;padding:0}
-.item .body{flex:1;min-width:0;text-align:start;background:none;border:0;padding:4px 0;min-height:44px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
-.item .body b{font-weight:700;overflow-wrap:anywhere}
-.item .body span{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.group-title{font-size:.78rem;font-weight:800;color:var(--muted);margin:10px 0 4px;letter-spacing:.02em}
+.item{display:flex;align-items:center;gap:4px;padding:2px 10px 2px 4px;border:1px solid var(--border);border-radius:10px;background:var(--card);margin-bottom:6px;transition:opacity .25s,background .25s;min-height:48px}
+.item .cb{flex:none;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0;position:relative;color:transparent;border-radius:10px}
+.item .cb::before{content:"";position:absolute;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);background:var(--input);transition:background .15s,border-color .15s}
+.item .cb svg{position:relative;width:16px;height:16px;stroke-width:3}
+.item .body{flex:1;min-width:0;text-align:start;background:none;border:0;padding:2px 0;min-height:44px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.item .body b{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.item .body span{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
 .item.is-done{opacity:.6;background:var(--done)}
 .item.is-done .body b{text-decoration:line-through}
 .item.is-done .body span{color:var(--text)}
-.item.is-done .cb{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.item.pop .cb{animation:pop .3s}
+.item.is-done .cb{color:var(--on-accent)}
+.item.is-done .cb::before{background:var(--accent);border-color:var(--accent)}
+.item .cb:focus-visible{outline-offset:-2px}
+.item.pop .cb::before{animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.18)}}
 .item.optional{border-style:dashed}
 /* meal picker, sheets */
@@ -126,11 +131,11 @@ label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88
 .sheet{background:var(--card);color:var(--text);width:100%;max-width:560px;max-height:88dvh;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow2)}
 @media(min-width:720px){.scrim{align-items:center}.sheet{border-radius:20px}}
 .sheet h3{font-size:1.15rem;margin-bottom:10px;display:block}
-.opt{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--card);width:100%;text-align:start;display:block}
+.opt{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:6px;background:var(--card);width:100%;text-align:start;display:block}
 .opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .macros{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 details.dt{border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--card)}
-details.dt>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+details.dt>summary{cursor:pointer;padding:8px 12px;font-weight:700;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
 details.dt>summary::-webkit-details-marker{display:none}
 details.dt>summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
 details.dt[open]>summary::after{transform:rotate(-135deg)}
@@ -190,6 +195,31 @@ th{background:var(--subtle)}
 @media print{.nav,.rail,.toast{display:none}}
 .brand{white-space:nowrap}
 
+/* header status + hub + planner */
+.syncchip{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+.syncchip[data-s=offline],.syncchip[data-s=unconfigured]{background:var(--warn-bg);color:var(--warn)}
+.syncchip[data-s=error],.syncchip[data-s=expired]{background:var(--bad-bg);color:var(--bad)}
+.hub{display:grid;gap:8px}
+.hub button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);text-align:start;min-height:56px;width:100%}
+.hub button .t{flex:1;min-width:0}.hub button b{display:block}.hub button span.d{font-size:.8rem;color:var(--muted)}
+.hub svg.i{color:var(--accent);width:22px;height:22px}
+.warnbar{background:var(--bad-bg);color:var(--bad);border-bottom:1px solid var(--bad);padding:8px 12px;font-weight:700;font-size:.9rem}
+.daycard{border-inline-start:4px solid var(--accent)}
+.daycard.low{border-inline-start-color:var(--warn)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.mini div{background:var(--subtle);border-radius:8px;padding:4px 6px;font-size:.74rem;text-align:center;line-height:1.3}
+.mini b{display:block;font-size:.95rem}
+.mealrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border)}
+.mealrow .t{flex:1;min-width:0;font-size:.88rem}.mealrow .t small{display:block;color:var(--muted)}
+.cue{background:var(--subtle);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:.88rem}
+.cue b{direction:ltr;display:inline-block;unicode-bidi:isolate}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.week div{border:1px solid var(--border);border-radius:8px;padding:4px 2px;text-align:center;font-size:.7rem;line-height:1.25;background:var(--card);min-height:54px}
+.week div b{display:block;font-size:.76rem}
+.week .t{background:var(--accent-soft);border-color:var(--accent)}
+.week .c{background:var(--ok-bg);border-color:var(--ok)}
+textarea{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;width:100%;max-width:100%;font:inherit}
+
 </style>
 </head>
 <body>
@@ -200,6 +230,7 @@ th{background:var(--subtle)}
   <div class="main">
     <header class="topbar">
       <div class="brand"><b>GYM OS</b></div><span class="sp"></span>
+      <span id="syncChip" class="syncchip" hidden></span>
       <span id="saveTime" class="muted xs" role="status" aria-live="polite"></span>
       <button type="button" id="saveBtn" class="btn sm" aria-label="حفظ الآن"></button>
       <button type="button" id="themeBtn" class="btn sm" aria-label="تبديل المظهر"></button>
@@ -250,11 +281,11 @@ const OPTIONS = [
   { id: 'L1', slot: 'l', name: 'مكرونة بالطماطم + صدور فراخ', kcal: 665, p: 57, c: 76, f: 12,
     ing: '90 جم مكرونة نيئة + 150 جم عصير طماطم + ملعقة صغيرة صلصة + 200 جم صدور فراخ + 5 جم زيت زيتون + سلطة',
     how: 'اسلق المكرونة 8 دقائق وصفّها. في حلة صغيرة شوّح فص ثوم في نصف الزيت وأضف الطماطم والصلصة والزعتر والملح 6 دقائق ثم قلّب المكرونة فيها. شوّح الفراخ المتبلة بملح وفلفل وبابريكا على طاسة ساخنة 4 دقائق لكل جانب.' },
-  { id: 'L2', slot: 'l', name: 'مكرونة بالطماطم + كبدة فراخ', kcal: 675, p: 56, c: 80, f: 14, tag: 'weekly', adj: true,
+  { id: 'L2', slot: 'l', name: 'مكرونة بالطماطم + كبدة فراخ', kcal: 675, p: 56, c: 80, f: 14, tag: 'liver', adj: true,
     ing: '90 جم مكرونة نيئة بصلصة الطماطم + 100 جم كبدة فراخ + 110 جم صدور فراخ + بصل وفلفل وثوم + 5 جم زيت زيتون + خل وليمون',
     how: 'حضّر المكرونة بالطماطم كما سبق. في طاسة ساخنة جداً ضع الزيت والكبدة وقلّب 3 دقائق حتى يتغير لونها، ثم أضف البصل والفلفل والثوم والكمون والخل وغطّها 6 دقائق على نار متوسطة وأضف الليمون قبل التقديم. الصدور تُشوّح بجانبها 4 دقائق لكل جانب.',
     orig: { kcal: 690, p: 53, c: 77, f: 17, ing: '220 جم كبدة فراخ (بدل 100 جم كبدة + 110 جم صدور)' },
-    reason: '220 جم كبدة فراخ تعطي نحو 7,000 ميكروجرام فيتامين A جاهز (وفق جداول USDA، وبعض الجداول أعلى) مقابل حد أعلى آمن 3,000 ميكروجرام/يوم. خُفّضت الكبدة إلى 100 جم، مرة واحدة أسبوعياً بحد أقصى، وعُوّض البروتين بصدور فراخ.',
+    reason: '220 جم كبدة فراخ تعطي نحو 7,000 ميكروجرام فيتامين A جاهز (وفق جداول USDA، وبعض الجداول أعلى) مقابل حد أعلى آمن 3,000 ميكروجرام RE/يوم (EFSA 2024). خُفّضت الكبدة إلى 100 جم وعُوّض البروتين بصدور فراخ. حتى 100 جم قد تقارب الحد اليومي كله، وEFSA ترى الأمان عند مرة شهرياً أو أقل، فأكّد التكرار مع الكوتش أو الطبيب.',
     flag: true },
   { id: 'L3', slot: 'l', name: 'فراخ تكا بالطاسة + أرز أبيض', kcal: 675, p: 56, c: 82, f: 12,
     ing: '220 جم صدور فراخ شرائح + ملعقة زبادي + 100 جم أرز نيء + 5 جم زيت زيتون + سلطة',
@@ -402,12 +433,6 @@ const PDF_GROCERY_TOTAL = 1375;
 /* ---------------------------- Review (what was checked / adjusted) ---------------------------- */
 /* status: ok | adjusted | confirm | note */
 const REVIEW = [
-  { id: 'r-liver', st: 'confirm', area: 'تغذية', title: 'الكبدة: 220 جم في الغداء رقم 2',
-    coach: 'كبدة فراخ 220 جم في وجبة الغداء (وتظهر في قائمة المشتريات: 0.5 كجم كبدة أو وراك).',
-    app: '100 جم كبدة كحد أقصى، مرة واحدة أسبوعياً، مع 110 جم صدور فراخ لتعويض البروتين (675 سعرة | 56 ب | 80 ك | 14 د).',
-    why: 'كبدة الفراخ غنية جداً بفيتامين A الجاهز: 3,296 ميكروجرام RAE/100 جم في جداول USDA، وجداول أخرى تعطي 9,000-10,000 ميكروجرام/100 جم. الحد الأعلى الآمن للبالغين 3,000 ميكروجرام/يوم، فحصة 220 جم تتجاوزه بمرتين إلى سبع مرات. التكرار المتواصل قد يسبب تسمماً مزمناً بفيتامين A.',
-    src: 'IOM/NIH Vitamin A UL (3,000 mcg RAE) وEFSA؛ USDA FoodData Central؛ جداول تركيب الغذاء (قيم الكبدة)',
-    verify: 'لم أتحقق من نص EFSA مباشرة على الإنترنت؛ الحد 3,000 ميكروجرام معروف في IOM/EFSA. أكّد مع الكوتش أو الطبيب (خصوصاً مع أي مكملات فيها فيتامين A أو أي حالة كبدية).' },
   { id: 'r-cover', st: 'adjusted', area: 'تغذية', title: 'اختيار أي خيار لا يضمن 2,050 سعرة و160 جم بروتين',
     coach: 'الـ PDF يقول: اختر خياراً واحداً من كل وجبة لتحقق ~2,050 سعرة و160 جم بروتين.',
     app: 'إعادة حساب كل الخيارات: اليوم المتوسط ≈ 1,947 سعرة و148 جم بروتين، ونطاق الأيام الممكنة 1,690-2,160 سعرة و118-173 جم بروتين. أضفت عداداً حياً للفجوة مع اقتراحات تعبئة سريعة (بيضة، قريش، زبادي، تونة).',
@@ -435,54 +460,97 @@ const REVIEW = [
     app: '30-40 جم بروتين + كارب خلال ساعتين.',
     why: 'الجرعة المثلى للوجبة ≈ 0.25-0.4 جم/كجم (20-40 جم لمعظم الناس). الأهم هو إجمالي اليوم، فالفرق بسيط ولا ضرر في 45 جم.',
     src: 'ISSN Position Stand: Protein and Exercise (2017); Schoenfeld & Aragon 2018' },
-  { id: 'r-zinc', st: 'note', area: 'مكملات وتوقيت', title: 'حد الزنك الآمن',
-    coach: 'تجنب تجاوز 40 مجم زنك يومياً.',
-    app: 'الـ 40 مجم هو الحد الأعلى الأمريكي (IOM). الحد الأوروبي (EFSA) أقل: 25 مجم/يوم من كل المصادر.',
-    why: 'لا يغيّر الخطة لأن الزنك الإضافي مُلغى أصلاً. أكّد ذلك إن كنت تتناول مالتي فيتامين.', src: 'IOM 2001؛ EFSA 2014 (من الذاكرة، لم أتحقق منه أونلاين)' },
-  { id: 'r-omega', st: 'note', area: 'مكملات وتوقيت', title: 'الأوميجا 3: الجرعة المقصودة',
-    coach: '1,000-2,000 مجم أوميجا 3 + 2,000 وحدة فيتامين د3 مع وجبة فيها دهون.',
-    app: 'اقرأ على العبوة مجموع EPA+DHA (وليس وزن الكبسولة). 2,000 وحدة د3 (50 ميكروجرام) أقل من الحد الأعلى الأوروبي 100 ميكروجرام.',
-    why: 'كبسولة 1,000 مجم زيت سمك قد تحتوي 300 مجم EPA+DHA فقط. الجرعة الفعالة قريبة من 250-500 مجم/يوم لمعظم البالغين (EFSA).',
-    src: 'EFSA 2012 (EPA+DHA) وEFSA 2012 (فيتامين د) — من الذاكرة' },
-  { id: 'r-caffeine', st: 'ok', area: 'مكملات وتوقيت', title: 'القهوة قبل التمرين وقطع الكافيين قبل النوم 8 ساعات',
-    coach: 'فنجان قهوة سادة قبل التمرين بـ 45 دقيقة، ولا كافيين قبل النوم بأقل من 8 ساعات.',
-    app: 'متوافق مع ISSN (3-6 مجم/كجم قبل التمرين بنحو 60 دقيقة) وتجنب الكافيين قبل النوم بـ 8-9 ساعات.',
-    why: 'فنجان قهوة نحو 80-100 مجم، أقل بكثير من حد EFSA للأمان (400 مجم/يوم).', src: 'ISSN Position Stand: Caffeine and Exercise Performance (2021)', verify: 'تأكدت من وجود الورقة، لكن الأرقام الدقيقة من ذاكرتي.' },
-  { id: 'r-creatine', st: 'ok', area: 'مكملات وتوقيت', title: 'الكرياتين 5 جم يومياً',
-    coach: '5 جم كرياتين مونوهيدرات يومياً في أي وقت.',
-    app: 'متوافق مع ISSN (3-5 جم يومياً). مع الاحتياط: استشر الطبيب إن كان لديك مرض كلوي.', why: 'لا تعديل.', src: 'ISSN Position Stand: Creatine (2017)' },
-  { id: 'r-water', st: 'note', area: 'تغذية', title: 'الماء والخطوات والألياف غير مذكورة في الـ PDF',
-    coach: 'لا تحديد لكمية الماء أو الخطوات أو الألياف.',
-    app: 'الماء 3.5 لتر (14 كوب × 250 مل) كما اتفقنا، وهو قابل للتعديل. الخطوات 8,000+ يومياً (اختياري). الألياف في الخيارات ≈ 20-30 جم/يوم (حسابي) وهي عند الحد الأدنى للتوصية (25 جم).',
-    why: 'أرقام مُضافة وليست من الكوتش. المرجع الأوروبي للسوائل الكلية 2.5 لتر/يوم للرجال (يشمل ماء الطعام) وتزيد مع التعرق والتمرين، فـ 3.5 لتر آمنة لشخص نشيط. لو شعرت بصداع أو غثيان من كثرة الماء قلّلها. الخطوات 7,000-10,000 مرتبطة بصحة أفضل. زد الخضار والفول والعدس والفاكهة لرفع الألياف.',
-    src: 'EFSA 2010 (water & fibre DRVs) — من الذاكرة، لم أتحقق منها أونلاين' },
   { id: 'r-targets', st: 'note', area: 'تغذية', title: 'هدف الكارب (218 جم) والدهون (60 جم)',
     coach: 'الـ PDF يحدد السعرات والبروتين فقط.',
     app: 'الكارب والدهون مضافان من الاتفاق: 160×4 + 218×4 + 60×9 = 2,052 سعرة. الدهون 60 جم تعني ~0.7 جم/كجم (أعلى من الحد الأدنى 0.5 جم/كجم للصحة الهرمونية).',
     why: 'الأرقام قابلة للتعديل من الإعدادات. بعض الأيام الممكنة في الـ PDF تنزل لـ 35 جم دهون فقط، فلا تقلل الزيت والسوداني أكثر من اللازم.',
     src: 'حساب مباشر؛ ISSN/ACSM (دهون ≥ 0.5 جم/كجم)' },
+  { id: 'r-liver', st: 'confirm', area: 'تغذية', title: 'الكبدة: 220 جم في الغداء رقم 2 (فيتامين A)',
+    coach: 'كبدة فراخ 220 جم في وجبة الغداء رقم 2 (وفي قائمة المشتريات: 0.5 كجم كبدة أو وراك).',
+    app: 'الوجبة المعدّلة فيها 100 جم كبدة + 110 جم صدور. التطبيق لا يختارها تلقائياً في المخطط أبداً، وعليها علامة "أكّد مع الكوتش/الطبيب". الأفضل الاتفاق مع الكوتش على تكرارها: EFSA ترى أن الأوروبيين لن يتجاوزوا الحد الآمن لو أكلوا الكبدة مرة في الشهر أو أقل.',
+    why: 'حدّ EFSA الأعلى المحدّث (2024) لفيتامين A الجاهز للبالغين هو 3,000 ميكروجرام RE/يوم (الوحدة RE وليست RAE، والوحدتان غير متطابقتين). كبدة الفراخ النيئة تقارب 3,300 ميكروجرام RAE لكل 100 جم في جداول USDA، فـ 100 جم وحدها قد تساوي الحد اليومي كله و220 جم ضعفه تقريباً. الأثر الحرج المعتمد هو التشوّه الجنيني (للنساء الحوامل)، لكن الاستهلاك المتكرر يضيف عبئاً على الكبد. EFSA تنصح بعدم أكل الكبد لمن تخطط للحمل أو حامل.',
+    src: 'EFSA Journal 2024: Scientific opinion on the tolerable upper intake level for preformed vitamin A and beta-carotene (تحققت منه عبر بحث)؛ USDA FoodData Central (رقم الكبدة من ذاكرتي ولم أعد فتح الجدول)',
+    verify: 'قرار تكرار الكبدة (مرة أسبوعياً كما في الـ PDF أو أقل) يجب أن يتأكد منه الكوتش أو الطبيب، خصوصاً لو تتناول فيتامين A أو أدوية للبشرة (isotretinoin).' },
+  { id: 'r-zinc', st: 'note', area: 'مكملات وتوقيت', title: 'حد الزنك الآمن',
+    coach: 'تجنب تجاوز 40 مجم زنك يومياً.',
+    app: 'الرقم 40 مجم هو الحد الأعلى الأمريكي (IOM). الحد الأوروبي 25 مجم/يوم من كل المصادر وهو من لجنة SCF عام 2003.',
+    why: 'تصحيح لما كتبته سابقاً: رقم 25 مجم ليس من EFSA 2014. رأي EFSA 2014 وضع احتياجات الزنك (PRI) ولم يحدد حداً أعلى جديداً. لو تتناول مالتي فيتامين أو زنك منفصلاً اجمع كل المصادر والتزم بالأقل (25 مجم) ما لم يقل طبيبك غير ذلك.',
+    src: 'SCF 2003 (Opinion on the tolerable upper intake level of zinc)؛ IOM 2001؛ EFSA 2014 DRV (بلا حد أعلى) - تحققت عبر بحث وملخصات ثانوية' },
+  { id: 'r-omega', st: 'note', area: 'مكملات وتوقيت', title: 'الأوميجا 3 وفيتامين د3',
+    coach: '1,000-2,000 مجم أوميجا 3 + 2,000 وحدة فيتامين د3 مع وجبة فيها دهون.',
+    app: 'اقرأ على العبوة مجموع EPA+DHA (وليس وزن الكبسولة). EFSA: 250 مجم/يوم من EPA+DHA كافية لصحة القلب للبالغين الأصحاء. فيتامين د3 2,000 وحدة = 50 ميكروجرام، وهو نصف الحد الأعلى 100 ميكروجرام (4,000 وحدة).',
+    why: 'كبسولة 1,000 مجم زيت سمك قد تحوي 300 مجم EPA+DHA فقط، والجرعات العلاجية (2-4 جم EPA+DHA) تخص حالات يحددها الطبيب. في الغالب لا ضرر من أخذ ما كتبه الكوتش، لكن لا تزد.',
+    src: 'EFSA 2010 DRV for fats (250 mg EPA+DHA)؛ EFSA 2012/2023 vitamin D UL = 100 µg/day (تحققت عبر بحث)' },
+  { id: 'r-caffeine', st: 'ok', area: 'مكملات وتوقيت', title: 'القهوة قبل التمرين وقطع الكافيين قبل النوم 8 ساعات',
+    coach: 'فنجان قهوة سادة قبل التمرين بـ 45 دقيقة، ولا كافيين قبل النوم بأقل من 8 ساعات.',
+    app: 'متوافق. فنجان قهوة (80-100 مجم تقريباً) أقل من حد EFSA للجرعة الواحدة (200 مجم ≈ 3 مجم/كجم) ومن الحد اليومي (400 مجم). ISSN 2021: 3-6 مجم/كجم قبل التمرين بنحو 60 دقيقة (الشائع) تحسّن الأداء.',
+    why: 'EFSA تذكر أن 100 مجم قد تقلل جودة النوم عند البعض لو قريبة من النوم، فقطع الكافيين قبل النوم بـ 8 ساعات قرار سليم. لا تتجاوز 400 مجم يومياً من كل المصادر.',
+    src: 'EFSA Journal 2015: Scientific opinion on the safety of caffeine؛ Guest et al., ISSN position stand: caffeine and exercise performance, JISSN 2021 (تحققت من الملخصات عبر بحث)' },
+  { id: 'r-creatine', st: 'ok', area: 'مكملات وتوقيت', title: 'الكرياتين 5 جم يومياً',
+    coach: 'كرياتين مونوهيدرات 5 جم يومياً (بدون تحميل).',
+    app: 'متوافق مع موقف ISSN: الكرياتين مونوهيدرات من أكثر المكملات دراسة وأماناً للأصحاء. جرعة 3-5 جم يومياً مستخدمة بدون تحميل، وقد يحتاج الرياضيون الأكبر وزناً 5-10 جم.',
+    why: 'قد يزيد وزن الجسم 1-2 كجم في البداية (ماء داخل العضل) وهذا ليس دهوناً. اشرب ماء كفاية. من لديه مرض كلى يسأل الطبيب أولاً.',
+    src: 'Kreider et al., ISSN position stand: safety and efficacy of creatine supplementation, JISSN 2017 (تحققت من وجود الورقة وبيان الأمان؛ لم أقرأ نص الجرعة الحرفي وأعدت صياغتها من الملخصات)' },
+  { id: 'r-water', st: 'note', area: 'تغذية', title: 'الماء والخطوات والألياف غير مذكورة في الـ PDF',
+    coach: 'لا تحديد لكمية الماء أو الخطوات أو الألياف.',
+    app: 'الماء 3.5 لتر (14 كوب × 250 مل) كما اتفقنا وهو قابل للتعديل. الخطوات 8,000+ (اختياري). الألياف في الخيارات حوالي 20-30 جم/يوم (حسابي) أي قرب الحد الأدنى للتوصية 25 جم.',
+    why: 'أرقام مُضافة وليست من الكوتش. EFSA 2010: الاحتياج الكلي للسوائل 2.5 لتر/يوم للرجال و2.0 للنساء (يشمل ماء الطعام) في ظروف حرارة وجهد معتدلين، وتزيد مع الحر والتمرين، فـ 3.5 لتر مقبولة لشخص نشيط ولا تستلزم الإجبار. لو شعرت بصداع أو غثيان من كثرة الماء قلّلها. الألياف: EFSA ترى 25 جم/يوم كافية لانتظام الأمعاء، فأكثر من الخضار والبقوليات والفاكهة. الخطوات: بيانات Paluch 2022 تقول إن المزيد من الخطوات يرتبط بانخفاض تدريجي في الوفيات.',
+    src: 'EFSA Journal 2010 (DRV for water؛ DRV for carbohydrates & fibre)؛ Paluch et al., Lancet Public Health 2022 (تحققت من الاستنتاج العام؛ لم أتحقق من أرقام الحد الأعلى للفائدة حسب العمر)' },
   { id: 'r-volume', st: 'adjusted', area: 'تمرين', title: 'عدد المجموعات الأسبوعية لكل عضلة',
-    coach: '3 أيام Full Body: 3 مجموعات لكل تمرين.',
-    app: 'الحساب: صدر 9، ظهر 9، أرجل أمامية 6، كتف جانبي+أمامي ~6، كتف خلفي 6، بطن 6، بايسبس 3 (+9 ظهر)، ترايسبس 3 (+ ضغط الصدر)، خلفيات أرجل 3 فقط، سمانة 3 فقط. أضفت RDL بالدمبل (يوم A) وسمانة (يوم B) لرفع الخلفيات والسمانة إلى 6.',
-    why: 'مراجعة Schoenfeld (2017) وجدت علاقة متدرجة بين حجم التمرين الأسبوعي والتضخم، مع مرجع نحو 10 مجموعات/عضلة كحد جيد. 3 مجموعات أقل من الحد الأدنى الفعّال. التمرينان المضافان اختياريان ويمكن إخفاؤهما من الإعدادات.',
-    src: 'Schoenfeld, Ogborn & Krieger 2017 (J Sports Sci)', verify: 'تحققت من الدراسة عبر بحث. توزيع الـ 10 مجموعات مرجع وليس حداً صارماً.' },
+    coach: 'كل تمرين 3 مجموعات (فخذ خلفي وسمانة مرة واحدة أسبوعياً: 3 مجموعات فقط، والكتف الجانبي مرة واحدة).',
+    app: P => { const w = weeklySets(S.settings.showAdded); return 'المجموعات المباشرة/مع العضلات المساعدة بالأسبوع: ' + Object.keys(GROUPS).map(g => GROUPS[g] + ' ' + w[g].d + '/' + Math.round(w[g].f * 10) / 10).join('، ') + '. التعديلات: RDL بالدمبل يوم A (الفخذ الخلفي 6)، وسمانة أكثر يوم B (6)، وتمرين الكتف الجانبي يوم C.'; },
+    why: 'ورقة Schoenfeld 2017 (meta-analysis) تظهر علاقة جرعة-استجابة: كلما زادت المجموعات الأسبوعية زاد التضخم، والمراجع المتداولة تضع حوالي 10-20 مجموعة أسبوعياً لكل عضلة للتضخم الأمثل (الرقم من ذاكرتي ولم أستخرجه من النص). ورقة Pelland 2024 (preprint لم تُراجع بعد) تقول إن المنحنى له عوائد متناقصة. لمبتدئ في عجز سعرات، 6-12 مجموعة فعّالة مناسبة، ولو شعرت بتعافٍ ممتاز بعد 4-6 أسابيع زد مجموعة أو اثنتين لعضلة متأخرة.',
+    src: 'Schoenfeld, Ogborn, Krieger 2017 J Sports Sci (تحققت من وجودها وملخصها)؛ Pelland et al. 2024 preprint SportRxiv (تحققت من وجودها دون أرقامها)؛ حسابي من الخطة (tools + weeklySets)' },
+  { id: 'r-freq', st: 'adjusted', area: 'تمرين', title: 'تكرار تدريب كل عضلة (مرتين أسبوعياً على الأقل)',
+    coach: 'ثلاثة أيام جسم كامل. الفخذ الخلفي والسمانة والكتف الجانبي كانت تُدرَّب مرة واحدة أسبوعياً.',
+    app: 'بعد التعديل: الفخذ الخلفي (A+B)، السمانة (B+C)، الكتف الجانبي (B+C)، الصدر والظهر 3 مرات، الأمامي والبطن مرتين.',
+    why: 'Schoenfeld 2016 (meta-analysis): تدريب العضلة مرتين أسبوعياً على الأقل أفضل من مرة، مع أن تحليلات لاحقة ترى أن الفرق يضعف عند تساوي إجمالي المجموعات. فالمهم إجمالي المجموعات وتوزيعها المنطقي.',
+    src: 'Schoenfeld, Ogborn, Krieger 2016 Sports Med (تحققت)؛ Grgic et al. (تحققت من الاستنتاج عبر ملخص ثانوي)' },
   { id: 'r-prog', st: 'adjusted', title: 'زيادة الأوزان بمقدار 2.5 كجم دائماً', area: 'تمرين',
-    coach: 'عند الوصول لأعلى عدد تكرارات في كل المجموعات: ارفع الوزن 2.5 كجم.',
-    app: 'أصغر زيادة متاحة: 5 كجم للأرجل (Leg Press / Extension / Curl)، 2.5 كجم للآلات والكابل، 1-2 كجم للدمبل.',
-    why: 'زيادة 2.5 كجم على الـ Leg Press بسيطة جداً، وقفزة 2.5 كجم على دمبل الكتف الجانبي (1 كجم زيادة طبيعية) كبيرة جداً.',
-    src: 'مبدأ Double Progression؛ ممارسات ACSM للمبتدئين' },
+    coach: 'زيادة 2.5 كجم عند الوصول لأعلى عدد تكرارات في كل المجموعات.',
+    app: 'Double Progression بزيادة مختلفة لكل تمرين: 5 كجم لتمارين الأرجل على الماكينات، 2.5 كجم للآلات والكابل، 1-2 كجم للدمبل. التطبيق يقترح لك الوزن التالي تلقائياً من آخر جلسة.',
+    why: 'نفس القفزة 2.5 كجم كبيرة جداً على دمبل 8 كجم (زيادة 30%) وصغيرة على Leg Press. التدرج المنطقي يحافظ على نطاق التكرارات.',
+    src: 'ACSM position stand on resistance training progression (2009) - من الذاكرة، لم أتحقق منه أونلاين' },
   { id: 'r-deload', st: 'adjusted', area: 'تمرين', title: 'لا يوجد أسبوع تخفيف (Deload)',
-    coach: 'لم تُذكر فترات راحة نشطة.',
-    app: 'أُضيف: كل 6-8 أسابيع أسبوع بأوزان أخف 10-15% أو مجموعتين بدل 3، وأول أسبوعين بـ RIR 3 لتعلم الحركات.',
-    why: 'للمبتدئ مع ضغط الدراسة والنوم المتقطع، التخفيف الدوري يقلل الإرهاق وخطر الإصابة.', src: 'ACSM Position Stand: Progression Models in Resistance Training (2009)' },
-  { id: 'r-rest', st: 'ok', area: 'تمرين', title: 'فترات الراحة والتكرار الأسبوعي',
-    coach: 'راحة 2 دقيقة للتمارين المركبة، 60-90 ثانية للعزل. 3 أيام Full Body.',
-    app: 'مناسب. كل عضلة تُدرَّب 3 مرات أسبوعياً (تكرار جيد للمبتدئ) وتوازن الدفع/السحب ممتاز (9 سحب مقابل 9 دفع).',
-    why: 'راحة ≥ 2 دقيقة للمركبة تحافظ على الأداء والتضخم.', src: 'Schoenfeld et al. 2016 (rest intervals); ISSN' },
-  { id: 'r-order', st: 'note', area: 'تمرين', title: 'ترتيب تمارين يوم C',
-    coach: 'يوم C يبدأ بتمرين عزل (Leg Extension ثم Pec Deck) قبل السحب المركب.',
-    app: 'لم أغير الترتيب. إن كنت قوياً في السحب فبدّل لتبدأ بـ Chest-Supported Row.',
-    why: 'الأفضل وضع التمارين المركبة أولاً، لكن الفرق صغير لمبتدئ بأحمال خفيفة.', src: 'Simão et al. 2012 (exercise order)' },
+    coach: 'لا ذكر لأسبوع تخفيف.',
+    app: 'مُضاف كاقتراح: ' + 'كل 6 أسابيع تقريباً أو عند تعثر الأوزان مع نوم سيئ: أسبوع بنصف المجموعات ونفس التمارين وأوزان أخف بحوالي 10%.',
+    why: 'مدربو القوة والبناء يبرمجون الـ deload عادة لمدة 5-7 أيام كل 4-6 أسابيع (دراسة مقابلات مدربين 2022)، وحدّثت إجماع Delphi 2023 وبحث استبياني 2024 هذه الممارسة، لكن لا توجد تجارب سريرية تثبت الفائدة بعد. تعامل معه كأداة تعافٍ اختيارية وليس إلزامية.',
+    src: 'Bell et al. 2023 Sports Med Open (Delphi consensus)؛ Rogerson et al. 2024 Sports Med Open (survey)؛ Bell et al. 2022 Front Sports Act Living (coach interviews) - تحققت من الملخصات' },
+  { id: 'r-rest', st: 'ok', area: 'تمرين', title: 'فترات الراحة (دقيقتان للمركب و60 ثانية للعزل)',
+    coach: 'راحة دقيقتان للتمارين المركبة و60-90 ثانية للعزل.',
+    app: 'كما هي. لو تشعر أن أداء المجموعة التالية ينخفض بشدة في الليج بريس والصدر أطل الراحة حتى 3 دقائق.',
+    why: 'Schoenfeld 2016 (تجربة على 21 رجلاً مدرَّباً، 8 أسابيع): راحة 3 دقائق أعطت قوة وتضخماً أكثر من دقيقة واحدة. مراجعة Grgic 2017 ترى أدلة التضخم غير حاسمة، فكلا النمطين مقبول للمبتدئ.',
+    src: 'Schoenfeld et al. 2016 J Strength Cond Res؛ Grgic et al. 2017 Sports Med (تحققت)' },
+  { id: 'r-failure', st: 'note', area: 'تمرين', title: 'القرب من الفشل العضلي (RIR)',
+    coach: 'لا تحديد لشدة المجموعة.',
+    app: 'القاعدة المعروضة في التطبيق: أنهِ المجموعة وفي خزانك 1-2 تكرار (RIR 1-2)، وأول أسبوعين RIR 3 لتتعلم الحركة. تمارين العزل الآمنة (كابل، ماكينات) يمكن الاقتراب فيها من الفشل.',
+    why: 'Robinson 2024 (meta-regression): التضخم يتأثر بقرب المجموعة من الفشل أكثر من القوة، وRefalo 2023 وجدت أفضلية بسيطة جداً للفشل مقابل عدمه. لذا الاقتراب (RIR 0-2) كافٍ ولا داعي للفشل الكامل مع تمارين خطرة كالـ RDL.',
+    src: 'Robinson et al. 2024 Sports Med؛ Refalo et al. 2023 Sports Med (تحققت من الملخصات؛ لم أتحقق من أرقام الأثر)' },
+  { id: 'r-balance', st: 'ok', area: 'تمرين', title: 'توازن الدفع والسحب والأرجل',
+    coach: 'دفع (صدر وكتف) وسحب (ظهر وكتف خلفي) في كل أيام الخطة.',
+    app: 'بعد التعديل: سحب (ظهر + كتف خلفي + باي) مساوٍ تقريباً للدفع (صدر + كتف + ترايسبس)، ومقدمة الفخذ مقابل الخلفي 1:1 (كانت 2:1). مناسب لمن يجلس كثيراً.',
+    why: 'التوازن العام مبدأ في إرشادات التدريب بالمقاومة. أما الارتباط المباشر بين نسبة الأمامي/الخلفي وإصابات الفخذ فأدلته أضعف، فالتعديل احترازي وليس ضرورة.',
+    src: 'ACSM resistance training guidance (مبدأ عام، من الذاكرة)' },
+  { id: 'r-cardio', st: 'note', area: 'تمرين', title: 'الكارديو: ما عند الكوتش وما أُضيف',
+    coach: 'تسخين 5 دقائق مشي سريع، و15 دقيقة مشي سريع بميل خفيف بعد التمرين.',
+    app: 'احتفظت بنسخة الكوتش كما هي. المقترحات (Added): Zone 2 مرتان أسبوعياً 30-40 دقيقة في أيام بدون أوزان، Intervals قصيرة اختيارية مرة أسبوعياً، و8,000+ خطوة.',
+    why: 'Schumann 2022 (meta-analysis): الكارديو مع المقاومة لا يعيق تضخم العضلة ككل، لكن قد يضعف القوة الانفجارية خصوصاً في نفس الجلسة. فيُفضّل فصل الأرجل عن الـ Intervals. تحليل Lundberg 2022 على مستوى الألياف وجد أثراً سلبياً صغيراً بالجري.',
+    src: 'Schumann et al. 2022 Sports Med؛ Lundberg et al. 2022 Sports Med (تحققت من الملخصات)',
+    verify: 'من عنده مشاكل قلب أو ضغط أو أعراض (دوخة، ألم صدر) يستشير الطبيب قبل أي Intervals.' },
+  { id: 'r-order', st: 'note', area: 'تمرين', title: 'ترتيب التمارين',
+    coach: 'يوم A يبدأ بالليج بريس؛ يوم B يبدأ بـ Leg Curl؛ يوم C يبدأ بـ Leg Extension.',
+    app: 'وضعت تمرين RDL المُضاف في المركز الثاني يوم A (وهو مُضاف فلا ترتيب أصلي له) لأنه تمرين مركب ثقيل يحتاج طاقة وتركيزاً. باقي الترتيب كما هو.',
+    why: 'القاعدة: المركّب الثقيل أولاً ثم العزل. بدء يوم B بتمرين عزل (Leg Curl) مقبول لتحفيز الفخذ الخلفي لأنه عضلة متأخرة.',
+    src: 'مبدأ عام في التدريب بالمقاومة (ACSM)' },
+  { id: 'r-warmup', st: 'note', area: 'تمرين', title: 'مجموعات الإحماء الخاصة',
+    coach: 'تسخين 7 دقائق + مجموعتان خفيفتان على أول تمرين.',
+    app: 'كما هو. أضف مجموعة إحماء واحدة خفيفة (50% من وزنك) قبل أول تمرين لكل نمط حركة جديد (مثلاً RDL والصدر).',
+    why: 'التسخين الخاص بالحركة يحسّن الأداء الأولي ويقلل الخوف من الإصابة. هذا إرشاد عملي شائع وليس مبنياً على تجربة محددة أعرفها.',
+    src: 'ممارسة تدريبية شائعة (غير مستند لدراسة بعينها)' },
+  { id: 'r-injury', st: 'note', area: 'تمرين', title: 'السلامة وتفادي الإصابة',
+    coach: 'لا تنبيهات خاصة.',
+    app: 'نقاط: لا تقفل الركبة في الليج بريس، حافظ على ظهر مفرود في RDL ولا تنزل أكثر مما تسمح به مرونتك، وأوقف أي تمرين يسبب ألماً حاداً (ليس مجرد حرقان عضلي) واستشر المختص.',
+    why: 'أخطاء الأداء والوزن الزائد أهم أسباب إصابات الجيم للمبتدئين.', src: 'إرشاد عام' },
   { id: 'r-pdf', st: 'note', area: 'الـ PDF', title: 'تكرار وأخطاء في الـ PDF نفسه',
     coach: 'صفحة 6 تحتوي جدول "اليوم B (الاثنين)" مكرراً بعد اليوم C، وصفحة 7 تكرر اليوم C.',
     app: 'اعتمدت جدول اليوم B من صفحة 5 واليوم C من صفحة 6-7 (متطابقان في التمارين). أيضاً: "3 تمرات (≈25 جم)" في سناك التمر غير مألوف (3 تمرات عادة 60-75 جم) لذلك اعتمدت أرقام الـ PDF كما هي ونبهت إلى النطاق.',
@@ -492,7 +560,11 @@ const REVIEW = [
     app: 'الجمع صحيح، لكن اللبن غير مدرج رغم استخدامه في الشوفان والسموذي. أُضيف بند اختياري باسم "مُضاف" بسعر تقديري قابل للتعديل. الأسعار في الـ PDF تقريبية وقد تغيّرت.',
     why: 'منع نقص مفاجئ منتصف الأسبوع.', src: 'مراجعة قائمة الـ PDF' }
 ];
-const MED_FLAGS = ['الكبدة (فيتامين A): أكّد مع الكوتش أو الطبيب قبل تناولها.', 'لو عندك مرض كلى/كبد/سكر أو تتناول أدوية: اسأل الطبيب قبل الكرياتين أو تغيير الأكل.'];
+const MED_FLAGS = [
+  'الكبدة (فيتامين A): الحد الأعلى الأوروبي 3,000 ميكروجرام RE/يوم، وEFSA تفترض الأمان لو أُكلت الكبدة مرة في الشهر أو أقل. أكّد التكرار مع الكوتش أو الطبيب (خصوصاً لو حامل أو تخطط لحمل أو تستخدم أدوية بشرة).',
+  'لو عندك مرض كلى/كبد/سكر أو تتناول أدوية: اسأل الطبيب قبل الكرياتين أو تغيير الأكل.',
+  'قبل الـ Intervals أو أي كارديو شديد: لو عندك مرض قلب أو ضغط أو أعراض (دوخة، ألم صدر) استشر الطبيب.'
+];
 
 /* Accent palette: [light-mode, dark-mode, name] */
 const ACCENTS = {
@@ -522,6 +594,14 @@ const GUIDE = [
   { t: 'المعدات الاقتصادية', b: ['ميزان مطبخ: وزن اللحوم والأرز والشوفان والبطاطس وهي نيئة.', 'طاسة غير لاصقة بغطاء (بدون Air Fryer) وبخاخ زيت.', 'علب حفظ طعام لتجهيز وجبتين مسبقاً.', 'حذاء رياضي مسطح، زجاجة ماء، وهاتفك لتسجيل الأوزان.'] },
   { t: 'خطة الامتحانات (بدون طبخ)', b: ['فطار: قريش + عيش بلدي (ساندوتش قريش بالزعتر).', 'غداء: سلطة مكرونة بالتونة (6 دقائق).', 'عشاء: تونة بالليمون والسلطة.', 'سناك: جيلي فري شوجر + زبادي.', 'من وضع "بدون طبخ" في الوصفات تضيف أي خيار منهم بضغطة.'] }
 ];
+
+/* GENERATED by tools/build-meals.js — do not edit. Food table per 100 g, ingredient lists for the coach options (shopping/prep only; the coach's numbers are unchanged) and ADDED options computed from grams. */
+const FD = {"chk":{"n":"صدور فراخ","k":120,"p":22.5,"c":0,"f":2.6,"fib":0,"cat":"بروتين","u":null,"cook":true},"thigh":{"n":"وراك فراخ مخلية","k":121,"p":19.7,"c":0,"f":4.5,"fib":0,"cat":"بروتين","u":null,"cook":true},"liver":{"n":"كبدة فراخ","k":119,"p":17,"c":0.7,"f":4.8,"fib":0,"cat":"بروتين","u":null,"cook":true},"beef":{"n":"لحم مفروم قليل الدهن","k":137,"p":21,"c":0,"f":5,"fib":0,"cat":"بروتين","u":null,"cook":true},"tuna":{"n":"تونة مصفاة","k":116,"p":26,"c":0,"f":1,"fib":0,"cat":"بروتين","u":[140,"علبة"],"cook":false},"fish":{"n":"سمك بلطي (لحم صافي)","k":130,"p":24,"c":0,"f":3,"fib":0,"cat":"بروتين","u":null,"cook":true},"shrimp":{"n":"جمبري","k":99,"p":24,"c":0.2,"f":0.3,"fib":0,"cat":"بروتين","u":null,"cook":true},"sard":{"n":"ساردين معلب (مصفى)","k":208,"p":24.6,"c":0,"f":11.5,"fib":0,"cat":"بروتين","u":[125,"علبة"],"cook":false},"egg":{"n":"بيض","k":143,"p":12.6,"c":0.7,"f":9.5,"fib":0,"cat":"ألبان وبيض","u":[50,"بيضة"],"cook":false},"qar":{"n":"جبنة قريش","k":95,"p":12,"c":3.5,"f":3.5,"fib":0,"cat":"ألبان وبيض","u":null,"cook":false},"gy":{"n":"زبادي يوناني","k":73,"p":10,"c":4,"f":2,"fib":0,"cat":"ألبان وبيض","u":[170,"علبة"],"cook":false},"ly":{"n":"زبادي لايت","k":45,"p":4,"c":6,"f":0.5,"fib":0,"cat":"ألبان وبيض","u":[150,"علبة"],"cook":false},"milk":{"n":"لبن نصف دسم","k":46,"p":3.4,"c":4.8,"f":1.5,"fib":0,"cat":"ألبان وبيض","u":null,"cook":false},"bal":{"n":"عيش بلدي","k":260,"p":9,"c":53,"f":1.5,"fib":5,"cat":"نشويات","u":[80,"رغيف"],"cook":false},"toast":{"n":"توست أسمر","k":247,"p":12.5,"c":41,"f":3.4,"fib":5,"cat":"نشويات","u":[27,"شريحة"],"cook":false},"oat":{"n":"شوفان","k":389,"p":16.9,"c":66,"f":6.9,"fib":10,"cat":"نشويات","u":null,"cook":false},"rice":{"n":"أرز أبيض (نيء)","k":360,"p":7,"c":79,"f":0.6,"fib":1.3,"cat":"نشويات","u":null,"cook":true},"ricec":{"n":"أرز مطبوخ جاهز","k":130,"p":2.7,"c":28,"f":0.3,"fib":0.4,"cat":"نشويات","u":null,"cook":false},"pasta":{"n":"مكرونة (نيئة)","k":358,"p":12.5,"c":74,"f":1.5,"fib":3,"cat":"نشويات","u":null,"cook":true},"pot":{"n":"بطاطس","k":77,"p":2,"c":17,"f":0.1,"fib":2.2,"cat":"نشويات","u":null,"cook":true},"sweet":{"n":"بطاطا","k":86,"p":1.6,"c":20,"f":0.1,"fib":3,"cat":"نشويات","u":null,"cook":true},"bulgur":{"n":"برغل (نيء)","k":342,"p":12,"c":76,"f":1.3,"fib":12,"cat":"نشويات","u":null,"cook":true},"ful":{"n":"فول مدمس مطبوخ","k":110,"p":7.6,"c":19,"f":0.5,"fib":5.4,"cat":"نشويات","u":null,"cook":false},"lentil":{"n":"عدس أصفر (نيء)","k":352,"p":25,"c":60,"f":1.1,"fib":11,"cat":"نشويات","u":null,"cook":true},"lentilc":{"n":"عدس مطبوخ","k":116,"p":9,"c":20,"f":0.4,"fib":8,"cat":"نشويات","u":null,"cook":false},"chick":{"n":"حمص مطبوخ","k":164,"p":8.9,"c":27,"f":2.6,"fib":7.6,"cat":"نشويات","u":null,"cook":false},"lupin":{"n":"ترمس مسلوق","k":119,"p":15.6,"c":9.9,"f":2.9,"fib":5,"cat":"نشويات","u":null,"cook":false},"veg":{"n":"خضار سلطة وطماطم (مشكل)","k":20,"p":1,"c":4,"f":0.2,"fib":2,"cat":"خضار وفاكهة","u":null,"cook":false},"cuc":{"n":"خيار","k":15,"p":0.7,"c":3.6,"f":0.1,"fib":0.5,"cat":"خضار وفاكهة","u":null,"cook":false},"tom":{"n":"طماطم","k":18,"p":0.9,"c":3.9,"f":0.2,"fib":1.2,"cat":"خضار وفاكهة","u":null,"cook":false},"spin":{"n":"سبانخ","k":23,"p":2.9,"c":3.6,"f":0.4,"fib":2.2,"cat":"خضار وفاكهة","u":null,"cook":false},"zuc":{"n":"كوسة","k":17,"p":1.2,"c":3.1,"f":0.3,"fib":1,"cat":"خضار وفاكهة","u":null,"cook":false},"carrot":{"n":"جزر","k":41,"p":0.9,"c":10,"f":0.2,"fib":2.8,"cat":"خضار وفاكهة","u":null,"cook":false},"ban":{"n":"موز","k":89,"p":1.1,"c":23,"f":0.3,"fib":2.6,"cat":"خضار وفاكهة","u":[100,"موزة"],"cook":false},"app":{"n":"تفاح","k":52,"p":0.3,"c":14,"f":0.2,"fib":2.4,"cat":"خضار وفاكهة","u":[150,"تفاحة"],"cook":false},"orange":{"n":"برتقال","k":47,"p":0.9,"c":12,"f":0.1,"fib":2.4,"cat":"خضار وفاكهة","u":[150,"برتقالة"],"cook":false},"straw":{"n":"فراولة","k":32,"p":0.7,"c":7.7,"f":0.3,"fib":2,"cat":"خضار وفاكهة","u":null,"cook":false},"guava":{"n":"جوافة","k":68,"p":2.6,"c":14,"f":1,"fib":5.4,"cat":"خضار وفاكهة","u":[100,"جوافة"],"cook":false},"tpaste":{"n":"صلصة طماطم","k":82,"p":4.3,"c":19,"f":0.5,"fib":4,"cat":"خضار وفاكهة","u":null,"cook":false},"tjuice":{"n":"عصير/صلصة طماطم جاهزة","k":17,"p":0.8,"c":4,"f":0.1,"fib":0.4,"cat":"خضار وفاكهة","u":null,"cook":false},"oil":{"n":"زيت زيتون","k":884,"p":0,"c":0,"f":100,"fib":0,"cat":"دهون ومكسرات","u":null,"cook":false},"pea":{"n":"فول سوداني","k":567,"p":25.8,"c":16,"f":49,"fib":8.5,"cat":"دهون ومكسرات","u":null,"cook":false},"pb":{"n":"زبدة فول سوداني","k":588,"p":25,"c":20,"f":50,"fib":6,"cat":"دهون ومكسرات","u":null,"cook":false},"almond":{"n":"لوز","k":579,"p":21,"c":22,"f":50,"fib":12,"cat":"دهون ومكسرات","u":null,"cook":false},"tahini":{"n":"طحينة","k":595,"p":17,"c":21,"f":54,"fib":9,"cat":"دهون ومكسرات","u":null,"cook":false},"dchoc":{"n":"شوكولاتة دارك 70%","k":598,"p":7.8,"c":46,"f":43,"fib":11,"cat":"دهون ومكسرات","u":null,"cook":false},"date":{"n":"تمر","k":282,"p":2.5,"c":75,"f":0.4,"fib":8,"cat":"متفرقات","u":[8,"تمرة"],"cook":false},"honey":{"n":"عسل","k":304,"p":0.3,"c":82,"f":0,"fib":0,"cat":"متفرقات","u":null,"cook":false},"cocoa":{"n":"كاكاو خام غير محلى","k":228,"p":19.6,"c":58,"f":13.7,"fib":33,"cat":"متفرقات","u":null,"cook":false},"jelly":{"n":"جيلي فري شوجر (محضّر)","k":10,"p":1.2,"c":0.5,"f":0,"fib":0,"cat":"متفرقات","u":[150,"طبق"],"cook":false}};
+const COACH_ING = {"B1":[["egg",150],["qar",150],["veg",100],["bal",80]],"B2":[["egg",150],["veg",200],["oil",5],["qar",100],["bal",80]],"B3":[["oat",60],["milk",250],["app",75],["egg",100]],"B4":[["ful",200],["veg",150],["oil",5],["egg",100],["bal",80]],"B5":[["qar",200],["milk",30],["oil",5],["veg",100],["bal",80],["app",150]],"B6":[["oat",50],["egg",150],["qar",100]],"L1":[["pasta",90],["tjuice",150],["tpaste",15],["chk",200],["oil",5],["veg",150]],"L2":[["pasta",90],["tjuice",150],["tpaste",15],["liver",100],["chk",110],["oil",5],["veg",100]],"L3":[["chk",220],["ly",20],["rice",100],["oil",5],["veg",150]],"L4":[["chk",220],["veg",150],["oil",5],["rice",100]],"L5":[["thigh",220],["pot",350],["veg",250],["oil",3]],"L6":[["chk",220],["veg",150],["oat",8],["rice",100],["oil",5]],"L7":[["beef",180],["pasta",90],["tjuice",150],["veg",50]],"L8":[["tuna",140],["pasta",90],["ly",30],["veg",150]],"L9":[["fish",250],["ricec",250],["veg",150]],"D1":[["qar",200],["milk",30],["oil",10],["bal",80],["veg",150]],"D2":[["egg",150],["qar",100],["veg",100],["bal",80]],"D3":[["chk",160],["oil",5],["pot",250],["veg",100]],"D4":[["tuna",140],["oil",5],["veg",150],["bal",80]],"D5":[["lentil",80],["veg",150],["egg",100],["bal",40]],"D6":[["chk",150],["ly",30],["bal",80],["veg",100]],"S1":[["jelly",150]],"S2":[["jelly",150],["gy",170],["straw",100]],"S3":[["gy",170],["ban",100],["pea",20]],"S4":[["gy",170],["oat",30],["cocoa",5]],"S5":[["oat",50],["egg",50],["ban",60],["milk",60]],"S6":[["qar",150],["milk",45],["straw",100]],"S7":[["milk",250],["qar",100],["ban",100],["cocoa",5]],"S8":[["date",25],["pb",10]]};
+const ADDED = [{"id":"AB1","slot":"b","tag":"","name":"فول مدمس + بيضتان + خيار وطماطم","ings":[["ful",200],["egg",100],["bal",60],["cuc",100],["tom",100],["oil",5]],"how":"سخّن الفول مع الزيت والكمون والليمون، وقدّمه مع البيض المسلوق والخيار والطماطم.","kcal":595,"p":35,"c":78,"f":17,"fib":16},{"id":"AB2","slot":"b","tag":"","name":"زبادي يوناني بالشوفان والموز + بيضتان","ings":[["gy",200],["oat",40],["ban",100],["egg",100]],"how":"بدون طبخ: اخلط الزبادي والشوفان وقطّع الموز فوقهم، وبجانبهم بيضتان مسلوقتان.","kcal":535,"p":40,"c":58,"f":17,"fib":7},{"id":"AB3","slot":"b","tag":"emergency","name":"ساندوتش قريش وطماطم بتوست أسمر + بيضة","ings":[["qar",150],["toast",80],["egg",50],["tom",100],["cuc",100]],"how":"بدون طبخ: ادهن القريش على التوست وضع الطماطم والخيار والبيضة المسلوقة المقطعة.","kcal":445,"p":36,"c":46,"f":13,"fib":6},{"id":"AB4","slot":"b","tag":"","name":"عجة بالسبانخ والقريش + عيش بلدي","ings":[["egg",150],["spin",100],["qar",50],["bal",80],["oil",5]],"how":"شوّح السبانخ دقيقتين، أضف البيض المخفوق مع القريش وغطِّ 3 دقائق على نار هادئة.","kcal":535,"p":35,"c":49,"f":23,"fib":6},{"id":"AB5","slot":"b","tag":"","name":"شوفان باللبن والتمر + بيضتان","ings":[["oat",60],["milk",250],["egg",100],["date",25]],"how":"اطبخ الشوفان مع اللبن 4 دقائق، أضف التمر المقطع، وقدّمه مع بيضتين مسلوقتين.","kcal":560,"p":32,"c":71,"f":17,"fib":8},{"id":"AB6","slot":"b","tag":"emergency","name":"تونة وبيض على توست","ings":[["tuna",100],["egg",50],["toast",80],["cuc",100],["tom",100]],"how":"بدون طبخ: اخلط التونة مع الليمون وضعها على التوست مع البيض المسلوق والخضار.","kcal":420,"p":44,"c":41,"f":9,"fib":6},{"id":"AB7","slot":"b","tag":"emergency","name":"ساندوتش بيض وقريش بالجرجير","ings":[["egg",100],["qar",100],["bal",80],["veg",100]],"how":"احشُ الرغيف البلدي بالبيض المسلوق المهروس والقريش والخضار.","kcal":465,"p":33,"c":51,"f":14,"fib":6},{"id":"AB8","slot":"b","tag":"","name":"حمص بالطحينة + بيضتان + عيش","ings":[["chick",120],["tahini",10],["bal",60],["egg",100]],"how":"اهرس الحمص مع الطحينة والليمون والثوم وقدّمه مع البيض المسلوق والعيش.","kcal":555,"p":30,"c":67,"f":19,"fib":13},{"id":"AL1","slot":"l","tag":"","name":"فراخ مشوية + أرز + سلطة","ings":[["chk",220],["rice",90],["veg",200],["oil",5]],"how":"تبّل الفراخ بالليمون والبابريكا واشوِها في طاسة 5 دقائق لكل جانب. اسلق الأرز 15 دقيقة.","kcal":670,"p":58,"c":79,"f":12,"fib":5},{"id":"AL2","slot":"l","tag":"","name":"فراخ بالفرن + بطاطس وجزر","ings":[["chk",220],["pot",300],["carrot",100],["oil",5]],"how":"ضع كل شيء في صينية بالزيت والتوابل على 200 درجة لمدة 35-40 دقيقة.","kcal":580,"p":56,"c":61,"f":11,"fib":9},{"id":"AL3","slot":"l","tag":"","name":"كفتة لحم مفروم + أرز + سلطة","ings":[["beef",180],["rice",90],["tom",150],["veg",100],["oil",3]],"how":"اعجن اللحم مع البصل والبقدونس والبهارات، شكّل أصابع وشوّحها في طاسة غير لاصقة.","kcal":645,"p":46,"c":81,"f":13,"fib":5},{"id":"AL4","slot":"l","tag":"weekly","name":"سمك بلطي مشوي + أرز + سلطة","ings":[["fish",250],["rice",70],["veg",150],["oil",5]],"how":"تبّل السمك بالليمون والكمون وثوم، اشوه في الطاسة أو الفرن 8 دقائق لكل جانب.","kcal":650,"p":66,"c":61,"f":13,"fib":4},{"id":"AL5","slot":"l","tag":"","name":"جمبري بالأرز والخضار","ings":[["shrimp",250],["rice",80],["veg",150],["oil",5]],"how":"شوّح الجمبري مع الثوم والخضار 4 دقائق وقدّمه مع الأرز.","kcal":610,"p":67,"c":70,"f":7,"fib":4},{"id":"AL6","slot":"l","tag":"","name":"مكرونة بالصلصة + فراخ","ings":[["pasta",85],["chk",200],["tjuice",150],["tpaste",15],["oil",5]],"how":"اسلق المكرونة، وسبّك الصلصة مع الثوم، وشوّح الفراخ المقطعة وقلّب الكل.","kcal":625,"p":57,"c":72,"f":12,"fib":4},{"id":"AL7","slot":"l","tag":"","name":"عدس بالأرز + فراخ مشوية","ings":[["lentil",60],["rice",60],["chk",150],["veg",100],["oil",5]],"how":"اسلق العدس مع الأرز (كشري خفيف) وقدّمه مع الفراخ المشوية والسلطة.","kcal":670,"p":54,"c":87,"f":10,"fib":9},{"id":"AL8","slot":"l","tag":"","name":"برغل بالخضار + فراخ","ings":[["bulgur",90],["chk",200],["veg",150],["tom",100],["oil",5]],"how":"شوّح الفراخ والخضار، أضف البرغل وضعف حجمه ماء، واتركه 12 دقيقة.","kcal":640,"p":58,"c":78,"f":12,"fib":15},{"id":"AL9","slot":"l","tag":"","name":"وراك مشوية + بطاطا حلوة","ings":[["thigh",220],["sweet",300],["veg",150],["oil",3]],"how":"اشوِ الوراك المتبلة في الطاسة، وبطاطا مكعبات في الفرن أو الطاسة.","kcal":580,"p":50,"c":66,"f":14,"fib":12},{"id":"AL10","slot":"l","tag":"emergency","name":"ساردين معلب + أرز + سلطة","ings":[["sard",150],["rice",90],["veg",150]],"how":"بدون طبخ تقريباً: سخّن الساردين وقدّمه مع الأرز المسلوق والسلطة.","kcal":665,"p":45,"c":77,"f":18,"fib":4},{"id":"AL11","slot":"l","tag":"","name":"كفتة فراخ + بطاطس بالفرن","ings":[["chk",220],["pot",300],["veg",150],["oil",5]],"how":"افرم الصدور مع البصل والبقدونس وشكّلها، واشوها مع البطاطس في الفرن.","kcal":570,"p":57,"c":57,"f":11,"fib":10},{"id":"AD1","slot":"d","tag":"emergency","name":"تونة + بطاطس مسلوقة + سلطة","ings":[["tuna",140],["pot",250],["veg",150],["oil",5]],"how":"اسلق البطاطس 15 دقيقة وقدّمها مع التونة بالليمون والسلطة.","kcal":430,"p":43,"c":49,"f":7,"fib":9},{"id":"AD2","slot":"d","tag":"","name":"زبادي يوناني + بيض مسلوق + عيش","ings":[["gy",200],["egg",100],["bal",80],["cuc",150]],"how":"بدون طبخ: زبادي بالخيار والنعناع مع بيضتين وعيش بلدي.","kcal":520,"p":41,"c":56,"f":15,"fib":5},{"id":"AD3","slot":"d","tag":"","name":"فراخ مشوية + خضار سوتيه","ings":[["chk",200],["zuc",200],["carrot",100],["bal",40],["oil",5]],"how":"اشوِ الفراخ وشوّح الكوسة والجزر 5 دقائق مع التوابل.","kcal":465,"p":52,"c":37,"f":12,"fib":7},{"id":"AD4","slot":"d","tag":"emergency","name":"قريش بالطماطم والزعتر + توست","ings":[["qar",250],["toast",60],["tom",150],["oil",5]],"how":"بدون طبخ: قريش بالطماطم والزعتر وزيت الزيتون مع التوست.","kcal":455,"p":39,"c":39,"f":16,"fib":5},{"id":"AD5","slot":"d","tag":"","name":"شكشوكة خفيفة بالقريش","ings":[["egg",150],["tom",250],["veg",100],["bal",60],["qar",50]],"how":"سبّك الطماطم مع الخضار، اكسر البيض فوقها، غطِّ 4 دقائق وقدّمها مع العيش.","kcal":485,"p":34,"c":48,"f":18,"fib":8},{"id":"AD6","slot":"d","tag":"","name":"جمبري سوتيه بالخضار","ings":[["shrimp",200],["veg",200],["rice",50],["oil",5]],"how":"شوّح الجمبري مع الثوم والخضار 4 دقائق وقدّمه مع الأرز.","kcal":460,"p":54,"c":48,"f":6,"fib":5},{"id":"AD7","slot":"d","tag":"","name":"عدس مطبوخ + بيضتان + سلطة","ings":[["lentilc",250],["egg",100],["veg",150],["bal",30]],"how":"سخّن العدس بالكمون والليمون وقدّمه مع البيض المسلوق والسلطة.","kcal":540,"p":39,"c":73,"f":11,"fib":25},{"id":"AD8","slot":"d","tag":"","name":"سمك مشوي + بطاطس + سلطة","ings":[["fish",200],["pot",200],["veg",200],["oil",5]],"how":"اشوِ السمك بالليمون وقدّمه مع البطاطس المسلوقة أو المشوية والسلطة.","kcal":500,"p":54,"c":42,"f":12,"fib":8},{"id":"AS1","slot":"s","tag":"","name":"زبادي لايت بالفراولة","ings":[["ly",150],["straw",100]],"how":"بدون تحضير.","kcal":100,"p":7,"c":17,"f":1,"fib":2},{"id":"AS2","slot":"s","tag":"emergency","name":"قريش بالخيار","ings":[["qar",150],["cuc",100]],"how":"بدون تحضير: قريش مع الخيار والنعناع.","kcal":160,"p":19,"c":9,"f":5,"fib":1},{"id":"AS3","slot":"s","tag":"emergency","name":"بيضتان مسلوقتان + خيار","ings":[["egg",100],["cuc",100]],"how":"اسلق البيض 10 دقائق مسبقاً (cook once).","kcal":160,"p":13,"c":4,"f":10,"fib":1},{"id":"AS4","slot":"s","tag":"emergency","name":"تونة على الخيار","ings":[["tuna",70],["cuc",150],["ly",30]],"how":"بدون طبخ: ضع التونة بالزبادي على شرائح الخيار.","kcal":115,"p":20,"c":7,"f":1,"fib":1},{"id":"AS5","slot":"s","tag":"emergency","name":"ترمس مسلوق + برتقالة","ings":[["lupin",150],["orange",150]],"how":"ترمس جاهز مسلوق (اغسله جيداً).","kcal":250,"p":25,"c":33,"f":5,"fib":11},{"id":"AS6","slot":"s","tag":"","name":"زبادي يوناني بالعسل واللوز","ings":[["gy",170],["honey",10],["almond",15]],"how":"بدون تحضير.","kcal":240,"p":20,"c":18,"f":11,"fib":2},{"id":"AS7","slot":"s","tag":"","name":"لبن بالموز","ings":[["milk",250],["ban",100]],"how":"اخلطهما في الخلاط 30 ثانية.","kcal":205,"p":10,"c":35,"f":4,"fib":3},{"id":"AS8","slot":"s","tag":"","name":"شوفان ليلي بالزبادي والموز","ings":[["oat",40],["gy",150],["milk",100],["ban",50]],"how":"اتركه في الثلاجة من الليل (overnight oats).","kcal":355,"p":26,"c":49,"f":7,"fib":5},{"id":"APRE1","slot":"s","tag":"pre","name":"قبل التمرين: موزة + بيضة مسلوقة","ings":[["ban",100],["egg",50]],"how":"قبل التمرين بـ 45-60 دقيقة: كارب سريع وبروتين خفيف.","kcal":160,"p":7,"c":23,"f":5,"fib":3},{"id":"APRE2","slot":"s","tag":"pre","name":"قبل التمرين: توست بزبدة الفول السوداني + موز","ings":[["toast",40],["pb",15],["ban",100]],"how":"قبل التمرين بـ 60-90 دقيقة.","kcal":275,"p":10,"c":42,"f":9,"fib":6},{"id":"APRE3","slot":"s","tag":"pre","name":"قبل التمرين: تمر + قهوة","ings":[["date",40]],"how":"ثلاث تمرات وقهوة سادة قبل التمرين بـ 45 دقيقة.","kcal":115,"p":1,"c":30,"f":0,"fib":3},{"id":"APOST1","slot":"s","tag":"post","name":"بعد التمرين: زبادي يوناني + موز + عسل","ings":[["gy",250],["ban",100],["honey",10]],"how":"خلال ساعتين بعد التمرين: بروتين + كارب.","kcal":300,"p":26,"c":41,"f":5,"fib":3},{"id":"APOST2","slot":"s","tag":"post","name":"بعد التمرين: تونة + عيش بلدي","ings":[["tuna",100],["bal",60]],"how":"بدون طبخ: ساندوتش تونة بعد التمرين.","kcal":270,"p":31,"c":32,"f":2,"fib":3},{"id":"APOST3","slot":"s","tag":"post","name":"بعد التمرين: سموذي قريش وموز وكاكاو","ings":[["milk",250],["qar",150],["ban",100],["cocoa",5]],"how":"اخلط كل المكونات 30 ثانية.","kcal":360,"p":29,"c":43,"f":10,"fib":4},{"id":"APOST4","slot":"s","tag":"post","name":"بعد التمرين: بيضتان + بيضة + عيش","ings":[["egg",150],["bal",60]],"how":"بيض مسلوق وعيش بلدي.","kcal":370,"p":24,"c":33,"f":15,"fib":3}];
+const ingText = ings => ings.map(([id, g]) => { const f = FD[id]; return (f.u ? (Math.round(g / f.u[0] * 2) / 2) + ' ' + f.u[1] + ' (' + g + ' جم) ' : g + ' جم ') + f.n; }).join(' + ');
+for (const o of OPTIONS) { o.src = 'coach'; if (COACH_ING[o.id]) o.ings = COACH_ING[o.id]; }
+for (const a of ADDED) { a.added = true; a.src = 'added'; a.ing = ingText(a.ings); if (!a.tag) delete a.tag; OPTIONS.push(a); OPT[a.id] = a; }
 
 /* =====================================================================
    CORE: helpers, icons, time (local dates), storage, state, logic
@@ -558,6 +638,7 @@ const ICONS = {
   trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
   yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
   scale: '<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>', moonz: '<path d="M4 12h6l-6 7h6M14 4h5l-5 6h5"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   heart: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>', pause: '<path d="M8 5v14M16 5v14"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -579,19 +660,21 @@ const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMin
 const tmin = t => { const [h, m] = String(t).split(':').map(Number); return (h || 0) * 60 + (m || 0); };
 
 /* ---------------- State, storage, migration ---------------- */
-const KEY = 'hpos.v1', SCHEMA = 1;
+const KEY = 'hpos.v1', SCHEMA = 2;
+const ALL_SLOTS = ['b', 'l', 's', 'd', 'w'];
 const blank = () => ({
   schema: SCHEMA,
   profile: { done: false, name: '', sex: 'm', age: 0, height: 0, weight: 0, activity: 1.4, goal: 0, start: '' },
-  settings: { units: 'kg', theme: 'system', accent: 'navy', kcal: 2050, protein: 160, carb: 218, fat: 60, water: 3500, steps: 8000, haptics: true, sound: true, showAdded: true,
+  settings: { units: 'kg', theme: 'light', accent: 'navy', kcal: 2050, protein: 160, carb: 218, fat: 60, water: 3500, steps: 8000, haptics: true, sound: true, showAdded: true,
     trainDays: [6, 1, 3], times: { b: '08:30', l: '14:00', s: '17:30', d: '21:00', workout: '18:30', sleep: '23:30' } },
   days: {}, archive: {}, history: [], prs: {}, body: [], grocery: { checked: {}, prices: {} }, session: null,
+  plan: { n: 1, dismissed: false }, custom: [], meta: { ts: {}, h: {}, synced: {}, dead: {} }, backup: { last: 0, snooze: 0 }, conflicts: [],
   freeze: { used: [] }, lastDate: '',
-  ui: { tab: 'today', mealsSub: 'plan', progSub: 'overview', revFilter: 'all', archFilter: 'week' }
+  ui: { tab: 'today', mealsSub: 'today', progSub: 'overview', moreSub: 'hub', revFilter: 'all', archFilter: 'week' }
 });
 const newDay = () => ({ sel: {}, eaten: {}, extras: [], water: 0, steps: 0, sleepH: 0, supp: {}, sleep: false, posture: {}, walk: false, workout: null, notes: '', mvd: false });
 let S = blank(), storageErr = null, undoSnap = null;
-const MIGRATIONS = { /* from schema n -> n+1 :  1: o => o */ };
+const MIGRATIONS = { 1: o => { if (o.settings && o.settings.theme === 'system') o.settings.theme = 'light'; return o; } }; /* v1 -> v2: light is the default theme; adds plan/custom/meta */
 function migrate(o) {
   if (!o || typeof o !== 'object') return null;
   let v = Number.isInteger(o.schema) ? o.schema : 0;
@@ -608,16 +691,22 @@ function normalize(raw) {
   if (isObj(o.profile)) { const p = o.profile; b.profile = { done: !!p.done, name: String(p.name || '').slice(0, 40), sex: p.sex === 'f' ? 'f' : 'm', age: clamp(num(p.age), 0, 120), height: clamp(num(p.height), 0, 250), weight: clamp(num(p.weight), 0, 400), activity: clamp(num(p.activity) || 1.4, 1, 2.5), goal: clamp(num(p.goal), 0, 400), start: isKey(p.start) ? p.start : '' }; }
   if (isObj(o.settings)) {
     const s = o.settings, d = b.settings;
-    d.units = s.units === 'lb' ? 'lb' : 'kg'; d.theme = ['system', 'light', 'dark'].includes(s.theme) ? s.theme : 'system';
+    d.units = s.units === 'lb' ? 'lb' : 'kg'; d.theme = ['system', 'light', 'dark'].includes(s.theme) ? s.theme : 'light';
     d.accent = ACCENTS[s.accent] ? s.accent : 'navy'; d.kcal = clamp(num(s.kcal) || 2050, 800, 6000); d.protein = clamp(num(s.protein) || 160, 20, 400);
     d.water = clamp(num(s.water) || 3500, 500, 8000); d.carb = clamp(num(s.carb) || 218, 20, 800); d.fat = clamp(num(s.fat) || 60, 10, 300); d.steps = clamp(num(s.steps) || 8000, 1000, 40000); d.haptics = s.haptics !== false; d.sound = s.sound !== false; d.showAdded = s.showAdded !== false;
     if (Array.isArray(s.trainDays)) d.trainDays = s.trainDays.map(Number).filter(n => n >= 0 && n <= 6).slice(0, 7);
     if (isObj(s.times)) for (const k in d.times) if (/^\d{2}:\d{2}$/.test(s.times[k])) d.times[k] = s.times[k];
   }
+  b.custom = registerCustom(Array.isArray(o.custom) ? o.custom : []);
+  if (isObj(o.plan)) b.plan = { n: [1, 2, 3, 7].includes(+o.plan.n) ? +o.plan.n : 1, dismissed: !!o.plan.dismissed };
+  if (isObj(o.meta)) for (const f of ['ts', 'synced', 'dead']) if (isObj(o.meta[f])) for (const k in o.meta[f]) if (typeof k === 'string' && k.length < 90 && isFinite(o.meta[f][k])) b.meta[f][k] = +o.meta[f][k];
+  if (isObj(o.meta) && isObj(o.meta.h)) for (const k in o.meta.h) if (typeof o.meta.h[k] === 'string' && k.length < 90) b.meta.h[k] = o.meta.h[k].slice(0, 20);
+  if (isObj(o.backup)) b.backup = { last: num(o.backup.last), snooze: num(o.backup.snooze) };
+  if (Array.isArray(o.conflicts)) b.conflicts = o.conflicts.slice(0, 20).filter(isObj).map(c => ({ key: String(c.key || '').slice(0, 90), at: num(c.at), loser: String(c.loser || '').slice(0, 20000) }));
   if (isObj(o.days)) for (const k in o.days) if (isKey(k) && isObj(o.days[k])) {
     const x = o.days[k], d = newDay();
-    if (isObj(x.sel)) for (const s of ['b', 'l', 's', 'd']) if (OPT[x.sel[s]] && OPT[x.sel[s]].slot === s) d.sel[s] = x.sel[s];
-    if (isObj(x.eaten)) for (const s of ['b', 'l', 's', 'd']) if (x.eaten[s]) d.eaten[s] = true;
+    if (isObj(x.sel)) for (const s of ALL_SLOTS) if (OPT[x.sel[s]] && (OPT[x.sel[s]].slot === s || (s === 'w' && OPT[x.sel[s]].slot === 's'))) d.sel[s] = x.sel[s];
+    if (isObj(x.eaten)) for (const s of ALL_SLOTS) if (x.eaten[s]) d.eaten[s] = true;
     if (Array.isArray(x.extras)) d.extras = x.extras.slice(0, 50).map(e => ({ id: String(e.id || uid()), n: String(e.n || 'أكل إضافي').slice(0, 60), k: clamp(num(e.k), 0, 5000), p: clamp(num(e.p), 0, 300), c: clamp(num(e.c), 0, 800), f: clamp(num(e.f), 0, 400) }));
     d.water = clamp(num(x.water), 0, 20000); d.steps = clamp(num(x.steps), 0, 100000); d.sleepH = clamp(num(x.sleepH), 0, 24);
     if (isObj(x.supp)) for (const s of ['creatine', 'omega', 'coffee']) if (x.supp[s]) d.supp[s] = true;
@@ -631,19 +720,30 @@ function normalize(raw) {
     id: String(h.id || uid()), date: h.date, day: h.day, volume: num(h.volume), sets: num(h.sets), mins: num(h.mins), prs: Array.isArray(h.prs) ? h.prs.map(String).slice(0, 30) : [],
     ex: h.ex.slice(0, 20).map(e => ({ id: String(e.id), en: String(e.en || e.id), alt: !!e.alt, sets: Array.isArray(e.sets) ? e.sets.slice(0, 20).map(s => ({ w: num(s.w), r: num(s.r) })) : [] })) }));
   if (isObj(o.prs)) for (const k in o.prs) if (isObj(o.prs[k])) b.prs[String(k)] = { e1: num(o.prs[k].e1), w: num(o.prs[k].w), r: num(o.prs[k].r), date: isKey(o.prs[k].date) ? o.prs[k].date : '' };
-  if (Array.isArray(o.body)) b.body = o.body.slice(-1000).filter(e => isObj(e) && isKey(e.date)).map(e => ({ date: e.date, weight: num(e.weight), waist: num(e.waist), chest: num(e.chest), arm: num(e.arm), thigh: num(e.thigh) }));
+  if (Array.isArray(o.body)) b.body = o.body.slice(-1000).filter(e => isObj(e) && isKey(e.date)).map(e => ({ date: e.date, weight: num(e.weight), waist: num(e.waist), neck: num(e.neck), chest: num(e.chest), arm: num(e.arm), thigh: num(e.thigh) }));
   if (isObj(o.grocery)) { if (isObj(o.grocery.checked)) for (const k in o.grocery.checked) if (o.grocery.checked[k]) b.grocery.checked[k] = true; if (isObj(o.grocery.prices)) for (const k in o.grocery.prices) b.grocery.prices[k] = clamp(num(o.grocery.prices[k]), 0, 100000); }
   if (isObj(o.freeze) && Array.isArray(o.freeze.used)) b.freeze.used = o.freeze.used.filter(isKey);
   if (isObj(o.session) && DAY_KEYS.includes(o.session.day) && isKey(o.session.date)) {
     const s = o.session;
-    b.session = { id: String(s.id || uid()), date: s.date, day: s.day, idx: clamp(num(s.idx), 0, 20), set: clamp(num(s.set), 0, 20), phase: ['warm', 'work', 'rest', 'summary'].includes(s.phase) ? s.phase : 'warm',
+    b.session = { paused: !!s.paused, id: String(s.id || uid()), date: s.date, day: s.day, idx: clamp(num(s.idx), 0, 20), set: clamp(num(s.set), 0, 20), phase: ['warm', 'work', 'rest', 'summary'].includes(s.phase) ? s.phase : 'warm',
       log: isObj(s.log) ? Object.fromEntries(Object.entries(s.log).map(([k, v]) => [k, Array.isArray(v) ? v.slice(0, 20).map(x => ({ w: num(x.w), r: num(x.r) })) : []])) : {},
       alt: isObj(s.alt) ? s.alt : {}, cur: isObj(s.cur) ? { w: num(s.cur.w), r: num(s.cur.r) } : { w: 0, r: 0 }, rest: isObj(s.rest) ? { end: num(s.rest.end), total: num(s.rest.total) } : null,
       prs: Array.isArray(s.prs) ? s.prs.map(String) : [], started: num(s.started) || Date.now(), warm: Array.isArray(s.warm) ? s.warm.map(Boolean).slice(0, 4) : [] };
   }
   b.lastDate = isKey(o.lastDate) ? o.lastDate : '';
-  if (isObj(o.ui)) { b.ui.tab = ['today', 'meals', 'train', 'progress', 'review', 'settings'].includes(o.ui.tab) ? o.ui.tab : 'today'; b.ui.mealsSub = ['plan', 'recipes', 'shop'].includes(o.ui.mealsSub) ? o.ui.mealsSub : 'plan'; b.ui.progSub = ['overview', 'body', 'archive'].includes(o.ui.progSub) ? o.ui.progSub : 'overview'; b.ui.revFilter = ['all', 'adjusted', 'confirm', 'ok', 'note'].includes(o.ui.revFilter) ? o.ui.revFilter : 'all'; b.ui.archFilter = ['week', 'month', 'all'].includes(o.ui.archFilter) ? o.ui.archFilter : 'week'; }
+  if (isObj(o.ui)) { const tmap = { review: 'more', settings: 'more', train: 'train' }; b.ui.tab = ['today', 'meals', 'train', 'progress', 'more'].includes(o.ui.tab) ? o.ui.tab : (tmap[o.ui.tab] || 'today'); b.ui.mealsSub = ['today', 'planner', 'recipes', 'shop'].includes(o.ui.mealsSub) ? o.ui.mealsSub : 'today'; b.ui.progSub = ['overview', 'body'].includes(o.ui.progSub) ? o.ui.progSub : 'overview'; b.ui.moreSub = ['hub', 'review', 'archive', 'settings', 'account', 'data'].includes(o.ui.moreSub) ? o.ui.moreSub : 'hub'; b.ui.revFilter = ['all', 'adjusted', 'confirm', 'ok', 'note'].includes(o.ui.revFilter) ? o.ui.revFilter : 'all'; b.ui.archFilter = ['week', 'month', 'all'].includes(o.ui.archFilter) ? o.ui.archFilter : 'week'; }
   return b;
+}
+/* Custom (user-typed) meals live in OPTIONS/OPT like the coach's, marked src:'custom'. */
+function registerCustom(list) {
+  for (let i = OPTIONS.length - 1; i >= 0; i--) if (OPTIONS[i].src === 'custom') { delete OPT[OPTIONS[i].id]; OPTIONS.splice(i, 1); }
+  const out = [];
+  for (const c of list.slice(0, 200)) {
+    if (!isObj(c) || !/^C-[\w-]{1,30}$/.test(String(c.id)) || !['b', 'l', 's', 'd'].includes(c.slot) || OPT[c.id]) continue;
+    const o = { id: String(c.id), slot: c.slot, name: String(c.name || 'وجبتي').slice(0, 80), kcal: clamp(num(c.kcal), 0, 3000), p: clamp(num(c.p), 0, 300), c: clamp(num(c.c), 0, 500), f: clamp(num(c.f), 0, 300), ing: String(c.ing || '').slice(0, 400), how: String(c.how || '').slice(0, 400), src: 'custom', added: true, custom: true };
+    OPTIONS.push(o); OPT[o.id] = o; out.push({ id: o.id, slot: o.slot, name: o.name, kcal: o.kcal, p: o.p, c: o.c, f: o.f, ing: o.ing, how: o.how });
+  }
+  return out;
 }
 function load() {
   try {
@@ -662,10 +762,12 @@ const IDB = {
 let lastSaved = null;
 function paintSaved() { const el = $('#saveTime'); if (!el) return; el.textContent = lastSaved ? 'تم الحفظ ' + p2(lastSaved.getHours()) + ':' + p2(lastSaved.getMinutes()) : 'لم يُحفظ بعد'; }
 function save() {
+  try { touchMeta(S.meta, recordsOf(S), Date.now(), !!S.profile.done); } catch (e) { }
   const json = JSON.stringify(S);
   try { localStorage.setItem(KEY, json); lastSaved = new Date(); if (storageErr && storageErr.startsWith('تعذّر الحفظ')) { storageErr = null; } paintWarn(); paintSaved(); }
   catch (e) { storageErr = 'تعذّر الحفظ: التخزين ممتلئ أو ممنوع. صدّر نسخة احتياطية الآن من الإعدادات.'; paintWarn(); }
   IDB.put(json);
+  if (typeof scheduleSync === 'function') scheduleSync();
 }
 function paintWarn() { const w = $('#warn'); if (!w) return; w.hidden = !storageErr; w.textContent = storageErr || ''; }
 
@@ -703,7 +805,7 @@ function recentUse(optId, k, days = 6) { // days since last chosen/eaten (for we
   return 0;
 }
 function suggest(slot, k, mvd) {
-  const pool = slotOptions(slot).filter(o => o.tag !== 'weekly' && o.tag !== 'free');
+  const pool = slotOptions(slot).filter(o => !o.added && !o.flag && o.tag !== 'weekly' && o.tag !== 'free');
   const pref = mvd ? pool.filter(o => o.tag === 'emergency') : [];
   const list = pref.length ? pref : pool;
   const idx = (isoNum(k) + ['b', 'l', 's', 'd'].indexOf(slot) * 2) % list.length;
@@ -712,7 +814,7 @@ function suggest(slot, k, mvd) {
 const chosen = (slot, k = today()) => { const d = dayOf(k); return OPT[d.sel[slot]] || suggest(slot, k, d.mvd); };
 function totals(k = today()) {
   const d = dayOf(k), z = () => ({ k: 0, p: 0, c: 0, f: 0 }), e = z(), pl = z();
-  for (const s of ['b', 'l', 's', 'd']) { const o = chosen(s, k); pl.k += o.kcal; pl.p += o.p; pl.c += o.c; pl.f += o.f; if (d.eaten[s]) { e.k += o.kcal; e.p += o.p; e.c += o.c; e.f += o.f; } }
+  for (const s of ALL_SLOTS) { const o = s === 'w' ? OPT[d.sel.w] : chosen(s, k); if (!o) continue; pl.k += o.kcal; pl.p += o.p; pl.c += o.c; pl.f += o.f; if (d.eaten[s]) { e.k += o.kcal; e.p += o.p; e.c += o.c; e.f += o.f; } }
   for (const x of d.extras) { for (const t of [e, pl]) { t.k += x.k; t.p += x.p; t.c += (x.c || 0); t.f += (x.f || 0); } }
   const R = Math.round;
   return { eatenK: R(e.k), eatenP: R(e.p), eatenC: R(e.c), eatenF: R(e.f), planK: R(pl.k), planP: R(pl.p), planC: R(pl.c), planF: R(pl.f) };
@@ -727,6 +829,7 @@ function items(k = today()) {
     const o = chosen(sl.id, k);
     add({ id: 'meal:' + sl.id, group: 'الوجبات', t: sl.name, sub: (d.sel[sl.id] ? '' : 'مقترح: ') + o.name + ' - ' + o.kcal + ' سعرة', done: !!d.eaten[sl.id], time: T[sl.id], ess: sl.id === 'l', icon: sl.icon });
   }
+  if (d.sel.w && OPT[d.sel.w]) add({ id: 'meal:w', group: 'الوجبات', t: 'سناك حول التمرين', sub: OPT[d.sel.w].name + ' - ' + OPT[d.sel.w].kcal + ' سعرة', done: !!d.eaten.w, time: T.workout, icon: 'cup' });
   add({ id: 'water', group: 'الماء', t: 'الماء', sub: d.water + ' / ' + st.water + ' مل', done: d.water >= st.water, time: '12:00', ess: true, icon: 'drop' });
   add({ id: 'creatine', group: 'المكملات', t: 'كرياتين 5 جم', sub: 'أي وقت، حتى أيام الراحة', done: !!d.supp.creatine, time: T.b, ess: true, icon: 'plus' });
   add({ id: 'omega', group: 'المكملات', t: 'أوميجا 3 + فيتامين د3 (2000 وحدة)', sub: 'بعد وجبة فيها دهون', done: !!d.supp.omega, time: T.l, icon: 'plus' });
@@ -771,6 +874,221 @@ function streakInfo() {
 }
 
 /* =====================================================================
+   TRAINING CONTENT: clear cues (English + one line of Egyptian Arabic), target muscles, cardio plan, weekly volume.
+   The exercise list/sets/reps/rest come from the coach's PDF (data.js). Anything added here is labelled "Added".
+   ===================================================================== */
+/* g = main muscle group (direct set), s = secondary groups (counted 0.5 per set, fractional method) */
+const CUES = {
+  A1: { mu: 'Quads, Glutes', ar: 'مقدمة الفخذ والمؤخرة', g: 'quads', s: ['glutes'], c: [['Feet shoulder-width, mid-platform', 'رجليك بعرض كتفك في نص المنصة'], ['Lower to about 90° knees, never lock out', 'نزّل لحد ما ركبتك تبقى حوالي 90 درجة وما تقفلهاش فوق']] },
+  A2: { mu: 'Chest, Front delts, Triceps', ar: 'الصدر والكتف الأمامي والترايسبس', g: 'chest', s: ['triceps', 'delts'], c: [['Handles at mid-chest, shoulder blades back', 'المقابض في نص صدرك وكتفك لورا'], ['Press without shrugging', 'ادفع من غير ما ترفع كتفك لودنك']] },
+  A3: { mu: 'Lats, Biceps', ar: 'الظهر العريض والباي', g: 'back', s: ['biceps'], c: [['Pull the bar to upper chest', 'اسحب البار لأعلى صدرك'], ['Lead with the elbows, don\'t swing', 'قود الحركة بكوعك وما تتمايلش بجسمك']] },
+  A4: { mu: 'Shoulders, Triceps', ar: 'الكتف والترايسبس', g: 'delts', s: ['triceps'], c: [['Back flat on the pad', 'ضهرك ملزّق في المسند'], ['Press up, stop before locking elbows', 'ارفع لفوق وقف قبل ما تقفل كوعك']] },
+  A5: { mu: 'Rear delts, Upper back', ar: 'الكتف الخلفي وأعلى الظهر', g: 'rear', s: [], c: [['Pull the rope to your forehead, hands apart', 'اسحب الحبل ناحية جبهتك وافتح إيدك'], ['Squeeze shoulder blades', 'اضغط لوحي كتفك ناحية بعض']] },
+  A6: { mu: 'Abs', ar: 'البطن', g: 'abs', s: [], c: [['Curl the spine down, hips stay still', 'لفّ عمودك لقدّام وحوضك ثابت'], ['Breathe out at the bottom', 'طلّع نَفَسك وانت نازل']] },
+  A7: { mu: 'Hamstrings, Glutes, Lower back', ar: 'الفخذ الخلفي والمؤخرة وأسفل الضهر', g: 'hams', s: ['glutes'], c: [['Hips back, back flat, soft knees', 'ادفع حوضك لورا وضهرك مفرود وركبتك مرنة'], ['Lower to mid-shin, stand up by squeezing glutes', 'نزّل الدمبل لنص الساق وقوم وانت بتعصر المؤخرة']] },
+  B1: { mu: 'Hamstrings', ar: 'الفخذ الخلفي', g: 'hams', s: [], c: [['Hips pinned to the pad', 'حوضك ثابت على المسند'], ['Squeeze 1 second, lower slowly', 'اعصر ثانية وانزل ببطء']] },
+  B2: { mu: 'Lats, Mid-back, Biceps', ar: 'الظهر ومنتصفه والباي', g: 'back', s: ['biceps', 'rear'], c: [['Chest tall, pull to belly', 'صدرك طالع واسحب ناحية بطنك'], ['Squeeze shoulder blades together', 'ضم لوحي كتفك']] },
+  B3: { mu: 'Upper chest, Front delts, Triceps', ar: 'أعلى الصدر والكتف الأمامي', g: 'chest', s: ['triceps', 'delts'], c: [['Bench at about 30°', 'البنش مايل حوالي 30 درجة'], ['Lower with control to chest level', 'نزّل بتحكم لحد مستوى صدرك']] },
+  B4: { mu: 'Side delts', ar: 'الكتف الجانبي', g: 'delts', s: [], c: [['Slight elbow bend, raise to shoulder height', 'كوعك مثني شوية وارفع لمستوى كتفك'], ['Light weight, no swinging', 'وزن خفيف ومن غير تأرجح']] },
+  B5: { mu: 'Biceps', ar: 'الباي', g: 'biceps', s: [], c: [['Elbows pinned to your sides', 'كوعك ثابت جنب جسمك'], ['Lower slowly', 'انزل ببطء']] },
+  B6: { mu: 'Triceps', ar: 'الترايسبس', g: 'triceps', s: [], c: [['Elbows fixed at your sides', 'كوعك ثابت جنبك'], ['Spread the rope at the bottom', 'افتح الحبل تحت وافرد دراعك']] },
+  B7: { mu: 'Calves', ar: 'السمانة', g: 'calves', s: [], c: [['Full stretch at the bottom, 1 second', 'اتمدد لآخره تحت لمدة ثانية'], ['Rise to a full squeeze', 'اطلع لأعلى نقطة واعصر']] },
+  C1: { mu: 'Quads', ar: 'مقدمة الفخذ', g: 'quads', s: [], c: [['Pause 1 second at the top', 'ثبّت ثانية فوق'], ['Lower slowly', 'انزل ببطء']] },
+  C2: { mu: 'Chest', ar: 'الصدر', g: 'chest', s: [], c: [['Slight elbow bend, hug the machine', 'كوعك مثني شوية وكأنك بتحضن'], ['Squeeze in the middle', 'اعصر صدرك في النص']] },
+  C3: { mu: 'Upper back, Lats', ar: 'أعلى الظهر والظهر العريض', g: 'back', s: ['biceps', 'rear'], c: [['Chest on the pad', 'صدرك على المسند'], ['Pull elbows back', 'اسحب كوعك لورا']] },
+  C4: { mu: 'Calves', ar: 'السمانة', g: 'calves', s: [], c: [['Full stretch at the bottom, 1 second', 'اتمدد لآخره تحت لمدة ثانية'], ['Rise to a full squeeze', 'اطلع لأعلى نقطة واعصر']] },
+  C5: { mu: 'Rear delts, Upper back', ar: 'الكتف الخلفي وأعلى الظهر', g: 'rear', s: [], c: [['Lead with elbows, arms wide', 'قود بكوعك وإيدك واسعة'], ['Don\'t shrug', 'ما تشدّش كتفك لفوق']] },
+  C6: { mu: 'Core', ar: 'الجذع والبطن', g: 'abs', s: [], c: [['Ribs down, glutes tight', 'ضلوعك لتحت والمؤخرة مشدودة'], ['Breathe, don\'t hold your breath', 'اتنفس وما تحبسش نَفَسك']] },
+  C7: { mu: 'Side delts', ar: 'الكتف الجانبي', g: 'delts', s: [], c: [['Slight elbow bend, raise to shoulder height', 'كوعك مثني شوية وارفع لمستوى كتفك'], ['Light weight, no swinging', 'وزن خفيف ومن غير تأرجح']] }
+};
+const GROUPS = { quads: 'مقدمة الفخذ', hams: 'الفخذ الخلفي', glutes: 'المؤخرة', chest: 'الصدر', back: 'الظهر', delts: 'الكتف (أمامي/جانبي)', rear: 'الكتف الخلفي', biceps: 'الباي', triceps: 'الترايسبس', calves: 'السمانة', abs: 'البطن' };
+DAYS.C.ex.push({ id: 'C7', en: 'Dumbbell Lateral Raise', ar: 'كتف جانبي', sets: 3, lo: 12, hi: 15, rest: 60, alt: 'Cable Lateral Raise أو Lateral Raise Machine', tip: 'ارفع للجانب حتى مستوى الكتف بوزن خفيف متحكم به.', inc: 1, added: true,
+  why: 'الكتف الجانبي يأخذ تمريناً مباشراً مرة واحدة فقط أسبوعياً (يوم B). المراجعة تفضّل تدريب كل عضلة مرتين أسبوعياً على الأقل، فأُضيفت 3 مجموعات خفيفة في يوم C (7 دقائق تقريباً).' });
+(() => { const a = DAYS.A.ex, i = a.findIndex(x => x.id === 'A7'); if (i > 1) a.splice(1, 0, a.splice(i, 1)[0]); })(); // heavy lower-body hinge early, while fresh
+for (const k of DAY_KEYS) for (const e of DAYS[k].ex) { const c = CUES[e.id]; e.mu = c.mu; e.muAr = c.ar; e.cues = c.c; e.grp = c.g; e.sec = c.s; e.q = e.en.replace(/ or | \/ /g, ' ').split(' أو ')[0] + ' form tutorial'; }
+/* weekly hard sets per muscle: direct sets, plus fractional (0.5 per secondary set) */
+function weeklySets(showAdded) {
+  const r = {}; for (const g in GROUPS) r[g] = { d: 0, f: 0 };
+  for (const k of DAY_KEYS) for (const e of DAYS[k].ex) { if (e.added && !showAdded) continue; r[e.grp].d += e.sets; r[e.grp].f += e.sets; for (const s of e.sec) r[s].f += e.sets * 0.5; }
+  return r;
+}
+const CARDIO = {
+  coach: ['مشي سريع 5 دقائق كتسخين قبل كل تمرين (PDF).', '15 دقيقة مشي سريع بميل خفيف بعد التمرين (PDF).'],
+  added: [
+    { id: 'z2', t: 'Zone 2 (مشي سريع أو دراجة)', mins: '30-40 دقيقة', rpe: 'RPE 3-4 من 10. اختبار الكلام: تقدر تقول جملة كاملة بسهولة.', freq: 'مرتين أسبوعياً', when: 'في أيام بدون أوزان: الأحد والخميس' },
+    { id: 'hiit', t: 'Intervals قصيرة (اختياري)', mins: '15-20 دقيقة بالتسخين', rpe: 'دقيقة بجهد RPE 7-8 ثم دقيقتان سهلتان × 6 مرات.', freq: 'مرة واحدة أسبوعياً بحد أقصى', when: 'الثلاثاء (بعيد عن أيام الأرجل). ابدأ بـ 4 جولات.' },
+    { id: 'steps', t: 'الخطوات اليومية', mins: '-', rpe: 'مشي عادي على مدار اليوم', freq: 'يومياً', when: '8,000 خطوة أو أكثر' }],
+  rules: ['الأوزان أولاً ثم الكارديو لو في نفس اليوم (الكارديو الخفيف 10-15 دقيقة فقط بعد الأوزان).', 'فاصل 6 ساعات على الأقل بين تمرين الأرجل والـ Intervals لو أمكن.', 'لو عندك مشكلة قلب أو ضغط أو دوخة استشر الطبيب قبل الـ Intervals.', 'لو تعافيك سيئ (نوم قليل، شد عضلي مستمر): ألغِ الـ Intervals وأبقِ على Zone 2 والمشي.']
+};
+const DELOAD = { every: 'كل 6 أسابيع تقريباً، أو لو الأوزان وقفت جلستين ورا بعض مع نوم سيئ أو شد مستمر', how: 'أسبوع واحد: نفس التمارين، نص عدد المجموعات (مجموعتان بدل 3)، نفس الأوزان أو أخف بحوالي 10%، وكل مجموعة بعيدة عن الفشل 3-4 تكرارات.' };
+
+/* =====================================================================
+   PLANNER MATH (pure functions: no DOM, no storage) — unit-tested in tests/unit.js
+   ===================================================================== */
+const PLAN_SLOTS = ['b', 'l', 's', 'd'];
+const sumMac = list => list.reduce((t, o) => ({ k: t.k + (o ? o.kcal : 0), p: t.p + (o ? o.p : 0), c: t.c + (o ? o.c : 0), f: t.f + (o ? o.f : 0) }), { k: 0, p: 0, c: 0, f: 0 });
+/* Day status vs targets: 'ok' | 'low' | 'high' | 'lowp' */
+function dayStatus(t, T) {
+  const w = [];
+  if (t.k < T.kcal * 0.9) w.push({ id: 'low', t: `السعرات ${Math.round(T.kcal - t.k)} أقل من الهدف` });
+  else if (t.k > T.kcal * 1.1) w.push({ id: 'high', t: `السعرات ${Math.round(t.k - T.kcal)} أكثر من الهدف` });
+  if (t.p < T.protein * 0.9) w.push({ id: 'lowp', t: `البروتين ينقص ${Math.round(T.protein - t.p)} جم` });
+  return w;
+}
+function candidates(slot, opts) {
+  const o = opts || {};
+  return OPTIONS.filter(x => x.slot === slot && x.tag !== 'free' && !(x.id === 'L2') && (o.allowAdded !== false || !x.added) && (o.allowCustom !== false || x.src !== 'custom') && (o.workoutDay || (x.tag !== 'pre' && x.tag !== 'post')));
+}
+/* Best 4-meal day for the targets. `used` = {id:count} for variety, `once` = ids allowed once per plan (weekly options). */
+function bestDay(T, opts) {
+  const o = opts || {}, used = o.used || {}, banned = new Set(o.banned || []), pools = PLAN_SLOTS.map(s => candidates(s, o).filter(x => !banned.has(x.id)));
+  let best = null, bestScore = Infinity;
+  const score = (k, p, c, f, ids) => {
+    let s = Math.abs(k - T.kcal) / 40 + Math.max(0, T.protein - p) / 3 + Math.max(0, p - T.protein - 25) / 10 + Math.abs(f - T.fat) / 40;
+    for (const id of ids) s += (used[id] || 0) * 2.5;
+    return s;
+  };
+  for (const b of pools[0]) for (const l of pools[1]) {
+    const k1 = b.kcal + l.kcal, p1 = b.p + l.p, c1 = b.c + l.c, f1 = b.f + l.f;
+    for (const s of pools[2]) for (const d of pools[3]) {
+      const k = k1 + s.kcal + d.kcal, p = p1 + s.p + d.p;
+      if (k > T.kcal * 1.15 || k < T.kcal * 0.8) continue;
+      const sc = score(k, p, c1 + s.c + d.c, f1 + s.f + d.f, [b.id, l.id, s.id, d.id]);
+      if (sc < bestScore) { bestScore = sc; best = { b: b.id, l: l.id, s: s.id, d: d.id }; }
+    }
+  }
+  return best;
+}
+/* mode 'variety': different meals each day (weekly options at most once). mode 'cook': two repeating patterns so you cook once. */
+function autoPlan(dates, T, mode, opts) {
+  const out = {}, used = {}, weeklyUsed = new Set(), o = opts || {};
+  const weekly = OPTIONS.filter(x => x.tag === 'weekly').map(x => x.id);
+  let pats = [];
+  dates.forEach((k, i) => {
+    let sel;
+    if (mode === 'cook') {
+      const pi = Math.min(Math.floor(i / 4), 1);
+      if (!pats[pi]) pats[pi] = bestDay(T, Object.assign({}, o, { used: pi ? Object.fromEntries(Object.values(pats[0]).map(id => [id, 100])) : {}, banned: weekly }));
+      sel = pats[pi];
+    } else {
+      sel = bestDay(T, Object.assign({}, o, { used, workoutDay: !!(o.isTrain && o.isTrain(k)), banned: weeklyUsed.size ? weekly : [] }));
+      for (const id of Object.values(sel)) { used[id] = (used[id] || 0) + 1; if (weekly.includes(id)) weeklyUsed.add(id); }
+    }
+    out[k] = Object.assign({}, sel);
+  });
+  return out;
+}
+/* Fill remaining gap with the single best snack/quick item. gap = {k,p}. Returns up to 3 suggestions. */
+function topUp(gap, extra) {
+  const pool = OPTIONS.filter(x => x.slot === 's' && x.tag !== 'free').map(x => ({ n: x.name, k: x.kcal, p: x.p, c: x.c, f: x.f, id: x.id })).concat(extra || []);
+  return pool.filter(x => x.k <= Math.max(gap.k, 0) + 120 && x.p > 0).map(x => ({ x, s: Math.abs(gap.k - x.k) / 40 + Math.max(0, gap.p - x.p) / 3 - x.p / 20 })).sort((a, b) => a.s - b.s).slice(0, 3).map(r => r.x);
+}
+const fmtQty = (id, g) => {
+  const f = FD[id]; let s = '';
+  if (f.u) { const n = Math.round(g / f.u[0] * 2) / 2; s = (n < 1 ? 1 : n) + ' ' + f.u[1] + ' (≈ ' + Math.round(g) + ' جم)'; }
+  else if (g >= 1000) s = (Math.round(g / 100) / 10) + ' كجم'; else s = Math.round(g) + ' جم';
+  return s;
+};
+/* sel = { dateKey: {b,l,s,d,(w)} }. Returns { items:[{id,g,n,cat,qty,meals}], skipped:[names without ingredients] } */
+function shoppingList(sel) {
+  const tot = {}, skipped = new Set(), meals = {};
+  for (const k of Object.keys(sel)) for (const s of Object.keys(sel[k])) {
+    const o = OPT[sel[k][s]]; if (!o) continue;
+    if (!o.ings) { skipped.add(o.name); continue; }
+    for (const [id, g] of o.ings) { tot[id] = (tot[id] || 0) + g; (meals[id] = meals[id] || new Set()).add(o.name); }
+  }
+  const items = Object.keys(tot).map(id => ({ id, g: tot[id], n: FD[id].n, cat: FD[id].cat, qty: fmtQty(id, tot[id]), meals: [...meals[id]] }));
+  const order = ['بروتين', 'ألبان وبيض', 'نشويات', 'خضار وفاكهة', 'دهون ومكسرات', 'متفرقات'];
+  items.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b.g - a.g);
+  return { items, skipped: [...skipped] };
+}
+/* Cook-once prep: identical meals merged + total raw weight of each cookable food with per-day portions. */
+function prepList(sel) {
+  const meals = {}, cook = {};
+  for (const k of Object.keys(sel).sort()) for (const s of Object.keys(sel[k])) {
+    const o = OPT[sel[k][s]]; if (!o) continue;
+    (meals[o.id] = meals[o.id] || { id: o.id, name: o.name, slot: o.slot, days: [] }).days.push(k);
+    if (o.ings) for (const [id, g] of o.ings) if (FD[id].cook) (cook[id] = cook[id] || { id, n: FD[id].n, total: 0, portions: [] }, cook[id].total += g, cook[id].portions.push({ day: k, g, meal: o.name }));
+  }
+  return { meals: Object.values(meals).filter(m => m.days.length > 1).sort((a, b) => b.days.length - a.days.length), cook: Object.values(cook).filter(c => c.portions.length > 1).sort((a, b) => b.total - a.total) };
+}
+
+/* =====================================================================
+   SYNC CORE (pure: no DOM, no network, no storage) — unit-tested in tests/unit.js
+   A "record" is one syncable unit of the state, with its own last-write timestamp:
+     profile, settings, grocery, freeze, prs, custom, plan, day:<date>, arch:<date>, hist:<id>, body:<date>
+   ===================================================================== */
+const SYNC_SINGLETONS = ['profile', 'settings', 'grocery', 'freeze', 'prs', 'custom', 'plan'];
+function recordsOf(s) {
+  const r = {};
+  for (const k of SYNC_SINGLETONS) r[k] = s[k];
+  for (const k in s.days) r['day:' + k] = s.days[k];
+  for (const k in s.archive) r['arch:' + k] = s.archive[k];
+  for (const h of s.history) r['hist:' + h.id] = h;
+  for (const b of s.body) r['body:' + b.date] = b;
+  return r;
+}
+/* cyrb53: small, fast, non-cryptographic hash used only to detect "did this record change". */
+function hash53(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+const newMeta = () => ({ ts: {}, h: {}, synced: {}, dead: {} });
+/* Mark records whose content changed since last call with `now`; mark vanished records as tombstones.
+   `track` false (setup not done): remember the hash but do not bump the timestamp, so blank defaults never overwrite real cloud data. */
+function touchMeta(meta, recs, now, track) {
+  const seen = new Set();
+  for (const key in recs) {
+    seen.add(key); const h = hash53(JSON.stringify(recs[key]));
+    if (meta.h[key] !== h) { meta.h[key] = h; if (track || meta.dead[key]) { meta.ts[key] = now; } delete meta.dead[key]; }
+  }
+  if (track) for (const key in recs) if (!meta.ts[key]) meta.ts[key] = now;
+  for (const key in meta.h) if (!seen.has(key)) { delete meta.h[key]; meta.dead[key] = now; meta.ts[key] = now; }
+  return meta;
+}
+const isDirty = (meta, key) => (meta.ts[key] || 0) > (meta.synced[key] || 0);
+/* remoteRows: [{key, data, deleted, ts(ms)}]. Returns what to apply locally, what to push, and conflicts (loser kept).
+   Last-write-wins per record; when BOTH sides changed since the last sync, the loser's copy is returned in `conflicts` so nothing is lost silently. */
+function planMerge(meta, recs, remoteRows) {
+  const apply = [], conflicts = [], seen = new Set();
+  for (const r of remoteRows) {
+    seen.add(r.key);
+    const L = meta.ts[r.key] || 0, dirty = isDirty(meta, r.key), exists = recs[r.key] !== undefined;
+    if (r.ts > L) {
+      apply.push(r);
+      if (dirty && exists && !r.deleted && JSON.stringify(recs[r.key]) !== JSON.stringify(r.data)) conflicts.push({ key: r.key, kept: 'remote', loser: recs[r.key], ts: L });
+    } else if (r.ts < L) { /* local newer: stays dirty, will be pushed */ }
+    else meta.synced[r.key] = r.ts;
+  }
+  const push = [];
+  for (const key of new Set([...Object.keys(recs), ...Object.keys(meta.dead)])) {
+    if (!isDirty(meta, key)) continue;
+    const row = remoteRows.find(x => x.key === key);
+    if (row && row.ts >= (meta.ts[key] || 0)) continue; // remote wins (already in apply)
+    push.push(key);
+  }
+  return { apply, push, conflicts };
+}
+/* Overlay accepted remote rows onto a records map (pure). */
+function overlay(recs, rows) { const o = Object.assign({}, recs); for (const r of rows) { if (r.deleted) delete o[r.key]; else o[r.key] = r.data; } return o; }
+/* Rebuild a raw (unsanitised) state object from a records map; caller runs normalize() on the result. */
+function stateFromRecords(recs, base) {
+  const s = Object.assign({}, base, { days: {}, archive: {}, history: [], body: [] });
+  for (const k of SYNC_SINGLETONS) if (recs[k] !== undefined) s[k] = recs[k];
+  for (const key in recs) {
+    if (key.startsWith('day:')) s.days[key.slice(4)] = recs[key];
+    else if (key.startsWith('arch:')) s.archive[key.slice(5)] = recs[key];
+    else if (key.startsWith('hist:')) s.history.push(recs[key]);
+    else if (key.startsWith('body:')) s.body.push(recs[key]);
+  }
+  s.history.sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id)); s.body.sort((a, b) => a.date.localeCompare(b.date));
+  return s;
+}
+
+/* =====================================================================
    UI primitives + TODAY + MEALS
    ===================================================================== */
 /* ---------- feedback ---------- */
@@ -810,8 +1128,10 @@ function confirmSheet({ title, body, ok = 'تأكيد', danger = false, onOk }) 
 const macroRow = (l, v, t, u) => { const rem = t - v; return `<div class="cap row sm" style="margin-top:8px"><b>${l}</b><span class="sp"></span><bdi class="ltr">${v} / ${t}${u}</bdi></div>${bar(v, t)}<div class="xs muted">${rem >= 0 ? 'المتبقي: ' + rem + u : 'تجاوز بـ ' + (-rem) + u}</div>`; };
 const bar = (v, t, extra = '') => `<div class="bar ${v > t * 1.1 ? 'over' : ''} ${extra}" role="progressbar" aria-valuemin="0" aria-valuemax="${Math.round(t)}" aria-valuenow="${Math.round(v)}"><i style="width:${clamp(v / (t || 1) * 100, 0, 100)}%"></i></div>`;
 const ring = (pct, label) => { const r = 56, c = 2 * Math.PI * r; return `<div class="ringbox" role="img" aria-label="${esc(label)} ${pct}%"><svg viewBox="0 0 132 132"><circle class="ring-track" cx="66" cy="66" r="${r}" fill="none" stroke-width="12"/><circle class="ring-fill" cx="66" cy="66" r="${r}" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct / 100)}"/></svg><div class="tx"><div><b>${pct}%</b><br><span>${esc(label)}</span></div></div></div>`; };
+const slotNameOf = s => s === 'w' ? 'سناك حول التمرين' : SLOTS.find(x => x.id === s).name;
+const srcBadge = o => o.src === 'added' ? '<span class="badge">مُضاف</span>' : o.src === 'custom' ? '<span class="badge acc">وجبتي</span>' : '';
 const macroPills = o => `<div class="macros"><span class="badge warn">${o.kcal} سعرة</span><span class="badge ok">${o.p} جم بروتين</span><span class="badge">${o.c} كارب</span><span class="badge">${o.f} دهون</span></div>`;
-const tagBadges = o => (o.tag === 'emergency' ? '<span class="badge acc">بدون طبخ</span>' : '') + (o.tag === 'weekly' ? '<span class="badge warn">مرة أسبوعياً</span>' : '') + (o.adj ? '<span class="badge bad">معدّل</span>' : '');
+const tagBadges = o => (o.tag === 'emergency' ? '<span class="badge acc">بدون طبخ</span>' : '') + (o.tag === 'weekly' ? '<span class="badge warn">مرة أسبوعياً</span>' : '') + (o.tag === 'liver' ? '<span class="badge bad">كبدة: أكّد التكرار</span>' : '') + (o.adj ? '<span class="badge bad">معدّل</span>' : '') + (o.tag === 'pre' ? '<span class="badge acc">قبل التمرين</span>' : '') + (o.tag === 'post' ? '<span class="badge acc">بعد التمرين</span>' : '') + srcBadge(o);
 
 /* ---------- Setup ---------- */
 function renderSetup() {
@@ -830,7 +1150,7 @@ function renderSetup() {
       <select name="activity"><option value="1.2">خامل (جلوس طول اليوم)</option><option value="1.375">خفيف</option><option value="1.4" selected>خفيف + 3 أيام جيم</option><option value="1.55">متوسط</option><option value="1.725">عالٍ</option></select></label>
     <p id="setupErr" class="note bad" style="grid-column:1/-1" hidden></p>
     <button class="btn pri big" type="submit" style="grid-column:1/-1">ابدأ</button>
-  </form></div>`;
+  </form><button class="btn ghost" type="button" data-a="setupSignIn" style="margin-top:8px;width:100%">عندي حساب؟ سجّل الدخول لاسترجاع بياناتي</button></div>`;
   document.body.appendChild(el);
   $('#setupForm input[name=age]').focus();
 }
@@ -852,7 +1172,7 @@ function nextAction(list) {
   const t = list.find(i => !i.done); if (!t) return null; return t;
 }
 function actionBtn(i) {
-  if (i.id.startsWith('meal:')) return `<button class="btn big" data-a="toggle" data-id="${i.id}">${ic('check')} تناولت ${esc(SLOTS.find(s => 'meal:' + s.id === i.id).name)}</button><button class="btn ghost sm" style="color:var(--on-accent)" data-a="pick" data-id="${i.id.slice(5)}">غيّر الخيار</button>`;
+  if (i.id.startsWith('meal:')) return `<button class="btn big" data-a="toggle" data-id="${i.id}">${ic('check')} تناولت ${esc(slotNameOf(i.id.slice(5)))}</button><button class="btn ghost sm" style="color:var(--on-accent)" data-a="pick" data-id="${i.id.slice(5)}">غيّر الخيار</button>`;
   if (i.id === 'water') return `<button class="btn big" data-a="water" data-n="250">${ic('drop')} +250 مل ماء</button>`;
   if (i.id === 'workout') return `<button class="btn big" data-a="startWorkout">${ic('play')} ابدأ تمريني</button>`;
   if (i.id === 'posture') return `<button class="btn big" data-a="posture">${ic('heart')} ابدأ روتين الوضعية</button>`;
@@ -871,8 +1191,12 @@ function renderToday() {
     <div class="sp"><div class="muted xs">${fmtDate(k)}</div><h1 class="title" style="margin:0">أهلاً${name}</h1></div>
     ${ring(pct, d.mvd ? 'يوم هادئ' : 'اليوم')}
   </div>
+  ${backupDue() ? backupBanner() : ''}
   ${nx ? `<section class="next" aria-label="الخطوة التالية"><small>الخطوة التالية${nx.time ? ' - ' + nx.time : ''}</small><h2>${esc(nx.t)}</h2><div class="muted" style="color:var(--on-accent);opacity:.9">${esc(nx.sub)}</div>${actionBtn(nx)}</section>`
     : `<section class="next"><small>خلصت اليوم</small><h2>أحسنت. كل المطلوب تم</h2><div>${doneN} من ${act.length}. ارتاح، وبكرة يوم جديد.</div></section>`}
+  <div class="card"><h2>${ic('check')} قائمة اليوم</h2>
+    ${Object.keys(groups).map(g => `<div class="group-title">${g}</div>${groups[g].map(itemRow).join('')}`).join('')}
+  </div>
   <div class="card"><div class="row"><div class="sp"><b>${ic('flame')} السلسلة: ${si.n} ${si.n === 1 ? 'يوم' : 'أيام'}</b>
     <div class="muted sm">${si.frozen ? 'استخدمنا تجميد السلسلة لحمايتك من يوم صعب. ' : ''}${si.free ? 'لديك ' + si.free + ' تجميد متاح.' : ''} اليوم الجيد = 70% أو أكثر.</div></div>
     <button class="btn ${d.mvd ? 'pri' : ''}" data-a="mvd" aria-pressed="${d.mvd}">${ic('moon')} ${d.mvd ? 'يوم هادئ: 3 أساسيات' : 'تفعيل اليوم الهادئ'}</button></div>
@@ -890,9 +1214,6 @@ function renderToday() {
   <div class="card"><h3>${ic('flame')} الخطوات والنوم</h3><div class="fields">
     <label class="f">خطوات اليوم (الهدف ${st.steps.toLocaleString('en')}+)<input type="number" id="stepsIn" inputmode="numeric" min="0" max="100000" step="500" value="${d.steps || ''}" placeholder="مثال: 8500"></label>
     <label class="f">ساعات نوم الليلة الماضية (الهدف 7.5+)<input type="number" id="sleepIn" inputmode="decimal" min="0" max="24" step="0.5" value="${d.sleepH || ''}" placeholder="مثال: 7.5"></label></div></div>
-  <div class="card"><h2>${ic('check')} قائمة اليوم</h2>
-    ${Object.keys(groups).map(g => `<div class="group-title">${g}</div>${groups[g].map(itemRow).join('')}`).join('')}
-  </div>
   <details class="dt"><summary>${ic('cal')} جدول اليوم بالساعة</summary><div class="in">${sched.map(i => `<div class="row sm" style="padding:6px 0;border-bottom:1px solid var(--border);${i.done ? 'opacity:.6;text-decoration:line-through' : ''}"><b class="ltr" style="min-width:54px">${i.time}</b><span>${esc(i.t)}</span></div>`).join('')}</div></details>
   <div class="card"><h3>${ic('edit')} ملاحظة اليوم</h3><textarea id="dayNote" rows="2" maxlength="2000" placeholder="كيف كان يومك؟ أي ملاحظة عن الأكل أو الطاقة أو التمرين..." aria-label="ملاحظة اليوم">${esc(d.notes)}</textarea></div>
   <div class="row"><button class="btn pri" data-a="archiveNow">${ic('cal')} إنهاء اليوم وحفظه في الأرشيف</button><button class="btn bad" data-a="resetToday">${ic('undo')} إعادة ضبط اليوم</button></div>
@@ -927,11 +1248,14 @@ function postureSheet() {
   ${POSTURE.map(p => `<div class="item ${d.posture[p.id] ? 'is-done' : ''}"><button class="cb" role="checkbox" aria-checked="${!!d.posture[p.id]}" aria-label="${esc(p.t)}" data-a="postureTick" data-id="${p.id}">${ic('check')}</button><div class="body" style="cursor:default"><b>${esc(p.t)}</b><span>${p.d}</span></div></div>`).join('')}
   <button class="btn pri big" data-a="sheetClose" style="margin-top:8px">تمام</button>`, { label: 'روتين الوضعية' });
 }
-function mealSheet(slot) {
-  const d = dayOf(today()), cur = chosen(slot), opts = slotOptions(slot), sl = SLOTS.find(s => s.id === slot);
-  openSheet(`<h3>${ic(sl.icon)} اختر ${sl.name}</h3><p class="muted sm" style="margin-bottom:10px">اختر خياراً واحداً. المقترح لك اليوم مظلل. الأرقام من خطة الكوتش.</p>
-  ${opts.map(o => { const ru = o.tag === 'weekly' ? recentUse(o.id, today()) : 0; return `<button class="opt" data-a="choose" data-slot="${slot}" data-id="${o.id}" aria-pressed="${cur.id === o.id}"><div class="row"><b class="sp">${esc(o.name)}</b>${tagBadges(o)}</div>${macroPills(o)}${ru ? `<div class="note warn" style="margin:8px 0 0">آخر مرة منذ ${ru} أيام. الحد الأقصى مرة أسبوعياً.</div>` : ''}</button>`; }).join('')}
-  <button class="btn big" data-a="sheetClose">إغلاق</button>`, { label: 'اختيار الوجبة' });
+function mealSheet(slot, k) {
+  k = k || today(); const d = dayOf(k), isW = slot === 'w', cur = isW ? OPT[d.sel.w] : chosen(slot, k), sl = isW ? { name: 'سناك حول التمرين', icon: 'cup' } : SLOTS.find(s => s.id === slot);
+  const opts = slotOptions(isW ? 's' : slot).filter(o => !isW || o.tag === 'pre' || o.tag === 'post');
+  const grp = (title, list) => list.length ? `<div class="group-title">${title}</div>` + list.map(o => { const ru = o.tag === 'weekly' ? recentUse(o.id, k) : 0; return `<button class="opt" data-a="choose" data-slot="${slot}" data-day="${k}" data-id="${o.id}" aria-pressed="${!!cur && cur.id === o.id}"><div class="row"><b class="sp">${esc(o.name)}</b>${tagBadges(o)}</div>${macroPills(o)}${ru ? `<div class="note warn" style="margin:8px 0 0">آخر مرة منذ ${ru} أيام. الحد الأقصى مرة أسبوعياً.</div>` : ''}</button>`; }).join('') : '';
+  openSheet(`<h3>${ic(sl.icon)} اختر ${sl.name} - ${fmtDate(k)}</h3><p class="muted sm" style="margin-bottom:6px">خيارات الكوتش بدون أي تغيير، وبعدها البدائل المُضافة (محسوبة بالسكربت).</p>
+  ${grp('من خطة الكوتش (PDF)', opts.filter(o => o.src === 'coach'))}${grp('بدائل مُضافة', opts.filter(o => o.src === 'added'))}${grp('وجباتي', opts.filter(o => o.src === 'custom'))}
+  ${isW && d.sel.w ? `<button class="btn bad big" data-a="clearW" data-day="${k}" style="margin-top:8px">إزالة هذه الوجبة</button>` : ''}
+  <button class="btn big" style="margin-top:8px" data-a="sheetClose">إغلاق</button>`, { label: 'اختيار الوجبة' });
 }
 function openItem(id) {
   if (id.startsWith('meal:')) return mealSheet(id.slice(5));
@@ -946,37 +1270,43 @@ function openItem(id) {
 function renderMeals() {
   const sub = S.ui.mealsSub;
   $('#view').innerHTML = `<h1 class="title">${ic('utensils')} الوجبات</h1>
-  <div class="seg" role="group" aria-label="أقسام الوجبات">${[['plan', 'خطة اليوم'], ['recipes', 'الوصفات'], ['shop', 'المشتريات']].map(x => `<button data-a="msub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="أقسام الوجبات">${[['today', 'اليوم'], ['planner', 'مخطط الوجبات'], ['recipes', 'الوصفات'], ['shop', 'المشتريات']].map(x => `<button data-a="msub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div>
   <div id="msub"></div>`;
-  ({ plan: mealsPlan, recipes: mealsRecipes, shop: mealsShop })[sub]();
+  ({ today: mealsPlan, planner: mealsPlanner, recipes: mealsRecipes, shop: mealsShop })[sub]();
+}
+function mealCard(sl, k, d) {
+  const o = sl.id === 'w' ? OPT[d.sel.w] : chosen(sl.id, k), eaten = !!d.eaten[sl.id], isSel = !!d.sel[sl.id]; if (!o) return '';
+  return `<div class="card"><div class="row"><h3 class="sp" style="margin:0">${ic(sl.icon)} ${sl.name}</h3><span class="muted xs ltr">${sl.id === 'w' ? S.settings.times.workout : S.settings.times[sl.id]}</span></div>
+      <div class="item ${eaten ? 'is-done' : ''}" style="margin-top:8px"><button class="cb" role="checkbox" aria-checked="${eaten}" aria-label="تناولت ${sl.name}" data-a="toggle" data-id="meal:${sl.id}">${ic('check')}</button>
+      <button class="body" data-a="pick" data-id="${sl.id}"><b>${esc(o.name)}</b><span>${isSel ? 'اخترت' : 'مقترح'}: ${o.kcal} سعرة - ${o.p} جم بروتين</span></button><span class="muted">${ic('chevron')}</span></div>
+      ${macroPills(o)}<div class="row" style="margin-top:4px">${tagBadges(o)}</div>
+      <details class="dt" style="margin-top:6px"><summary>المكونات والطريقة</summary><div class="in"><p><b>المكونات:</b> ${esc(o.ing)}</p><p style="margin-top:6px"><b>الطريقة:</b> ${esc(o.how)}</p>
+      ${o.orig ? `<div class="orig"><b>تعديل:</b> ${esc(o.reason)}<br><b>الأصل عند الكوتش:</b> ${esc(o.orig.ing)} (${o.orig.kcal} سعرة | ${o.orig.p} ب | ${o.orig.c} ك | ${o.orig.f} د)</div>` : ''}</div></details></div>`;
 }
 function mealsPlan() {
   const k = today(), d = dayOf(k), t = totals(k), st = S.settings, gapP = Math.max(0, st.protein - t.planP), gapK = Math.max(0, st.kcal - t.planK);
+  const tops = (gapP > 8 || gapK > 150) ? topUp({ k: gapK, p: gapP }, QUICK.map(q => ({ n: q.n, k: q.k, p: q.p, c: q.c, f: q.f }))) : [];
   $('#msub').innerHTML = `
   <div class="totals" role="group" aria-label="مجموع اليوم"><div class="cols">
     ${[['سعرات', t.eatenK, st.kcal], ['بروتين', t.eatenP, st.protein], ['كارب', t.eatenC, st.carb], ['دهون', t.eatenF, st.fat]].map(x => `<div><div class="cap"><span>${x[0]}</span><bdi class="ltr">${x[1]}/${x[2]}</bdi></div>${bar(x[1], x[2])}</div>`).join('')}</div>
     <div class="xs muted" style="margin-top:6px">المخطط (لو أكلت كل المقترح): <bdi class="ltr">${t.planK}</bdi> سعرة | <bdi class="ltr">${t.planP}</bdi> بروتين | <bdi class="ltr">${t.planC}</bdi> كارب | <bdi class="ltr">${t.planF}</bdi> دهون</div>
-    ${gapP > 8 || gapK > 150 ? `<div class="note warn" style="margin:8px 0 0">لو التزمت بالمخطط ينقصك ${gapK > 0 ? '~' + gapK + ' سعرة ' : ''}${gapP > 0 ? 'و~' + gapP + ' جم بروتين' : ''}. أضف من الاقتراحات بالأسفل.</div>` : ''}</div>
-  ${SLOTS.map(sl => { const o = chosen(sl.id, k), eaten = !!d.eaten[sl.id], isSel = !!d.sel[sl.id];
-    return `<div class="card"><div class="row"><h3 class="sp" style="margin:0">${ic(sl.icon)} ${sl.name}</h3><span class="muted xs ltr">${S.settings.times[sl.id]}</span></div>
-      <div class="item ${eaten ? 'is-done' : ''}" style="margin-top:10px"><button class="cb" role="checkbox" aria-checked="${eaten}" aria-label="تناولت ${sl.name}" data-a="toggle" data-id="meal:${sl.id}">${ic('check')}</button>
-      <button class="body" data-a="pick" data-id="${sl.id}"><b>${esc(o.name)}</b><span>${isSel ? 'اخترت' : 'مقترح'}: ${o.kcal} سعرة - ${o.p} جم بروتين</span></button><span class="muted">${ic('chevron')}</span></div>
-      ${macroPills(o)}<div class="row" style="margin-top:6px">${tagBadges(o)}</div>
-      <details class="dt" style="margin-top:8px"><summary>المكونات والطريقة</summary><div class="in"><p><b>المكونات:</b> ${esc(o.ing)}</p><p style="margin-top:6px"><b>الطريقة:</b> ${esc(o.how)}</p>
-      ${o.orig ? `<div class="orig"><b>تعديل:</b> ${esc(o.reason)}<br><b>الأصل عند الكوتش:</b> ${esc(o.orig.ing)} (${o.orig.kcal} سعرة | ${o.orig.p} ب | ${o.orig.c} ك | ${o.orig.f} د)</div>` : ''}</div></details></div>`; }).join('')}
+    ${tops.length ? `<div class="note warn" style="margin:8px 0 0">لو التزمت بالمخطط ينقصك ${gapK > 0 ? '~' + gapK + ' سعرة ' : ''}${gapP > 0 ? 'و~' + gapP + ' جم بروتين' : ''}. جرّب إضافة: ${tops.map(x => esc(x.n) + ' (' + x.k + ' سعرة، ' + x.p + ' ب)').join(' أو ')}.</div>` : ''}</div>
+  ${SLOTS.map(sl => mealCard(sl, k, d)).join('')}${d.sel.w ? mealCard({ id: 'w', name: 'سناك حول التمرين', icon: 'cup' }, k, d) : `<button class="btn" data-a="pickW" data-day="${k}" style="margin-bottom:10px">${ic('plus')} أضف سناك قبل/بعد التمرين</button>`}
   <div class="card"><h3>${ic('plus')} أكلت شيئاً آخر؟</h3>
     <div class="seg" style="flex-wrap:wrap">${QUICK.map((q, i) => `<button data-a="quick" data-id="${i}">${esc(q.n)} (${q.k})</button>`).join('')}</div>
+    <details class="dt"><summary>من قاعدة الأطعمة أو إدخال يدوي</summary><div class="in">
     <div class="group-title">من قاعدة الأطعمة (القيم لكل 100 جم)</div>
     <form id="foodForm" class="fields" novalidate><label class="f">الصنف<select name="food">${FOODS.map((f, i) => `<option value="${i}">${esc(f.n)}</option>`).join('')}</select></label><label class="f">الوزن (جم)<input type="number" name="g" inputmode="decimal" min="1" max="2000" step="5" value="${FOODS[0].g}"></label><button class="btn pri" type="submit" style="align-self:end">إضافة</button></form>
     <div class="group-title">أو أدخل يدوياً</div>
-    <form id="extraForm" class="fields" novalidate><label class="f">الاسم (اختياري)<input type="text" name="n" maxlength="60" autocomplete="off"></label><label class="f">سعرات<input type="number" name="k" inputmode="numeric" min="0" max="5000"></label><label class="f">بروتين (جم)<input type="number" name="p" inputmode="decimal" min="0" max="300" step="0.5"></label><label class="f">كارب (جم)<input type="number" name="c" inputmode="decimal" min="0" max="800" step="0.5"></label><label class="f">دهون (جم)<input type="number" name="f" inputmode="decimal" min="0" max="400" step="0.5"></label><button class="btn pri" type="submit" style="align-self:end">إضافة</button></form>
-    ${d.extras.map(e => `<div class="item" style="margin-top:8px"><div class="body" style="cursor:default"><b>${esc(e.n)}</b><span>${e.k} سعرة - ${e.p} بروتين - ${e.c || 0} كارب - ${e.f || 0} دهون</span></div><button class="btn sm ghost" data-a="delExtra" data-id="${e.id}" aria-label="حذف ${esc(e.n)}">${ic('trash')}</button></div>`).join('')}</div>
+    <form id="extraForm" class="fields" novalidate><label class="f">الاسم (اختياري)<input type="text" name="n" maxlength="60" autocomplete="off"></label><label class="f">سعرات<input type="number" name="k" inputmode="numeric" min="0" max="5000"></label><label class="f">بروتين (جم)<input type="number" name="p" inputmode="decimal" min="0" max="300" step="0.5"></label><label class="f">كارب (جم)<input type="number" name="c" inputmode="decimal" min="0" max="800" step="0.5"></label><label class="f">دهون (جم)<input type="number" name="f" inputmode="decimal" min="0" max="400" step="0.5"></label><button class="btn pri" type="submit" style="align-self:end">إضافة</button></form></div></details>
+    ${d.extras.map(e => `<div class="item" style="margin-top:6px"><div class="body" style="cursor:default;padding-inline-start:10px"><b>${esc(e.n)}</b><span>${e.k} سعرة - ${e.p} بروتين - ${e.c || 0} كارب - ${e.f || 0} دهون</span></div><button class="btn sm ghost" data-a="delExtra" data-id="${e.id}" aria-label="حذف ${esc(e.n)}">${ic('trash')}</button></div>`).join('')}</div>
   <div class="card"><h3>${ic('drop')} الماء</h3><div class="row"><b><bdi class="ltr">${d.water}/${st.water}</bdi> مل</b><span class="sp"></span><button class="btn" data-a="water" data-n="250">${ic('plus')} 250</button></div>${bar(d.water, st.water)}</div>`;
 }
 function mealsRecipes() {
   const f = recipeFilter;
-  const list = OPTIONS.filter(o => f === 'all' || (f === 'emergency' ? o.tag === 'emergency' : o.slot === f));
-  $('#msub').innerHTML = `<div class="seg" role="group" aria-label="تصفية">${[['all', 'الكل'], ['b', 'فطار'], ['l', 'غداء'], ['d', 'عشاء'], ['s', 'سناك وحلويات'], ['emergency', 'بدون طبخ (امتحانات)']].map(x => `<button data-a="rfilter" data-id="${x[0]}" aria-pressed="${f === x[0]}">${x[1]}</button>`).join('')}</div>
+  const list = OPTIONS.filter(o => f === 'all' || (f === 'emergency' ? o.tag === 'emergency' : f === 'added' ? o.src !== 'coach' : f === 'coach' ? o.src === 'coach' : o.slot === f));
+  $('#msub').innerHTML = `<div class="seg" role="group" aria-label="تصفية">${[['all', 'الكل'], ['coach', 'خطة الكوتش'], ['added', 'مُضاف'], ['b', 'فطار'], ['l', 'غداء'], ['d', 'عشاء'], ['s', 'سناك'], ['emergency', 'بدون طبخ']].map(x => `<button data-a="rfilter" data-id="${x[0]}" aria-pressed="${f === x[0]}">${x[1]}</button>`).join('')}</div>
+  <p class="muted xs" style="margin-bottom:8px">${list.length} وصفة. الأرقام المُضافة محسوبة من الجرامات بسكربت، وأرقام الكوتش كما هي في الـ PDF.</p>
   ${list.map(o => `<details class="dt"><summary><span class="sp">${esc(o.name)}</span>${tagBadges(o)}<span class="badge warn">${o.kcal}</span></summary><div class="in">${macroPills(o)}
     <p style="margin-top:8px"><b>المكونات:</b> ${esc(o.ing)}</p><p style="margin-top:6px"><b>الطريقة:</b> ${esc(o.how)}</p>
     ${o.orig ? `<div class="orig"><b>معدّل:</b> ${esc(o.reason)}<br><b>الأصل:</b> ${esc(o.orig.ing)} (${o.orig.kcal} سعرة | ${o.orig.p} ب | ${o.orig.c} ك | ${o.orig.f} د)</div><div class="note bad" style="margin-top:8px">أكّد مع الكوتش أو الطبيب (فيتامين A).</div>` : ''}
@@ -997,6 +1327,297 @@ function mealsShop() {
 function updateGroceryTotals() {
   const tot = (pred) => GROCERIES.filter(pred).reduce((a, g) => a + num(groceryPrice(g)), 0);
   const a = $('#gPlan'), b = $('#gBought'), c = $('#gAll'); if (a) a.textContent = tot(g => !g.added) + ' ج'; if (b) b.textContent = tot(g => S.grocery.checked[g.id]) + ' ج'; if (c) c.textContent = tot(() => true);
+}
+
+/* =====================================================================
+   MEAL PLANNER UI (1 / 2 / 3 / 7 days): choose or auto-fill, daily totals vs targets, shopping list, cook-once prep
+   ===================================================================== */
+const planDates = () => Array.from({ length: S.plan.n }, (_, i) => addDays(today(), i));
+function planSel(k) { const d = dayOf(k), o = {}; for (const s of ['b', 'l', 's', 'd']) o[s] = chosen(s, k).id; if (d.sel.w && OPT[d.sel.w]) o.w = d.sel.w; return o; }
+const targetsNow = () => ({ kcal: S.settings.kcal, protein: S.settings.protein, carb: S.settings.carb, fat: S.settings.fat });
+function planTotals(sel, k) { const t = sumMac(Object.values(sel).map(id => OPT[id])); const ex = dayOf(k).extras; for (const x of ex) { t.k += x.k; t.p += x.p; t.c += (x.c || 0); t.f += (x.f || 0); } return t; }
+let reachCache = null;
+function reachability() {
+  const T = targetsNow(), key = JSON.stringify([T, OPTIONS.length]);
+  if (reachCache && reachCache.key === key) return reachCache.v;
+  const mk = o => { const sel = bestDay(T, o); if (!sel) return null; const t = sumMac(PLAN_SLOTS.map(s => OPT[sel[s]])); return { k: Math.round(t.k), p: Math.round(t.p) }; };
+  const v = { coach: mk({ allowAdded: false }), all: mk({}) }; reachCache = { key, v }; return v;
+}
+function mealsPlanner() {
+  const dates = planDates(), T = targetsNow(), reach = reachability();
+  const sels = Object.fromEntries(dates.map(k => [k, planSel(k)]));
+  const shop = shoppingList(sels), prep = prepList(sels);
+  $('#msub').innerHTML = `
+  <div class="seg" role="group" aria-label="عدد الأيام">${[[1, 'اليوم'], [2, 'يومان'], [3, '3 أيام'], [7, 'الأسبوع']].map(x => `<button data-a="planN" data-id="${x[0]}" aria-pressed="${S.plan.n === x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="row" style="margin-bottom:8px"><button class="btn pri sm" data-a="autoPlan" data-id="variety">${ic('plus')} اقترح خطة (تنوّع)</button><button class="btn sm" data-a="autoPlan" data-id="cook">${ic('plate')} اطبخ مرة واحدة</button></div>
+  <p class="muted xs" style="margin-bottom:8px">الاقتراح لا يلمس الوجبات التي سجّلت أنك أكلتها، ولا يختار كبدة الفراخ، وأي وجبة "مرة أسبوعياً" تظهر مرة واحدة فقط.</p>
+  ${dates.map(k => { const sel = sels[k], t = planTotals(sel, k), warns = dayStatus(t, T), gapK = Math.max(0, T.kcal - t.k), gapP = Math.max(0, T.protein - t.p);
+    const tops = warns.length ? topUp({ k: gapK, p: gapP }, QUICK.map(q => ({ n: q.n, k: q.k, p: q.p, c: q.c, f: q.f }))) : [];
+    return `<div class="card daycard ${warns.length ? 'low' : ''}"><div class="row"><h3 class="sp" style="margin:0">${fmtDate(k)}${k === today() ? ' (اليوم)' : ''}</h3>${warns.length ? '<span class="badge warn">يحتاج ضبط</span>' : '<span class="badge ok">قريب من الهدف</span>'}</div>
+    <div class="mini"><div><b>${Math.round(t.k)}</b>سعرة / ${T.kcal}</div><div><b>${Math.round(t.p)}</b>بروتين / ${T.protein}</div><div><b>${Math.round(t.c)}</b>كارب / ${T.carb}</div><div><b>${Math.round(t.f)}</b>دهون / ${T.fat}</div></div>
+    ${warns.map(w => `<div class="note warn" style="margin:4px 0">${esc(w.t)}</div>`).join('')}
+    ${tops.length ? `<div class="row" style="margin:4px 0">${tops.map((x, i) => `<button class="btn sm" data-a="dayExtra" data-day="${k}" data-i="${i}" data-n="${esc(x.n)}" data-k="${x.k}" data-p="${x.p}" data-c="${x.c || 0}" data-f="${x.f || 0}">${ic('plus')} ${esc(x.n)}</button>`).join('')}</div>` : ''}
+    ${[...PLAN_SLOTS, ...(sel.w ? ['w'] : [])].map(s => { const o = OPT[sel[s]], ate = !!dayOf(k).eaten[s]; return `<div class="mealrow"><div class="t"><b>${slotNameOf(s)}</b>${ate ? ' ✓' : ''}<small>${esc(o.name)} - ${o.kcal} سعرة، ${o.p} ب ${srcBadge(o) ? '· ' + (o.src === 'added' ? 'مُضاف' : 'وجبتي') : ''}</small></div><button class="btn sm" data-a="pick" data-id="${s}" data-day="${k}">بدّل</button></div>`; }).join('')}
+    ${dayOf(k).extras.length ? `<div class="xs muted" style="margin-top:4px">+ ${dayOf(k).extras.length} إضافات مسجلة لهذا اليوم</div>` : ''}</div>`; }).join('')}
+  <div class="card"><h3>${ic('target')} هل الخطة تقدر توصل للهدف؟</h3>
+    <p class="sm">أقرب يوم ممكن من خيارات الكوتش وحدها: <b>${reach.coach ? reach.coach.k + ' سعرة / ' + reach.coach.p + ' جم بروتين' : '-'}</b>. مع البدائل المُضافة: <b>${reach.all ? reach.all.k + ' سعرة / ' + reach.all.p + ' جم بروتين' : '-'}</b> (الهدف ${T.kcal} / ${T.protein}).</p></div>
+  <details class="dt" open><summary>${ic('cart')} قائمة المشتريات المجمّعة (${shop.items.length} صنف)</summary><div class="in">
+    ${shop.items.length ? shopHTML(shop) : '<div class="empty">لا مكونات لعرضها.</div>'}
+    ${shop.skipped.length ? `<p class="muted xs">وجبات بدون مكونات (لا تدخل القائمة): ${esc(shop.skipped.join('، '))}</p>` : ''}
+    <p class="muted xs" style="margin-top:6px">الكميات للمواد النيئة أو كما تُشترى. ستُضاف بعض الأصناف (توابل، ليمون، ثوم) من عندك.</p></div></details>
+  <details class="dt"><summary>${ic('plate')} تحضير مرة واحدة (Cook once)</summary><div class="in">${prepHTML(prep, dates)}</div></details>
+  <div class="row" style="margin:8px 0"><button class="btn" data-a="copyPlan">${ic('download')} انسخ الخطة والقوائم كنص</button></div>
+  <details class="dt"><summary>${ic('edit')} أضف وجباتي بنفسي</summary><div class="in">
+    <form id="customForm" class="fields" novalidate><label class="f">اسم الوجبة<input type="text" name="n" maxlength="80" autocomplete="off"></label>
+      <label class="f">الوقت<select name="slot">${SLOTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></label>
+      <label class="f">سعرات<input type="number" name="k" inputmode="numeric" min="0" max="3000"></label><label class="f">بروتين (جم)<input type="number" name="p" inputmode="decimal" min="0" max="300"></label>
+      <label class="f">كارب (جم)<input type="number" name="c" inputmode="decimal" min="0" max="500"></label><label class="f">دهون (جم)<input type="number" name="f" inputmode="decimal" min="0" max="300"></label>
+      <label class="f" style="grid-column:1/-1">المكونات (اختياري)<input type="text" name="ing" maxlength="300"></label><button class="btn pri" type="submit">حفظ الوجبة</button></form>
+    <div class="group-title">أو الصق عدة وجبات (سطر لكل وجبة: الاسم | سعرات | بروتين | كارب | دهون)</div>
+    <form id="customBulk" novalidate><label class="f">الوقت للكل<select name="slot">${SLOTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></label>
+      <textarea name="t" rows="4" aria-label="وجبات للصق" placeholder="أرز بالفراخ | 650 | 50 | 80 | 12"></textarea><button class="btn pri" type="submit" style="margin-top:8px">إضافة الوجبات</button></form>
+    ${S.custom.length ? `<div class="group-title">وجباتي (${S.custom.length})</div>${S.custom.map(c => `<div class="item"><div class="body" style="cursor:default;padding-inline-start:10px"><b>${esc(c.name)}</b><span>${slotNameOf(c.slot)} - ${c.kcal} سعرة | ${c.p} ب | ${c.c} ك | ${c.f} د</span></div><button class="btn sm ghost" data-a="delCustom" data-id="${c.id}" aria-label="حذف ${esc(c.name)}">${ic('trash')}</button></div>`).join('')}` : ''}</div></details>`;
+}
+function shopHTML(shop) {
+  const cats = [...new Set(shop.items.map(i => i.cat))];
+  return cats.map(c => `<div class="group-title">${esc(c)}</div>${shop.items.filter(i => i.cat === c).map(i => `<div class="mealrow"><div class="t"><b>${esc(i.n)}</b><small>${esc(i.meals.slice(0, 3).join('، '))}${i.meals.length > 3 ? '...' : ''}</small></div><b><bdi class="ltr">${esc(i.qty)}</bdi></b></div>`).join('')}`).join('');
+}
+function prepHTML(prep, dates) {
+  if (dates.length < 2) return '<div class="empty">اختر يومين أو أكثر لتظهر لك قائمة "اطبخ مرة واحدة".</div>';
+  const cookTxt = prep.cook.map(c => `<div class="mealrow"><div class="t"><b>اطبخ ${esc(c.n)}: ${Math.round(c.total)} جم (نيء) مرة واحدة</b><small>${c.portions.length} حصص: ${c.portions.slice(0, 8).map(p => fmtDate(p.day).split(' ')[0] + ' ' + p.g + 'جم').join('، ')}</small></div></div>`).join('');
+  const mealTxt = prep.meals.map(m => `<div class="mealrow"><div class="t"><b>${esc(m.name)} × ${m.days.length}</b><small>نفس الوجبة في ${m.days.length} أيام: اطبخها دفعة واحدة وقسّمها ${m.days.length} حصص</small></div></div>`).join('');
+  return (mealTxt || cookTxt ? `${mealTxt ? '<div class="group-title">وجبات متكررة</div>' + mealTxt : ''}${cookTxt ? '<div class="group-title">أصناف تُطبخ دفعة واحدة</div>' + cookTxt : ''}` : '<div class="empty">لا يوجد تكرار بين الأيام. جرّب "اطبخ مرة واحدة" ليكرر الاقتراح نفس الوجبات.</div>')
+    + '<div class="note warn" style="margin-top:8px">التخزين: الفراخ واللحم والأرز المطبوخ في الثلاجة لا يزيد عن 3 أيام. الأرز يُبرَّد بسرعة ويُسخَّن مرة واحدة. لأيام الأسبوع الأخيرة جمّد الحصص.</div>';
+}
+function planText() {
+  const dates = planDates(), sels = Object.fromEntries(dates.map(k => [k, planSel(k)])), shop = shoppingList(sels), prep = prepList(sels);
+  let s = 'خطة الوجبات - GYM OS\n';
+  for (const k of dates) { const t = planTotals(sels[k], k); s += `\n${fmtDate(k)} (${Math.round(t.k)} سعرة، ${Math.round(t.p)} جم بروتين)\n`; for (const sl of Object.keys(sels[k])) s += `- ${slotNameOf(sl)}: ${OPT[sels[k][sl]].name}\n`; }
+  s += '\nقائمة المشتريات:\n' + shop.items.map(i => `- ${i.n}: ${i.qty}`).join('\n');
+  if (prep.cook.length) s += '\n\nاطبخ مرة واحدة:\n' + prep.cook.map(c => `- ${c.n}: ${Math.round(c.total)} جم (${c.portions.length} حصص)`).join('\n');
+  return s;
+}
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) {
+    try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e2) { return false; }
+  }
+}
+function parseCustomLines(text, slot) {
+  const out = [], bad = [];
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const l = line.trim(); if (!l) continue;
+    const p = l.split(/\s*[|\t]\s*|\s*[،,]\s*(?=\d)/).map(x => x.trim());
+    const name = p[0], nums = p.slice(1, 5).map(x => parseFloat(String(x).replace(',', '.')));
+    if (!name || nums.length < 2 || nums.some(n => !isFinite(n) || n < 0) || nums[0] > 3000) { bad.push(l); continue; }
+    out.push({ id: 'C-' + uid(), slot, name: name.slice(0, 80), kcal: nums[0], p: nums[1] || 0, c: nums[2] || 0, f: nums[3] || 0, ing: '', how: '' });
+  }
+  return { out, bad };
+}
+function planActions(b) {
+  const id = b.dataset.id;
+  return {
+    planN: () => { S.plan.n = +id; save(); render(); },
+    autoPlan: () => {
+      const dates = planDates(), res = autoPlan(dates, targetsNow(), id, { isTrain: k => isTrainDay(k) });
+      let n = 0; for (const k of dates) { const d = D(k); for (const s of PLAN_SLOTS) if (!d.eaten[s] && res[k] && res[k][s]) { d.sel[s] = res[k][s]; n++; } }
+      save(); render(); toast(n ? 'تم اقتراح الخطة. غيّر أي وجبة بضغطة "بدّل".' : 'لا يوجد ما يمكن تغييره (كل الوجبات مسجلة كمأكولة)');
+    },
+    dayExtra: () => { D(b.dataset.day).extras.push({ id: uid(), n: b.dataset.n.slice(0, 60), k: num(b.dataset.k), p: num(b.dataset.p), c: num(b.dataset.c), f: num(b.dataset.f) }); save(); render(); toast('تمت الإضافة'); },
+    copyPlan: async () => { toast(await copyText(planText()) ? 'تم نسخ الخطة' : 'تعذّر النسخ'); },
+    delCustom: () => { S.custom = registerCustom(S.custom.filter(c => c.id !== id)); for (const k in S.days) for (const s in S.days[k].sel) if (!OPT[S.days[k].sel[s]]) delete S.days[k].sel[s]; save(); render(); toast('تم حذف الوجبة'); },
+    clearW: () => { const d = D(b.dataset.day); delete d.sel.w; delete d.eaten.w; closeSheet(); save(); render(); },
+    pickW: () => mealSheet('w', b.dataset.day)
+  };
+}
+function submitCustom(f) {
+  const v = n => f.elements[n].value;
+  if (f.id === 'customForm') {
+    const name = v('n').trim(), k = num(v('k')); if (!name || k <= 0 || k > 3000) { toast('اكتب اسم الوجبة وسعراتها'); return; }
+    S.custom = registerCustom(S.custom.concat([{ id: 'C-' + uid(), slot: v('slot'), name, kcal: k, p: num(v('p')), c: num(v('c')), f: num(v('f')), ing: v('ing'), how: '' }]));
+    save(); render(); toast('تمت إضافة وجبتك. تجدها في "بدّل"');
+  } else {
+    const { out, bad } = parseCustomLines(v('t'), v('slot')); if (!out.length) { toast(bad.length ? 'لم أفهم الأسطر. الشكل: الاسم | سعرات | بروتين | كارب | دهون' : 'الصق وجبة واحدة على الأقل'); return; }
+    S.custom = registerCustom(S.custom.concat(out)); save(); render(); toast(`تمت إضافة ${out.length} وجبة` + (bad.length ? ` وتخطيت ${bad.length} سطر غير مفهوم` : ''));
+  }
+}
+
+/* =====================================================================
+   CLOUD SYNC (Supabase REST + Auth over fetch; no SDK, no CDN).
+   localStorage stays the primary store. Everything here is best-effort and must never block the UI.
+   Only the PUBLISHABLE key is used (public by design); access is limited per user by Row Level Security.
+   ===================================================================== */
+const SB = { url: 'https://krjrqxuokbzwmqalfszx.supabase.co', key: 'sb_publishable_RB92-oErnqCY08d0hDZUPQ_njrixhu5' };
+const AUTH_KEY = 'hpos.v1.auth', SYNC_KEY = 'hpos.v1.sync';
+const sync = { state: 'local', last: 0, err: '', busy: false, again: false, timer: 0, retryAt: 0, otpSent: '' };
+let auth = null, syncMeta = { lastPull: '' };
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+function authLoad() { auth = lsGet(AUTH_KEY); syncMeta = lsGet(SYNC_KEY) || { lastPull: '' }; if (auth && !auth.refresh_token) auth = null; sync.state = auth ? 'idle' : 'local'; sync.last = syncMeta.last || 0; }
+function authSave() { lsSet(AUTH_KEY, auth); lsSet(SYNC_KEY, syncMeta); }
+const signedIn = () => !!(auth && auth.access_token);
+function setSync(state, err) { sync.state = state; sync.err = err || ''; paintSync(); }
+const STATE_TXT = { local: 'محفوظ على جهازك', idle: 'تم الحفظ', syncing: 'جارٍ المزامنة...', offline: 'غير متصل - سيتم الحفظ لاحقاً', error: 'خطأ في المزامنة', unconfigured: 'المزامنة غير مفعّلة بعد', expired: 'سجّل الدخول من جديد' };
+function paintSync() {
+  const el = $('#syncChip'); if (el) { const t = STATE_TXT[sync.state] || ''; el.textContent = signedIn() || sync.state === 'unconfigured' ? t : ''; el.dataset.s = sync.state; el.hidden = !el.textContent; }
+  const box = $('#syncBox'); if (box) box.innerHTML = syncStatusHTML();
+}
+function syncStatusHTML() {
+  const t = sync.last ? new Date(sync.last) : null, when = t ? p2(t.getHours()) + ':' + p2(t.getMinutes()) : '';
+  const cls = { error: 'bad', expired: 'bad', unconfigured: 'warn', offline: 'warn' }[sync.state] || 'ok';
+  return `<div class="note ${cls === 'ok' ? 'ok' : cls}" role="status"><b>${STATE_TXT[sync.state]}</b>${sync.err ? ' - ' + esc(sync.err) : ''}${when ? '<br>آخر مزامنة ناجحة: ' + when : ''}</div>`;
+}
+async function sbFetch(path, o = {}, token) {
+  const headers = Object.assign({ apikey: SB.key, Authorization: 'Bearer ' + (token || SB.key) }, o.headers || {});
+  if (o.body && typeof o.body !== 'string') { o.body = JSON.stringify(o.body); headers['Content-Type'] = 'application/json'; }
+  const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), o.timeout || 15000);
+  try { return await fetch(SB.url + path, Object.assign({}, o, { headers, signal: ctrl.signal })); } finally { clearTimeout(tm); }
+}
+async function ensureToken() {
+  if (!auth) throw Object.assign(new Error('no auth'), { code: 'noauth' });
+  if (auth.expires_at && auth.expires_at * 1000 - Date.now() > 60000) return auth.access_token;
+  const r = await sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: auth.refresh_token } });
+  if (r.status === 400 || r.status === 401) { auth = null; authSave(); setSync('expired'); throw Object.assign(new Error('expired'), { code: 'expired' }); }
+  if (!r.ok) throw new Error('refresh ' + r.status);
+  setSession(await r.json()); return auth.access_token;
+}
+function setSession(j) {
+  if (!j || !j.access_token || !j.refresh_token || !j.user) throw new Error('bad session');
+  auth = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user: { id: String(j.user.id), email: String(j.user.email || '') } };
+  authSave();
+}
+/* ---------- sign in (email + one-time code, or magic link) ---------- */
+async function sendCode(email) {
+  email = String(email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, msg: 'اكتب بريداً إلكترونياً صحيحاً' };
+  try {
+    const r = await sbFetch('/auth/v1/otp?redirect_to=' + encodeURIComponent(location.origin + location.pathname), { method: 'POST', body: { email, create_user: true } });
+    if (r.status === 429) return { ok: false, msg: 'طلبات كثيرة. انتظر دقيقة ثم حاول.' };
+    if (!r.ok) return { ok: false, msg: 'تعذّر إرسال الكود (' + r.status + ')' };
+    sync.otpSent = email; return { ok: true };
+  } catch (e) { return { ok: false, msg: 'لا يوجد اتصال بالإنترنت' }; }
+}
+async function verifyCode(email, code) {
+  code = String(code || '').replace(/\s/g, '');
+  if (!/^\d{6,10}$/.test(code)) return { ok: false, msg: 'الكود من 6 إلى 10 أرقام' };
+  try {
+    const r = await sbFetch('/auth/v1/verify', { method: 'POST', body: { type: 'email', email, token: code } });
+    if (!r.ok) return { ok: false, msg: 'الكود غير صحيح أو انتهت صلاحيته' };
+    setSession(await r.json()); sync.otpSent = ''; setSync('idle'); schedulePull(true); return { ok: true };
+  } catch (e) { return { ok: false, msg: 'تعذّر التحقق. تأكد من الاتصال.' }; }
+}
+function readMagicLink() { // #access_token=...&refresh_token=... after clicking the email link
+  const h = location.hash; if (!h || !h.includes('access_token=')) return false;
+  const q = new URLSearchParams(h.slice(1)); const at = q.get('access_token'), rt = q.get('refresh_token');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  if (!at || !rt) return false;
+  try { const p = JSON.parse(atob(at.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); setSession({ access_token: at, refresh_token: rt, expires_at: +q.get('expires_at') || p.exp, user: { id: p.sub, email: p.email } }); return true; } catch (e) { return false; }
+}
+async function signOut() {
+  const a = auth; auth = null; S.meta.synced = {}; syncMeta = { lastPull: '' }; authSave(); setSync('local');
+  if (a) { try { await sbFetch('/auth/v1/logout', { method: 'POST' }, a.access_token); } catch (e) { } }
+}
+async function deleteCloud() {
+  const tok = await ensureToken();
+  const r = await sbFetch('/rest/v1/gymos_records?user_id=eq.' + encodeURIComponent(auth.user.id), { method: 'DELETE' }, tok);
+  if (!r.ok) throw new Error('delete ' + r.status);
+}
+/* ---------- push / pull ---------- */
+const toIso = ms => new Date(ms).toISOString();
+function rowsFor(keys, recs) {
+  return keys.map(key => { const dead = !!S.meta.dead[key]; return { key, data: dead ? null : recs[key], deleted: dead, schema: SCHEMA, updated_at: toIso(S.meta.ts[key] || Date.now()) }; });
+}
+async function pushDirty(tok, useKeepalive) {
+  const recs = recordsOf(S), keys = [...new Set([...Object.keys(recs), ...Object.keys(S.meta.dead)])].filter(k => isDirty(S.meta, k));
+  if (!keys.length) return 0;
+  for (let i = 0; i < keys.length; i += 100) {
+    const chunk = keys.slice(i, i + 100), rows = rowsFor(chunk, recs);
+    const body = JSON.stringify(rows);
+    const r = await sbFetch('/rest/v1/gymos_records?on_conflict=user_id,key&select=key,updated_at', { method: 'POST', body, headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' }, keepalive: !!useKeepalive && body.length < 60000 }, tok);
+    if (!r.ok) throw Object.assign(new Error('push ' + r.status), { status: r.status, body: await r.text().catch(() => '') });
+    if (useKeepalive) break; /* fire-and-forget: response unreadable, so records stay dirty and are re-sent (idempotent) on the next sync */
+    /* the server ignores a row that is older than the cloud copy (last-write-wins guard); only rows it accepted count as synced, the rest stay dirty so the next pull can report a conflict instead of losing them */
+    const acc = await r.json().catch(() => null); if (!Array.isArray(acc)) { for (const k of chunk) S.meta.synced[k] = S.meta.ts[k] || 0; continue; }
+    const ok = new Set(acc.map(x => x.key)); for (const k of chunk) if (ok.has(k)) S.meta.synced[k] = S.meta.ts[k] || 0; else sync.rejected = true;
+  }
+  return keys.length;
+}
+async function pullRemote(tok) {
+  let rows = [], from = syncMeta.lastPull || '';
+  for (let page = 0; page < 20; page++) {
+    const q = '/rest/v1/gymos_records?select=key,data,deleted,schema,updated_at,synced_at&order=synced_at.asc&limit=1000' + (from ? '&synced_at=gt.' + encodeURIComponent(from) : '');
+    const r = await sbFetch(q, {}, tok);
+    if (!r.ok) throw Object.assign(new Error('pull ' + r.status), { status: r.status, body: await r.text().catch(() => '') });
+    const got = await r.json(); if (!Array.isArray(got)) throw new Error('bad response');
+    rows = rows.concat(got); if (got.length < 1000) break; from = got[got.length - 1].synced_at;
+  }
+  return rows;
+}
+function validRow(r) { return r && typeof r.key === 'string' && r.key.length < 90 && /^(profile|settings|grocery|freeze|prs|custom|plan|day:\d{4}-\d{2}-\d{2}|arch:\d{4}-\d{2}-\d{2}|hist:[\w-]{1,40}|body:\d{4}-\d{2}-\d{2})$/.test(r.key) && (r.deleted === true || (r.data && typeof r.data === 'object')) && !isNaN(Date.parse(r.updated_at)); }
+async function syncOnce(opts = {}) {
+  if (!signedIn()) return;
+  if (sync.busy) { sync.again = true; return; }
+  if (!navigator.onLine) { setSync('offline'); return; }
+  if (sync.retryAt > Date.now() && !opts.force) return;
+  sync.busy = true; setSync('syncing');
+  try {
+    const tok = await ensureToken();
+    touchMeta(S.meta, recordsOf(S), Date.now(), !!S.profile.done);
+    const remote = await pullRemote(tok);
+    const rows = remote.filter(validRow).map(r => ({ key: r.key, data: r.data, deleted: !!r.deleted, ts: Date.parse(r.updated_at), schema: r.schema || 1 })).filter(r => r.schema <= SCHEMA);
+    const maxSynced = remote.length ? remote[remote.length - 1].synced_at : '';
+    const plan = planMerge(S.meta, recordsOf(S), rows);
+    if (plan.apply.length) applyRemote(plan.apply, plan.conflicts);
+    if (maxSynced) syncMeta.lastPull = maxSynced;
+    await pushDirty(tok, false);
+    if (sync.rejected) { sync.rejected = false; sync.again = true; }
+    sync.last = Date.now(); syncMeta.last = sync.last; sync.retryAt = 0; authSave();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+    setSync('idle');
+    if (plan.apply.length) { rerenderSoft(); toast('تم تحديث بياناتك من السحابة' + (plan.conflicts.length ? ' (حُفظت نسختك المختلفة في الإعدادات > الحساب)' : '')); }
+  } catch (e) {
+    if (e.code === 'expired' || e.code === 'noauth') { /* state already set */ }
+    else if (e.status === 404 || /PGRST205|42P01/.test(e.body || '')) { sync.retryAt = Date.now() + 10 * 60000; setSync('unconfigured'); }
+    else if (e.name === 'AbortError' || e instanceof TypeError) { sync.retryAt = Date.now() + 30000; setSync('offline'); }
+    else if (e.status === 401 || e.status === 403) { setSync('error', 'غير مصرّح (' + e.status + ')'); sync.retryAt = Date.now() + 60000; }
+    else { sync.retryAt = Date.now() + 60000; setSync('error', 'تعذّرت المزامنة، سنعيد المحاولة'); }
+  } finally { sync.busy = false; if (sync.again) { sync.again = false; scheduleSync(); } }
+}
+function applyRemote(accepted, conflicts) {
+  const recs = overlay(recordsOf(S), accepted);
+  const raw = stateFromRecords(recs, Object.assign({}, S, { schema: SCHEMA }));
+  const next = normalize(raw); if (!next) return;
+  next.session = S.session; next.ui = S.ui; next.lastDate = S.lastDate; next.meta = S.meta; next.backup = S.backup; next.conflicts = S.conflicts;
+  for (const c of conflicts) next.conflicts.unshift({ key: c.key, at: Date.now(), loser: JSON.stringify(c.loser).slice(0, 20000) });
+  next.conflicts = next.conflicts.slice(0, 20);
+  S = next;
+  const nr = recordsOf(S);
+  for (const r of accepted) { S.meta.ts[r.key] = r.ts; S.meta.synced[r.key] = r.ts; if (r.deleted) { delete S.meta.h[r.key]; delete S.meta.dead[r.key]; } else S.meta.h[r.key] = hash53(JSON.stringify(nr[r.key])); }
+  applyTheme(); rollover(true);
+}
+function rerenderSoft() { const su = $('#setup'); if (su && S.profile.done) su.remove(); if (!$('#scrim') && !$('#focus') && !document.activeElement?.matches?.('input,textarea,select')) render(); }
+/* debounce: write to localStorage immediately (save()), push to the cloud ~1.5 s later */
+function scheduleSync() { if (!signedIn()) return; clearTimeout(sync.timer); sync.timer = setTimeout(() => syncOnce(), 1500); }
+function schedulePull(force) { clearTimeout(sync.timer); sync.timer = setTimeout(() => syncOnce({ force }), force ? 50 : 800); }
+/* last-chance flush when the tab is hidden/closed: fetch with keepalive survives page unload */
+function flushNow() {
+  if (!signedIn() || !auth.access_token || !navigator.onLine) return;
+  try { touchMeta(S.meta, recordsOf(S), Date.now(), !!S.profile.done); if (auth.expires_at * 1000 - Date.now() < 30000) return; pushDirty(auth.access_token, true).then(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }).catch(() => { }); } catch (e) { }
+}
+/* gentle activity signal for the free Supabase plan: one tiny read of the public keepalive table */
+async function pingSupabase() {
+  const last = lsGet('hpos.v1.ping') || 0; if (Date.now() - last < 6 * 3600 * 1000 || !navigator.onLine) return;
+  try { const r = await sbFetch('/rest/v1/keepalive?select=id&limit=1', {}); lsSet('hpos.v1.ping', Date.now() + (r.ok ? 0 : 24 * 3600 * 1000)); } catch (e) { }
+}
+function syncInit() {
+  authLoad(); const magic = readMagicLink(); if (magic) { sync.state = 'idle'; }
+  window.addEventListener('online', () => { if (signedIn()) schedulePull(true); /* pull first, then push: never push over newer cloud data blindly */ });
+  window.addEventListener('offline', () => { if (signedIn()) setSync('offline'); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); else if (signedIn()) schedulePull(); });
+  window.addEventListener('pagehide', flushNow);
+  window.addEventListener('focus', () => { if (signedIn()) schedulePull(); });
+  setInterval(() => { if (signedIn() && document.visibilityState === 'visible') syncOnce(); }, 45000);
+  setTimeout(pingSupabase, 3000);
+  if (signedIn()) schedulePull(true);
 }
 
 /* =====================================================================
@@ -1030,16 +1651,19 @@ function renderTrain() {
     <div style="opacity:.9">${sess ? 'كمّل من حيث توقفت بالضبط.' : 'جسم كامل - 3 مجموعات لكل تمرين. أيام مقترحة: السبت / الاثنين / الأربعاء.'}</div>
     <button class="btn big" data-a="startWorkout" data-day="${sess ? sess.day : nd}">${ic('play')} ${sess ? 'كمّل تمريني' : 'ابدأ تمريني'}</button></section>
   <div class="seg" role="group" aria-label="اختيار اليوم">${DAY_KEYS.map(k => `<button data-a="tview" data-id="${k}" aria-pressed="${view === k}">${DAYS[k].name} (${DAYS[k].weekday})${k === nd ? ' - القادم' : ''}</button>`).join('')}</div>
+  ${weekCard()}
   <div class="card"><h3>${ic('list')} خطة ${day.name}</h3>
     <p class="muted sm" style="margin-bottom:10px">RIR 1-2: أنهِ المجموعة وفي خزانك تكرار أو اثنان. أول أسبوعين: RIR 3 لتتعلم الحركة. الزيادة: ${toU(5)} ${uW()} للأرجل و${toU(2.5)} ${uW()} للآلات.</p>
     ${exList(view).map((e, i) => { const l = lastEntry(e.id), sg = suggestW(e);
       return `<details class="dt"><summary><span class="sp">${i + 1}. ${ltr(e.en)} <span class="muted sm">${esc(e.ar)}</span></span>${e.posture ? '<span class="badge acc">قوام</span>' : ''}${e.added ? '<span class="badge bad">مُضاف</span>' : ''}<span class="badge warn">${e.sets}×${e.lo}-${e.hi}</span></summary><div class="in">
-        <div class="macros"><span class="badge">راحة ${e.rest >= 120 ? '2 دقيقة' : e.rest + ' ث'}</span><span class="badge ok">زيادة ${toU(e.inc)} ${uW()}</span></div>
-        <p style="margin-top:8px"><b>البديل:</b> ${esc(e.alt)}</p><p><b>نصيحة:</b> ${esc(e.tip)}</p>
+        <div class="macros"><span class="badge">راحة ${e.rest >= 120 ? '2 دقيقة' : e.rest + ' ث'}</span><span class="badge ok">زيادة ${toU(e.inc)} ${uW()}</span><span class="badge acc">${ltr(e.mu)}</span></div>
+        <div class="cue">${e.cues.map(c => `<div><b>${esc(c[0])}</b><br><span class="muted">${esc(c[1])}</span></div>`).join('<div style="height:6px"></div>')}</div>
+        <p><b>العضلات:</b> ${esc(e.muAr)}</p><p><b>البديل:</b> ${esc(e.alt)}</p>
         ${l ? `<p class="sm muted">آخر مرة (${l.date}): ${l.sets.map(s => toU(s.w) + '×' + s.r).join(' ، ')}${sg ? ' - المقترح الآن: ' + toU(sg) + ' ' + uW() : ''}</p>` : '<p class="sm muted">لم تسجل هذا التمرين بعد. ابدأ بوزن خفيف.</p>'}
         ${e.why ? `<div class="orig"><b>تعديل:</b> ${esc(e.why)}</div>` : ''}
-        <a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">${ic('yt')} شرح الأداء (Shorts)</a></div></details>`; }).join('')}
+        <a class="btn sm" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">${ic('yt')} Search on YouTube</a></div></details>`; }).join('')}
   </div>
+  ${cardioCard()}
   <div class="grid2"><div class="card"><h3>${ic('flame')} تسخين 7 دقائق</h3><ul class="sm" style="padding-inline-start:20px;margin:0">${WARMUP.map(w => `<li>${w}</li>`).join('')}</ul><p class="sm muted" style="margin-top:8px">بعد التمرين: 15 دقيقة مشي سريع بميل خفيف.</p></div>
   <div class="card"><h3>${ic('heart')} روتين الوضعية (5 دقائق)</h3>${POSTURE.map(p => `<div class="item ${d.posture[p.id] ? 'is-done' : ''}"><button class="cb" role="checkbox" aria-checked="${!!d.posture[p.id]}" aria-label="${esc(p.t)}" data-a="postureTick" data-id="${p.id}" data-keep="1">${ic('check')}</button><div class="body" style="cursor:default"><b>${esc(p.t)}</b><span>${p.d}</span></div></div>`).join('')}</div></div>
   <div class="card"><h3>${ic('trophy')} السجل والأرقام القياسية</h3>
@@ -1047,9 +1671,28 @@ function renderTrain() {
   </div>`;
 }
 
+function weekCard() {
+  const td = [...S.settings.trainDays].sort((a, b) => ((a + 1) % 7) - ((b + 1) % 7)), order = [6, 0, 1, 2, 3, 4, 5], nd = nextDay(), start = DAY_KEYS.indexOf(nd);
+  const cell = wd => { const i = td.indexOf(wd); if (i >= 0) { const L = DAY_KEYS[(start + i) % 3]; return `<div class="t"><b>${DAYNAMES[wd].replace('ال', '')}</b>${L}<br>${ic('dumbbell')}</div>`; } const z = wd === 0 || wd === 4; return `<div class="${z ? 'c' : ''}"><b>${DAYNAMES[wd].replace('ال', '')}</b>${z ? 'Zone 2' : wd === 5 ? 'راحة' : 'خطوات'}</div>`; };
+  return `<details class="dt"><summary>${ic('cal')} الأسبوع بنظرة واحدة</summary><div class="in"><div class="week" aria-label="جدول الأسبوع">${order.map(cell).join('')}</div><p class="muted xs">الأزرق: تمرين أوزان (A/B/C بالتناوب). الأخضر: Zone 2 مقترح (مُضاف). غيّر أيام الأوزان من الإعدادات.</p></div></details>`;
+}
+function cardioCard() {
+  return `<details class="dt"><summary>${ic('flame')} الكارديو والخطوات</summary><div class="in">
+    <div class="group-title">من الكوتش (PDF)</div><ul class="sm" style="padding-inline-start:20px;margin:0">${CARDIO.coach.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="group-title">اقتراحات مُضافة (Added) - اختيارية</div>
+    ${CARDIO.added.map(c => `<div class="orig" style="margin-top:6px"><b>${esc(c.t)}</b> <span class="badge">مُضاف</span><br>المدة: ${esc(c.mins)} · ${esc(c.freq)}<br>الشدة: ${esc(c.rpe)}<br>متى: ${esc(c.when)}</div>`).join('')}
+    <ul class="sm muted" style="padding-inline-start:20px;margin:8px 0 0">${CARDIO.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>`;
+}
+function nextTarget(ex) {
+  const l = lastEntry(ex.id); if (!l) return `ابدأ بوزن خفيف: ${ex.sets}×${ex.lo}-${ex.hi} وأنت تحس أن عندك 2-3 تكرارات احتياطية.`;
+  const sg = suggestW(ex), mx = Math.max(...l.sets.map(s => s.w));
+  if (!(mx > 0)) return `الهدف: ${ex.sets}×${ex.hi} تكرار بأداء نظيف.`;
+  return sg > mx ? `الهدف الآن: ${toU(sg)} ${uW()} × ${ex.lo}+ (وصلت للحد الأعلى المرة الماضية، فزوّد ${toU(ex.inc)} ${uW()}).` : `الهدف الآن: ${toU(mx)} ${uW()} × حاول تضيف تكراراً في كل مجموعة حتى ${ex.hi}.`;
+}
 /* ---------- Focus mode ---------- */
 let restTick = 0, restFired = false;
 function startWorkout(day) {
+  if (S.session) S.session.paused = false;
   if (!S.session) {
     const dk = DAY_KEYS.includes(day) ? day : nextDay();
     S.session = { id: uid(), date: today(), day: dk, idx: 0, set: 0, phase: 'warm', log: {}, alt: {}, cur: { w: 0, r: 0 }, rest: null, prs: [], started: Date.now(), warm: [false, false, false, false] };
@@ -1081,16 +1724,17 @@ function paintFocus() {
     <button class="btn pri big" data-a="fWarmGo">${ic('play')} ابدأ أول تمرين</button><button class="btn ghost" data-a="fWarmGo">تخطي التسخين</button>`;
   } else if (s.phase === 'work' && ex) {
     const log = s.log[ex.id] || [], altOn = !!s.alt[ex.id], l = lastEntry(ex.id), sg = suggestW(ex), inc = ex.inc;
-    body = `<h2>${ltr(altOn ? ex.alt : ex.en)}</h2><div class="center muted sm" style="text-align:center">${esc(ex.ar)}${ex.posture ? ' - تمرين قوام' : ''}${ex.added ? ' - مُضاف' : ''}</div>
+    body = `<h2>${ltr(altOn ? ex.alt : ex.en)}</h2><div class="center muted sm" style="text-align:center">${ltr(ex.mu)} · ${esc(ex.muAr)}${ex.posture ? ' - تمرين قوام' : ''}${ex.added ? ' - مُضاف' : ''}</div>
+    <div class="cue">${ex.cues.map(c => `<div><b>${esc(c[0])}</b><br><span class="muted">${esc(c[1])}</span></div>`).join('<div style="height:6px"></div>')}</div>
     <div class="dots" aria-label="المجموعة ${s.set + 1} من ${ex.sets}">${Array.from({ length: ex.sets }, (_, i) => `<i class="${i < log.length ? 'd' : i === s.set ? 'c' : ''}"></i>`).join('')}</div>
     <div style="text-align:center"><b>مجموعة ${s.set + 1} من ${ex.sets}</b> <span class="muted">- الهدف ${ex.lo}-${ex.hi} تكرار</span></div>
-    ${l ? `<div class="note" style="text-align:center">آخر مرة: ${l.sets.map(x => toU(x.w) + '×' + x.r).join(' ، ')}${sg ? ' - المقترح: ' + toU(sg) + ' ' + uW() : ''}</div>` : '<div class="note warn" style="text-align:center">أول مرة: ابدأ بوزن خفيف وأنت تحس أن عندك 2-3 تكرارات احتياطية.</div>'}
+    ${l ? `<div class="note" style="text-align:center">آخر مرة: ${l.sets.map(x => toU(x.w) + '×' + x.r).join(' ، ')}<br>${nextTarget(ex)}</div>` : `<div class="note warn" style="text-align:center">${nextTarget(ex)}</div>`}
     <div><div class="center xs muted" style="text-align:center">الوزن (${uW()})</div><div class="stepper"><button class="btn" data-a="fStep" data-k="w" data-d="-1" aria-label="أنقص الوزن">-</button><input type="number" id="fW" inputmode="decimal" step="0.5" min="0" value="${toU(s.cur.w) || ''}" aria-label="الوزن"><button class="btn" data-a="fStep" data-k="w" data-d="1" aria-label="زوّد الوزن">+</button></div></div>
     <div><div class="center xs muted" style="text-align:center">التكرارات</div><div class="stepper"><button class="btn" data-a="fStep" data-k="r" data-d="-1" aria-label="أنقص التكرارات">-</button><input type="number" id="fR" inputmode="numeric" step="1" min="0" value="${s.cur.r || ''}" aria-label="التكرارات"><button class="btn" data-a="fStep" data-k="r" data-d="1" aria-label="زوّد التكرارات">+</button></div></div>
     ${s.lastPR ? `<div class="pr">${ic('trophy')} رقم قياسي جديد في ${esc(s.lastPR)}</div>` : ''}
     <button class="btn pri big" data-a="fDone">${ic('check')} تمت المجموعة</button>
-    <div class="row" style="justify-content:center"><button class="btn sm" data-a="fAlt">${altOn ? 'ارجع للتمرين الأصلي' : 'استخدم البديل'}</button><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.q)}">${ic('yt')} شرح</a>${s.set > 0 || s.idx > 0 ? '' : ''}<button class="btn sm ghost" data-a="fSkipEx">تخطي التمرين</button></div>
-    <p class="muted sm" style="text-align:center">${esc(ex.tip)}</p>`;
+    <div class="row" style="justify-content:center"><button class="btn sm" data-a="fAlt">${altOn ? 'ارجع للتمرين الأصلي' : 'استخدم البديل'}</button><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.q)}">${ic('yt')} Search on YouTube</a><button class="btn sm ghost" data-a="fSkipEx">تخطي التمرين</button></div>
+    `;
   } else if (s.phase === 'rest') {
     const nxt = restNext(); const left = s.rest ? Math.max(0, Math.ceil((s.rest.end - Date.now()) / 1000)) : 0;
     body = `<h2>ارتاح</h2><div class="bigtime" id="restT" role="timer" aria-live="off">${fmtT(left)}</div><div class="bar" id="restBar"><i style="width:${s.rest ? clamp((1 - left / s.rest.total) * 100, 0, 100) : 100}%"></i></div>
@@ -1158,8 +1802,8 @@ function lineChart(pts, goal, unit) {
 }
 function renderProgress() {
   const sub = S.ui.progSub;
-  $('#view').innerHTML = `<h1 class="title">${ic('chart')} التقدم</h1><div class="seg" role="group" aria-label="أقسام التقدم">${[['overview', 'نظرة عامة'], ['body', 'الجسم'], ['archive', 'الأرشيف']].map(x => `<button data-a="psub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div><div id="psub"></div>`;
-  ({ overview: progOverview, body: progBody, archive: progArchive })[sub]();
+  $('#view').innerHTML = `<h1 class="title">${ic('chart')} التقدم</h1><div class="seg" role="group" aria-label="أقسام التقدم">${[['overview', 'نظرة عامة'], ['body', 'الجسم']].map(x => `<button data-a="psub" data-id="${x[0]}" aria-pressed="${sub === x[0]}">${x[1]}</button>`).join('')}</div><div id="psub"></div>`;
+  ({ overview: progOverview, body: progBody })[sub]();
 }
 function progOverview() {
   const t = today(), ws = weekStart(t), cur = weeklyStats(ws), si = streakInfo();
@@ -1250,15 +1894,55 @@ function renderSettings() {
     <label class="f">اللون المميز<select data-s="accent">${Object.entries(ACCENTS).map(([k, v]) => `<option value="${k}" ${s.accent === k ? 'selected' : ''}>${v[2]}</option>`).join('')}</select></label>
     <label class="f">الوحدات<select data-s="units"><option value="kg" ${s.units === 'kg' ? 'selected' : ''}>كجم / سم</option><option value="lb" ${s.units === 'lb' ? 'selected' : ''}>رطل / بوصة</option></select></label></div>
     ${[['haptics', 'اهتزاز عند الإنجاز'], ['sound', 'صوت نهاية الراحة'], ['showAdded', 'إظهار التمارين المُضافة في المراجعة (RDL والسمانة)']].map(x => `<label class="row" style="margin-top:10px;min-height:44px"><input type="checkbox" data-c="${x[0]}" ${s[x[0]] ? 'checked' : ''} style="width:24px;height:24px"> ${x[1]}</label>`).join('')}</div>
-  <div class="card"><h3>${ic('download')} البيانات والنسخ الاحتياطي</h3><p class="muted sm">بياناتك تُحفظ في متصفحك فقط. صدّر نسخة بشكل دوري.</p>
-    <div class="row"><button class="btn" data-a="export">${ic('download')} تصدير JSON</button><button class="btn" data-a="import">${ic('upload')} استيراد JSON</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn bad" data-a="resetToday">${ic('undo')} إعادة ضبط اليوم فقط</button><button class="btn bad" data-a="clearAll">${ic('trash')} مسح كل البيانات</button></div></div>
-  <p class="foot">GYM OS - الإصدار 1.0 - ${storageErr ? 'التخزين: مشكلة' : 'التخزين: يعمل'}</p>`;
+  <p class="foot">GYM OS - الإصدار 2.0 - ${storageErr ? 'التخزين: مشكلة' : 'التخزين: يعمل'}</p>`;
 }
 
 /* ---------- Router / render ---------- */
-const TABS = [['today', 'اليوم', 'home'], ['meals', 'الوجبات', 'utensils'], ['train', 'التمرين', 'dumbbell'], ['progress', 'التقدم', 'chart'], ['review', 'المراجعة', 'shield'], ['settings', 'الإعدادات', 'gear']];
-const VIEWS = { today: renderToday, meals: renderMeals, train: renderTrain, progress: renderProgress, review: renderReview, settings: renderSettings };
+const TABS = [['today', 'اليوم', 'home'], ['train', 'التمرين', 'dumbbell'], ['meals', 'الوجبات', 'utensils'], ['progress', 'التقدم', 'chart'], ['more', 'المزيد', 'menu']];
+const VIEWS = { today: renderToday, meals: renderMeals, train: renderTrain, progress: renderProgress, more: renderMore };
+const MORE_ITEMS = [['review', 'shield', 'المراجعة العلمية', 'ما تم فحصه وتعديله في خطة الكوتش + الدليل'], ['archive', 'cal', 'الأرشيف', 'أيامك السابقة وملاحظاتك'], ['settings', 'gear', 'الإعدادات', 'الأهداف والمظهر والوحدات والمواعيد'], ['account', 'user', 'الحساب والمزامنة', 'سجّل الدخول لتجد بياناتك على أي جهاز'], ['data', 'download', 'النسخ الاحتياطي والبيانات', 'تصدير واستيراد ومسح']];
+function renderMore() {
+  const sub = S.ui.moreSub, back = `<button class="btn sm" data-a="moreBack" style="margin-bottom:8px">${ic('chevron')} المزيد</button>`;
+  if (sub === 'hub') {
+    const bk = backupDue();
+    $('#view').innerHTML = `<h1 class="title">${ic('menu')} المزيد</h1>${bk ? backupBanner() : ''}<div class="hub">${MORE_ITEMS.map(m => `<button data-a="moreGo" data-id="${m[0]}">${ic(m[1])}<span class="t"><b>${m[2]}</b><span class="d">${m[3]}</span></span>${ic('chevron')}</button>`).join('')}</div><p class="foot">GYM OS - الإصدار 2.0</p>`; return;
+  }
+  ({ review: renderReview, settings: renderSettings, account: renderAccount, data: renderData, archive: () => { $('#view').innerHTML = `<h1 class="title">${ic('cal')} الأرشيف</h1><div id="psub"></div>`; progArchive(); } })[sub]();
+  $('#view').insertAdjacentHTML('afterbegin', back);
+}
+/* ---------- weekly backup reminder ---------- */
+function backupDue() { const n = Object.keys(S.days).length + Object.keys(S.archive).length; return S.profile.done && n >= 3 && Date.now() - (S.backup.last || 0) > 7 * 864e5 && Date.now() > (S.backup.snooze || 0); }
+const backupBanner = () => `<div class="note warn" role="region" aria-label="تذكير النسخ الاحتياطي"><b>مرّ أسبوع على آخر نسخة احتياطية.</b> بياناتك في متصفحك${signedIn() ? ' (ومزامَنة مع حسابك)' : ''}. صدّر نسخة سريعة لتكون مطمئناً.<div class="row" style="margin-top:8px"><button class="btn sm pri" data-a="export">${ic('download')} صدّر الآن</button><button class="btn sm" data-a="backupLater">ذكّرني بعد 3 أيام</button></div></div>`;
+/* ---------- account / sync ---------- */
+function accountFormHTML() {
+  if (signedIn()) return `<div class="kv"><dt>الحساب</dt><dd><bdi class="ltr">${esc(auth.user.email)}</bdi></dd></div>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-a="syncNow">${ic('undo')} زامن الآن</button><button class="btn" data-a="signOut">تسجيل الخروج</button></div>`;
+  if (sync.otpSent) return `<p class="sm">أرسلنا كوداً إلى <bdi class="ltr">${esc(sync.otpSent)}</bdi>. اكتبه هنا (6 إلى 10 أرقام). أو اضغط الرابط في الرسالة من نفس المتصفح.</p>
+    <form id="codeForm" class="fields" novalidate><label class="f">الكود<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" dir="ltr"></label><button class="btn pri" type="submit" style="align-self:end">تأكيد</button></form>
+    <p id="authMsg" class="note bad" hidden></p><button class="btn sm ghost" data-a="authReset">استخدم بريداً آخر</button>`;
+  return `<p class="sm">بدون كلمة مرور: نرسل لك كوداً على بريدك. لو فتحت التطبيق على جهاز آخر وسجّلت بنفس البريد ترجع كل بياناتك.</p>
+    <form id="authForm" class="fields" novalidate><label class="f">البريد الإلكتروني<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr"></label><button class="btn pri" type="submit" style="align-self:end">أرسل الكود</button></form><p id="authMsg" class="note bad" hidden></p>`;
+}
+function renderAccount() {
+  $('#view').innerHTML = `<h1 class="title">${ic('user')} الحساب والمزامنة</h1><div id="syncBox">${syncStatusHTML()}</div>
+  <div class="card">${accountFormHTML()}</div>
+  ${signedIn() && S.conflicts.length ? `<div class="card"><h3>${ic('alert')} نسخ مختلفة حُفظت (${S.conflicts.length})</h3><p class="muted sm">عند تعديل نفس السجل على جهازين، نحتفظ بالأحدث ونحفظ لك الآخر هنا حتى لا تضيع أي بيانات.</p>${S.conflicts.map((c, i) => `<div class="item"><div class="body" style="cursor:default;padding-inline-start:10px"><b>${esc(c.key)}</b><span>${new Date(c.at).toLocaleString('en-GB')}</span></div><button class="btn sm" data-a="restoreConflict" data-id="${i}">استرجع هذه النسخة</button><button class="btn sm ghost" data-a="dropConflict" data-id="${i}" aria-label="تجاهل">${ic('x')}</button></div>`).join('')}</div>` : ''}
+  <details class="dt"><summary>${ic('shield')} الخصوصية: ماذا يُخزَّن وأين؟</summary><div class="in"><ul class="sm" style="padding-inline-start:20px;margin:0">
+    <li>بياناتك (الأيام، التمارين، القياسات، الإعدادات، بياناتك الشخصية التي كتبتها) تبقى في متصفحك دائماً، ولا يعمل التطبيق بدون إنترنت أبداً.</li>
+    <li>عند تسجيل الدخول تُنسخ نفس البيانات إلى قاعدة بيانات Supabase الخاصة بك، ولا يقرؤها أحد غيرك (Row Level Security).</li>
+    <li>لا نجمع أي تحليلات ولا إعلانات. لا نخزّن كلمة مرور.</li>
+    <li>"حذف بياناتي من السحابة" يمسح كل سجلاتك هناك ويفصل هذا الجهاز عن الحساب، وتبقى نسختك المحلية. لحذف الحساب نفسه راسل صاحب المشروع.</li></ul></div></details>
+  ${signedIn() ? `<div class="card"><h3>${ic('trash')} منطقة الخطر</h3><button class="btn bad" data-a="deleteCloud">حذف بياناتي من السحابة</button></div>` : ''}`;
+}
+function renderData() {
+  const last = S.backup.last ? new Date(S.backup.last).toLocaleDateString('en-GB') : 'لم تُصدّر بعد';
+  $('#view').innerHTML = `<h1 class="title">${ic('download')} النسخ الاحتياطي والبيانات</h1>
+  ${backupDue() ? backupBanner() : ''}
+  <div class="card"><h3>${ic('download')} نسخة احتياطية</h3><p class="muted sm">بياناتك تُحفظ في متصفحك${signedIn() ? ' وفي حسابك' : ''}. آخر تصدير: ${last}.</p>
+    <div class="row"><button class="btn pri" data-a="export">${ic('download')} تصدير JSON</button><button class="btn" data-a="import">${ic('upload')} استيراد JSON</button></div></div>
+  <div class="card"><h3>${ic('alert')} منطقة الخطر</h3><div class="row"><button class="btn bad" data-a="resetToday">${ic('undo')} إعادة ضبط اليوم فقط</button><button class="btn bad" data-a="clearAll">${ic('trash')} مسح كل البيانات</button></div>
+    <p class="muted xs" style="margin-top:6px">يمكنك التراجع بعد المسح لثوانٍ قليلة.</p></div>`;
+}
 let focusSel = null;
 function render(resetScroll) {
   const y = window.scrollY; const tab = S.ui.tab;
@@ -1268,7 +1952,7 @@ function render(resetScroll) {
   window.scrollTo(0, resetScroll ? 0 : y);
   if (focusSel) { const el = $(focusSel); if (el) el.focus({ preventScroll: true }); focusSel = null; }
 }
-function setTab(t) { S.ui.tab = t; save(); render(true); }
+function setTab(t) { S.ui.tab = t; if (t === 'more') S.ui.moreSub = 'hub'; save(); render(true); }
 function applyTheme() {
   const st = S.settings, dark = st.theme === 'dark' || (st.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   const root = document.documentElement; root.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -1284,7 +1968,7 @@ function doClearAll() { snapshot(); S = blank(); try { localStorage.removeItem(K
 function doResetToday() { snapshot(); S.days[today()] = newDay(); delete S.archive[today()]; save(); render(); undoAction('تمت إعادة ضبط اليوم'); }
 function exportData() {
   const blob = new Blob([JSON.stringify({ app: 'gym-os', schema: SCHEMA, exportedAt: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' });
-  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'gym-os-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500); toast('تم تصدير النسخة الاحتياطية');
+  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'gym-os-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500); S.backup.last = Date.now(); save(); toast('تم تصدير النسخة الاحتياطية'); if (S.ui.tab === 'more') render();
 }
 function importData(file) {
   if (!file) return; if (file.size > 8 * 1024 * 1024) { toast('الملف كبير جداً'); return; }
@@ -1308,12 +1992,21 @@ document.addEventListener('click', e => {
   const keep = () => { if (b.dataset.id) focusSel = `[data-a="${a}"][data-id="${id}"]`; };
   const A = {
     sheetClose: () => closeSheet(), sheetOk: () => { const f = confirmSheet.fn; closeSheet(); if (f) f(); },
-    toggle: () => { keep(); toggleItem(id); }, open: () => openItem(id), pick: () => mealSheet(id),
-    choose: () => { const d = D(k); d.sel[b.dataset.slot] = id; if (b.dataset.go) toast('تم اختيارها لليوم'); closeSheet(); save(); render(); },
+    toggle: () => { keep(); toggleItem(id); }, open: () => openItem(id), pick: () => mealSheet(id, b.dataset.day),
+    choose: () => { const dk = b.dataset.day || k, d = D(dk), sl = b.dataset.slot; if (sl === 'w') { d.sel.w = id; } else d.sel[sl] = id; if (d.eaten[sl] && !b.dataset.day) { /* keep eaten flag */ } if (b.dataset.go) toast('تم اختيارها لليوم'); closeSheet(); save(); render(); },
     water: () => addWater(num(b.dataset.n)), posture: () => postureSheet(),
     postureTick: () => { const d = D(k); d.posture[id] = !d.posture[id]; if (POSTURE.every(p => d.posture[p.id])) toast('أكملت روتين الوضعية'); vibe(10); save(); if ($('#scrim')) { postureSheet(); } else { keep(); render(); } },
     mvd: () => { const d = D(k); d.mvd = !d.mvd; save(); render(); toast(d.mvd ? 'يوم هادئ: 3 أساسيات فقط. كفاية.' : 'رجعنا للقائمة الكاملة'); },
-    goMeals: () => { S.ui.tab = 'meals'; S.ui.mealsSub = 'plan'; save(); render(true); },
+    goMeals: () => { S.ui.tab = 'meals'; S.ui.mealsSub = 'today'; save(); render(true); },
+    setupSignIn: () => { const e = $('#setup'); if (e) e.remove(); S.ui.tab = 'more'; S.ui.moreSub = 'account'; render(true); },
+    moreGo: () => { S.ui.moreSub = id; save(); render(true); }, moreBack: () => { S.ui.moreSub = 'hub'; save(); render(true); },
+    backupLater: () => { S.backup.snooze = Date.now() + 3 * 864e5; save(); render(); },
+    signinSheet: () => signinSheet(), authReset: () => { sync.otpSent = ''; refreshAccount(); },
+    syncNow: () => { syncOnce({ force: true }); },
+    signOut: () => confirmSheet({ title: 'تسجيل الخروج؟', body: 'تبقى بياناتك على هذا الجهاز، لكنها لن تُزامَن حتى تسجّل الدخول من جديد.', ok: 'خروج', onOk: async () => { await signOut(); refreshAccount(); toast('تم تسجيل الخروج'); } }),
+    deleteCloud: () => confirmSheet({ title: 'حذف بياناتك من السحابة؟', body: 'سيتم مسح كل سجلاتك في Supabase وفصل هذا الجهاز عن الحساب. تبقى نسختك المحلية. لا يمكن التراجع عن الحذف السحابي.', ok: 'احذف من السحابة', danger: true, onOk: async () => { try { await deleteCloud(); await signOut(); toast('تم حذف بياناتك من السحابة'); } catch (e) { toast('تعذّر الحذف. تأكد من الاتصال.'); } refreshAccount(); } }),
+    restoreConflict: () => { const c = S.conflicts[+id]; try { const v = JSON.parse(c.loser); const recs = recordsOf(S); recs[c.key] = v; const n = normalize(stateFromRecords(recs, Object.assign({}, S, { schema: SCHEMA }))); if (n) { n.session = S.session; n.ui = S.ui; n.lastDate = S.lastDate; n.meta = S.meta; n.backup = S.backup; n.conflicts = S.conflicts.filter((_, i) => i !== +id); S = n; save(); render(); toast('تم استرجاع النسخة'); } } catch (e) { toast('تعذّر الاسترجاع'); } },
+    dropConflict: () => { S.conflicts.splice(+id, 1); save(); render(); },
     resetToday: () => confirmSheet({ title: 'إعادة ضبط اليوم؟', body: 'سيتم مسح تأشيرات وسجلات اليوم فقط (يمكنك التراجع بعدها).', ok: 'إعادة ضبط', danger: true, onOk: doResetToday }),
     archiveNow: () => { const sum = summarize(k); S.archive[k] = sum; save(); toast('تم حفظ اليوم في الأرشيف (' + sum.pct + '%)'); render(); },
     quick: () => { const q = QUICK[+id]; D(k).extras.push({ id: uid(), n: q.n, k: q.k, p: q.p, c: q.c, f: q.f }); toast('تمت الإضافة: ' + q.n); save(); render(); },
@@ -1323,7 +2016,7 @@ document.addEventListener('click', e => {
     gReset: () => { S.grocery.checked = {}; save(); render(); toast('تم تصفير علامات الشراء'); },
     startWorkout: () => startWorkout(b.dataset.day), tview: () => { trainView = id; render(); },
     delHist: () => { S.history = S.history.filter(h => h.id !== id); save(); render(); toast('تم حذف الجلسة'); },
-    fPause: () => { save(); closeFocus(); render(); toast('الجلسة محفوظة. ارجع لها في أي وقت.'); },
+    fPause: () => { if (S.session) S.session.paused = true; save(); closeFocus(); render(); toast('الجلسة محفوظة. ارجع لها في أي وقت.'); },
     fWarm: () => { const s = S.session; s.warm[+id] = !s.warm[+id]; save(); paintFocus(); }, fWarmGo: () => { const s = S.session; s.phase = 'work'; prepSet(); save(); paintFocus(); },
     fStep: () => { const s = S.session, ex = curEx(), d = +b.dataset.d; if (b.dataset.k === 'w') { const cur = num($('#fW').value) || 0, st = S.settings.units === 'lb' ? Math.max(1, toU(ex.inc)) : Math.max(0.5, ex.inc >= 2.5 ? 2.5 : ex.inc); s.cur.w = Math.max(0, fromU(cur + d * st)); } else s.cur.r = Math.max(0, (Math.round(num($('#fR').value)) || 0) + d); save(); paintFocus(); },
     fDone: () => { const s = S.session; s.cur.w = fromU(num($('#fW').value)); s.cur.r = Math.round(num($('#fR').value)); fDone(); },
@@ -1340,11 +2033,15 @@ document.addEventListener('click', e => {
     export: () => exportData(), import: () => $('#importFile').click(),
     clearAll: () => confirmSheet({ title: 'مسح كل البيانات؟', body: 'سيتم حذف كل شيء (الأيام، التمارين، القياسات، الإعدادات). يمكنك التراجع خلال ثوانٍ بعدها، لكن يفضّل تصدير نسخة أولاً.', ok: 'امسح كل شيء', danger: true, onOk: doClearAll })
   };
+  Object.assign(A, planActions(b));
   if (A[a]) A[a]();
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.id === 'setupForm') return submitSetup(f);
+  if (f.id === 'customForm' || f.id === 'customBulk') return submitCustom(f);
+  if (f.id === 'authForm') { const msg = $('#authMsg'); sendCode(f.elements.email.value).then(r => { if (r.ok) { refreshAccount(); toast('تم إرسال الكود'); } else if (msg) { msg.hidden = false; msg.textContent = r.msg; } }); return; }
+  if (f.id === 'codeForm') { const msg = $('#authMsg'); verifyCode(sync.otpSent, f.elements.code.value).then(r => { if (r.ok) { closeSheet(); refreshAccount(); toast('تم تسجيل الدخول. جارٍ استعادة بياناتك...'); } else if (msg) { msg.hidden = false; msg.textContent = r.msg; } }); return; }
   if (f.id === 'extraForm') { const v = n => num(f.elements[n].value); if (v('k') <= 0 && v('p') <= 0) { toast('اكتب السعرات أو البروتين'); return; } D().extras.push({ id: uid(), n: (f.elements.n.value.trim() || 'أكل إضافي').slice(0, 60), k: clamp(v('k'), 0, 5000), p: clamp(v('p'), 0, 300), c: clamp(v('c'), 0, 800), f: clamp(v('f'), 0, 400) }); save(); render(); toast('تمت الإضافة'); return; }
   if (f.id === 'foodForm') { const fd = FOODS[+f.elements.food.value], g = num(f.elements.g.value); if (!fd || g <= 0 || g > 2000) { toast('اكتب وزناً صحيحاً'); return; } const m = g / 100; D().extras.push({ id: uid(), n: fd.n.split(' - ')[0] + ' ' + g + ' جم', k: Math.round(fd.k * m), p: rnd(fd.p * m, 1), c: rnd(fd.c * m, 1), f: rnd(fd.f * m, 1) }); save(); render(); toast('تمت الإضافة'); return; }
   if (f.id === 'bodyForm') {
@@ -1393,6 +2090,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('focus', tickDate);
 window.addEventListener('pagehide', () => { try { save(); } catch (e) { } });
 
+function refreshAccount() { if ($('#scrim') && $('#sheetAcct')) signinSheet(); else if (S.ui.tab === 'more' && S.ui.moreSub === 'account') render(); }
+function signinSheet() { openSheet(`<div id="sheetAcct"><h3>${ic('user')} تسجيل الدخول لاستعادة بياناتك</h3><div id="syncBox">${syncStatusHTML()}</div>${accountFormHTML()}<button class="btn big" style="margin-top:10px" data-a="sheetClose">إغلاق</button></div>`, { label: 'تسجيل الدخول' }); }
 /* ---------- init ---------- */
 function buildShell() {
   $('#nav').innerHTML = TABS.map(t => `<button type="button" data-nav="${t[0]}">${ic(t[2])}<span>${t[1]}</span></button>`).join('');
@@ -1401,11 +2100,11 @@ function buildShell() {
 }
 function boot() {
   const had = (() => { try { return localStorage.getItem(KEY) !== null; } catch (e) { return false; } })();
-  load(); applyTheme(); buildShell(); paintWarn();
+  load(); applyTheme(); buildShell(); paintWarn(); syncInit();
   rollover(true);
   if (S.profile.done) render(); else { render(); renderSetup(); }
   if (!had) IDB.get().then(j => { if (!j) return; try { const n = normalize(JSON.parse(j)); if (n && n.profile.done && !S.profile.done) { S = n; save(); applyTheme(); const su = $('#setup'); if (su) su.remove(); rollover(true); render(); toast('تمت استعادة بياناتك من النسخة الاحتياطية الداخلية'); } } catch (e) { } });
-  if (S.session && S.session.date) { /* resume exactly where left off */ if (S.profile.done) openFocus(); }
+  if (S.session && S.session.date && !S.session.paused) { /* resume exactly where left off */ if (S.profile.done) openFocus(); }
 }
 boot();
 
